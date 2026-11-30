@@ -13,6 +13,7 @@
 | Palamedes motion without the math application | `projects/palamedes/reusable/PalamedesEffects.jsx` and `palamedes-effects.css`. See that directory's README for imports and lifecycle examples. |
 | Palamedes instrument case and backlight | The `.instrument-shell`, `.instrument-top`, `.instrument-screen`, `.instrument-bottom` markup in `original/src/App.jsx` and matching original CSS rules. Keep `--backlight` and `--screen-brightness` as theme inputs. |
 | Palamedes skins and complete workspace | `original/src/styles.css`, the desired component and its imports. The original stylesheet has global rules; scope them before embedding into an established application. |
+| Glass TV themes and 10-foot focus model | `projects/glass-tv/reusable/`. Open `index.html` without a server, then copy the namespaced HTML/CSS/JS into a TV web application. The preview deliberately contains no webOS services, updater, device paths or streaming catalog. |
 | An older Optimus visual treatment | Read the Optimus variants inventory and materialization instructions; compare content hashes before copying. |
 
 Paths above are relative to the repository, with `gui/` shorthand scoped to the relevant project's extracted `src` tree. Exact signatures and source references are in each project guide; source code is authoritative.
@@ -31,6 +32,8 @@ Paths above are relative to the repository, with `gui/` shorthand scoped to the 
 Angerona and Optimus use **PySide6 / Qt Widgets**: custom `paintEvent` art, Qt timers, `QVariantAnimation` / property animations, window masks and native widget ownership. They are directly reusable in another Qt application. A React port must reconstruct the drawing and lifecycle in canvas, SVG or CSS; simply copying a Python class into JavaScript does not preserve behavior.
 
 Palamedes uses **React / CSS** in a browser or Electron renderer. Its reusable effect components need React and their CSS; the entire original renderer also needs the dependencies in its package lock. The boot strip is decorative timed progress. A real task's progress value should come from the task rather than from that timer.
+
+Glass TV uses **plain HTML / CSS / ES5-compatible JavaScript** for an older television browser. Its 1920×1080 design surface is scaled to the preview window, focus is explicit rather than pointer-dependent, and animations use opacity/transform/composited gradients. The reusable package substitutes CSS ambience for live video. A device integration should own media decoding, app launch, system settings and update services outside the theme layer.
 
 The gallery includes browser studies of native reveals to make their timing easy to compare. Those studies are labeled adaptations. Use the Qt implementations to obtain actual native window behavior.
 

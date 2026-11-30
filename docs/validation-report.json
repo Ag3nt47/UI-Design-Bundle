@@ -12,10 +12,14 @@
     {
       "project": "palamedes",
       "preservedFiles": 49
+    },
+    {
+      "project": "glass-tv",
+      "preservedFiles": 4
     }
   ],
-  "preservedBytes": 22728238,
-  "textFilesScanned": 477,
+  "preservedBytes": 23518410,
+  "textFilesScanned": 484,
   "pythonFilesParsed": 385,
   "failures": [],
   "gallery": {

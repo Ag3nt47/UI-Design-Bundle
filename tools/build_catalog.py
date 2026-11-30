@@ -4,12 +4,22 @@ import json
 import re
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = {"angerona": "Angerona", "optimus": "Optimus", "palamedes": "Palamedes"}
+NAMES = {
+    "angerona": "Angerona",
+    "optimus": "Optimus",
+    "palamedes": "Palamedes",
+    "glass-tv": "Glass TV",
+}
 DESCRIPTIONS = {
     "angerona": "Cyan security workbench · holographic orb · mask reveal · live telemetry art",
     "optimus": "Cyber maintenance console · starfield · reverse close · ring and character loaders",
     "palamedes": "Math instrument · Cyber / Slate / CRT · power sequence · screen and orbit effects",
+    "glass-tv": "10-foot glass launcher · seven TV themes · remote focus · Control Center · busy states",
 }
+
+def write_crlf(path, content):
+    """Keep generated artifacts stable with the repository's CRLF format."""
+    path.write_bytes(content.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8"))
 
 def main():
     projects = []
@@ -44,11 +54,11 @@ def main():
                                   "label": file.stem.replace("-", " "),
                                   "kind": "video" if file.suffix.lower() in {".mp4", ".webm"} else "image",
                                   "provenance": "New UI-only capture; see docs/VALIDATION.md"})
-    catalog = {"snapshotDate": "2026-11-02", "projects": projects, "media": media}
-    (ROOT / "catalog.json").write_text(json.dumps(catalog, indent=2) + "\n", encoding="utf-8")
+    catalog = {"snapshotDate": "2026-11-30", "projects": projects, "media": media}
+    write_crlf(ROOT / "catalog.json", json.dumps(catalog, indent=2) + "\n")
     template = (ROOT / "gallery/template.html").read_text(encoding="utf-8")
     encoded = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")
-    (ROOT / "gallery/index.html").write_text(template.replace("/* COLLECTION_DATA */", encoded), encoding="utf-8")
+    write_crlf(ROOT / "gallery/index.html", template.replace("/* COLLECTION_DATA */", encoded))
     print(f"Built catalog for {len(projects)} projects and {len(media)} media references")
 
 if __name__ == "__main__":

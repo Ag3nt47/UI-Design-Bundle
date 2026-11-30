@@ -24,7 +24,7 @@ def main():
     failures = []
     manifests = []
     total = 0
-    for project in ("angerona", "optimus", "palamedes"):
+    for project in ("angerona", "optimus", "palamedes", "glass-tv"):
         base = ROOT / "projects" / project
         manifest = base / "extraction-manifest.json"
         if not manifest.exists():
@@ -53,6 +53,19 @@ def main():
         for required in ("README.md", "effects.json", "design-tokens.json"):
             if not (base / required).is_file():
                 failures.append(f"Missing catalog: {project}/{required}")
+
+    glass_base = ROOT / "projects" / "glass-tv" / "reusable"
+    glass_files = [glass_base / name for name in ("index.html", "glass-tv.css", "glass-tv.js")]
+    glass_text = "\n".join(file.read_text(encoding="utf-8-sig") for file in glass_files if file.is_file())
+    for theme in ("aurora", "ocean", "sunset", "graphite", "forest", "aquarium", "aerial"):
+        if f"data-theme=\"{theme}\"" not in glass_text:
+            failures.append(f"Glass TV preview is missing theme: {theme}")
+    for marker in ("glass-tv-panel", "glass-tv-spinner", "glass-tv-background-view", "prefers-reduced-motion"):
+        if marker not in glass_text:
+            failures.append(f"Glass TV preview is missing behavior marker: {marker}")
+    for forbidden in ("PalmServiceBridge", "luna://", "/media/developer", "http://", "https://"):
+        if forbidden in glass_text:
+            failures.append(f"Glass TV public preview contains forbidden integration: {forbidden}")
 
     scanned = 0
     python_files = 0
@@ -88,7 +101,8 @@ def main():
     if options.report:
         saved = json.loads(options.report.read_text(encoding="utf-8-sig")) if options.report.is_file() else {}
         saved.update(result)
-        options.report.write_text(json.dumps(saved, indent=2) + "\n", encoding="utf-8")
+        report = (json.dumps(saved, indent=2) + "\n").replace("\r\n", "\n").replace("\n", "\r\n")
+        options.report.write_bytes(report.encode("utf-8"))
     print(json.dumps(result, indent=2))
     return 0 if not failures else 1
 
