@@ -1,0 +1,43 @@
+{
+  "project": "Glass TV",
+  "snapshotDate": "2026-11-30",
+  "sourceRoot": "source://glass-tv",
+  "version": "public-theme-package-1",
+  "license": "MIT",
+  "copyPolicy": "Service-free adaptation only. Excludes privileged webOS services, updater code, device data, boot hooks, network catalogs, app artwork and video media.",
+  "files": [
+    {
+      "source": "source://glass-tv/public-adaptation/index.html",
+      "sourceRelative": "reusable/index.html",
+      "bundleRelative": "reusable/index.html",
+      "sha256": "daf04ba839224360d0c644729d689561c6fafb81e99e14eb395061b15c361e25",
+      "bytes": 6749,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/glass-tv.css",
+      "sourceRelative": "reusable/glass-tv.css",
+      "bundleRelative": "reusable/glass-tv.css",
+      "sha256": "d2d66a897769ef284492fb8ed0506a11861bf26854c21c525d1c68e764b554dc",
+      "bytes": 9123,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/glass-tv.js",
+      "sourceRelative": "reusable/glass-tv.js",
+      "bundleRelative": "reusable/glass-tv.js",
+      "sha256": "0691efab9c44e8acb50702976081a719a4d50a5b91fe012338c8d98bdbf097d9",
+      "bytes": 8017,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/glass-tv-aurora.png",
+      "sourceRelative": "media/screenshots/glass-tv-aurora.png",
+      "bundleRelative": "media/screenshots/glass-tv-aurora.png",
+      "sha256": "6e4c5abe86a0ba623f498c319c8cbeb3fa92992be9681b32f44d810553278414",
+      "bytes": 766283,
+      "adaptation": true,
+      "provenance": "Headless browser capture of the service-free preview at 1920x1080; synthetic labels only."
+    }
+  ]
+}

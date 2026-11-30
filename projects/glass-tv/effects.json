@@ -1,0 +1,63 @@
+{
+  "project": "Glass TV",
+  "evidence": "service-free adaptation of the locally authored and TV-verified Glass launcher presentation layer",
+  "effects": [
+    {
+      "id": "tile-focus",
+      "trigger": "directional remote or keyboard navigation",
+      "durationMs": 120,
+      "behavior": "scale 1 to 1.08, brighter glass fill and rim, larger lift shadow",
+      "source": "reusable/glass-tv.css:.glass-tv-tile.is-focused"
+    },
+    {
+      "id": "control-center",
+      "trigger": "Control Center tile; Back closes",
+      "durationMs": 180,
+      "behavior": "right-side sheet translates offscreen while opacity falls to zero",
+      "source": "reusable/glass-tv.css:.glass-tv-panel"
+    },
+    {
+      "id": "theme-switch",
+      "trigger": "theme card activation",
+      "durationMs": 350,
+      "behavior": "static gradient cross-treatment; live themes use CSS ambience in the public preview",
+      "source": "reusable/glass-tv.css:.glass-tv-theme-*"
+    },
+    {
+      "id": "activity-spinner",
+      "trigger": "synthetic update demonstration",
+      "durationMs": 750,
+      "iterations": "infinite while busy",
+      "behavior": "blue top-border ring rotates while text carries the truthful phase",
+      "source": "reusable/glass-tv.css:.glass-tv-spinner"
+    },
+    {
+      "id": "progress",
+      "trigger": "synthetic download demonstration",
+      "durationMs": 300,
+      "behavior": "green bar width follows supplied progress; install phase is labeled instead of fabricated",
+      "source": "reusable/glass-tv.css:.glass-tv-progress > i"
+    },
+    {
+      "id": "notice",
+      "trigger": "theme change, panel action or completion",
+      "durationMs": 160,
+      "behavior": "bottom notice fades and translates 24 px",
+      "source": "reusable/glass-tv.css:.glass-tv-notice"
+    },
+    {
+      "id": "view-background",
+      "trigger": "B key or View Background tile",
+      "durationMs": 180,
+      "behavior": "all chrome fades to zero; any key restores it",
+      "source": "reusable/glass-tv.css:.glass-tv-background-view"
+    }
+  ],
+  "reducedMotion": "All animation and transition durations collapse to 0.001 ms; ambient CSS motion is disabled.",
+  "notIncluded": [
+    "live video footage",
+    "webOS decoder lifecycle",
+    "application launch or system service calls",
+    "store or firmware update behavior"
+  ]
+}

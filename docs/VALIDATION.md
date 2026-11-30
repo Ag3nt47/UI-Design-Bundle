@@ -27,10 +27,17 @@ The browser captures use a separate copy of the original renderer, fresh storage
 
 Screenshots cover actual rendered application states rather than substitute mock screens. Boot/loading/shutdown motion uses the original CSS definitions with deterministic browser animation sampling. The lazy workspace loader is held by delaying its real module request. AI, OCR downloads, desktop updating and external network integrations are not invoked. All ten captured states passed nonblank pixel checks, the browser reported zero page errors, and a fresh preview production build passed (2,719 modules transformed).
 
+## Glass TV
+
+- The public package is a service-free adaptation of the authored launcher presentation layer. It contains no `PalmServiceBridge` calls, Luna service URIs, app updater, boot hook, device address, streaming URL or local TV path.
+- The preview uses synthetic tiles and CSS-only substitutes for Aquarium and Aerial Scenery. No third-party footage or remote catalog is bundled.
+- Arrow keys, Enter and Escape exercise the same 10-foot navigation states expected from a TV remote. Theme and focus preferences use browser `localStorage` only.
+- Static inspection checks the seven theme identifiers, Control Center transition, focus scaling, activity spinner, reduced-motion handling and absence of external URLs.
+
 ## Gallery and publication
 
 The static gallery embeds a generated catalog, so its filters and references work without a backend. Its small motion study is explicitly a CSS adaptation of selected timings; the original Qt implementations remain the authority for native window behavior. Reduced-motion CSS is provided.
 
 Publication checks include a privacy redaction pass, visual review of selected captures, verification that required asset notices remain, and a final remote tree/readme check. No secrets, live runtime data, private source-location map or installed dependencies are included. Required legal attribution and the public hosting account remain visible as explained in [PRIVACY.md](PRIVACY.md).
 
-Final collection check: **481 preserved files**, **385 Python files parsed**, no hash, source-syntax, collection-link or credential-scan failures. The offline gallery filter and window replay ran with zero browser page errors. See [the machine-readable result](validation-report.json).
+Final collection counts are generated rather than kept by hand. See [the machine-readable result](validation-report.json) for the current preserved-file, byte and syntax totals.

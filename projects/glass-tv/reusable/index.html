@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Glass TV — offline theme preview</title>
+<link rel="stylesheet" href="glass-tv.css">
+<body>
+<div id="glass-tv-stage" class="glass-tv-stage">
+  <div id="glass-tv-screen" class="glass-tv-screen glass-tv-theme-aurora">
+    <div class="glass-tv-backdrop" aria-hidden="true"></div>
+    <div class="glass-tv-live-label" aria-hidden="true">MEDIA-FREE PREVIEW</div>
+    <div id="glass-tv-chrome" class="glass-tv-chrome">
+      <header class="glass-tv-top">
+        <div class="glass-tv-brand"><b>GLASS</b><span>TV THEME PREVIEW</span></div>
+        <div class="glass-tv-clock"><span id="glass-tv-time">--:--</span><small id="glass-tv-date"></small></div>
+      </header>
+      <main id="glass-tv-home" class="glass-tv-home" aria-label="Glass TV home">
+        <section class="glass-tv-row">
+          <h2>Apps</h2>
+          <div class="glass-tv-tiles" data-focus-row="0">
+            <button class="glass-tv-tile" data-action="notice" data-message="Streaming app opened"><i class="glass-tv-icon glass-tv-icon-red">N</i><span>Stream</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Video app opened"><i class="glass-tv-icon glass-tv-icon-white">▶</i><span>Video</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="PC Games opened"><i class="glass-tv-icon glass-tv-icon-green">PC</i><span>PC Games</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Music app opened"><i class="glass-tv-icon glass-tv-icon-pink">♪</i><span>Music</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Photos opened"><i class="glass-tv-icon glass-tv-icon-blue">▧</i><span>Photos</span></button>
+          </div>
+        </section>
+        <section class="glass-tv-row">
+          <h2>Inputs</h2>
+          <div class="glass-tv-tiles" data-focus-row="1">
+            <button class="glass-tv-tile" data-action="notice" data-message="HDMI 1 selected"><i class="glass-tv-icon">1</i><span>HDMI 1</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="HDMI 2 selected"><i class="glass-tv-icon">2</i><span>HDMI 2</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Live TV selected"><i class="glass-tv-icon">TV</i><span>Live TV</span></button>
+          </div>
+        </section>
+        <section class="glass-tv-row">
+          <h2>Quick settings</h2>
+          <div class="glass-tv-tiles" data-focus-row="2">
+            <button class="glass-tv-tile" data-action="control"><i class="glass-tv-icon">◐</i><span>Control Center</span></button>
+            <button class="glass-tv-tile" data-action="updates"><i class="glass-tv-icon">↻</i><span>App Updates</span><em class="glass-tv-badge">2</em></button>
+            <button class="glass-tv-tile" data-action="background"><i class="glass-tv-icon">◇</i><span>View Background</span></button>
+          </div>
+        </section>
+      </main>
+      <aside id="glass-tv-control" class="glass-tv-panel is-hidden" aria-label="Control Center" aria-hidden="true">
+        <h1>Control Center</h1>
+        <h2>Theme</h2>
+        <div class="glass-tv-tiles glass-tv-theme-tiles" data-focus-row="0">
+          <button class="glass-tv-tile" data-action="theme" data-theme="aurora"><i class="glass-tv-swatch glass-tv-swatch-aurora"></i><span>Aurora</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="ocean"><i class="glass-tv-swatch glass-tv-swatch-ocean"></i><span>Deep Ocean</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="sunset"><i class="glass-tv-swatch glass-tv-swatch-sunset"></i><span>Sunset</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="graphite"><i class="glass-tv-swatch glass-tv-swatch-graphite"></i><span>Graphite</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="forest"><i class="glass-tv-swatch glass-tv-swatch-forest"></i><span>Forest</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="aquarium"><i class="glass-tv-swatch glass-tv-swatch-aquarium"></i><span>Live Aquarium</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="aerial"><i class="glass-tv-swatch glass-tv-swatch-aerial"></i><span>Aerial Scenery</span></button>
+        </div>
+        <h2>Preview</h2>
+        <div class="glass-tv-tiles" data-focus-row="1">
+          <button class="glass-tv-tile" data-action="background"><i class="glass-tv-icon">◇</i><span>View Background</span></button>
+          <button class="glass-tv-tile" data-action="close"><i class="glass-tv-icon">×</i><span>Close</span></button>
+        </div>
+        <p class="glass-tv-hint">Press Escape / Back to close</p>
+      </aside>
+      <aside id="glass-tv-updates" class="glass-tv-panel glass-tv-update-panel is-hidden" aria-label="App Updates" aria-hidden="true">
+        <h1>App Updates</h1>
+        <div id="glass-tv-activity" class="glass-tv-activity is-hidden"><i class="glass-tv-spinner"></i><span id="glass-tv-activity-label">Checking…</span></div>
+        <p id="glass-tv-update-status" class="glass-tv-status">Offline demonstration — no applications will be changed.</p>
+        <div class="glass-tv-tiles" data-focus-row="0">
+          <button class="glass-tv-tile" data-action="demo-update"><i class="glass-tv-icon">↻</i><span>Run Demo</span></button>
+          <button class="glass-tv-tile" data-action="close"><i class="glass-tv-icon">×</i><span>Close</span></button>
+        </div>
+        <div class="glass-tv-update-row">
+          <i class="glass-tv-icon glass-tv-icon-red">N</i>
+          <strong>Sample Stream</strong>
+          <span id="glass-tv-update-phase">Update available</span>
+          <div class="glass-tv-progress"><i id="glass-tv-progress-fill"></i></div>
+        </div>
+        <div class="glass-tv-update-row">
+          <i class="glass-tv-icon glass-tv-icon-blue">▧</i>
+          <strong>Sample Photos</strong>
+          <span>Up to date</span>
+        </div>
+        <p class="glass-tv-hint">Visual behavior only · no platform services</p>
+      </aside>
+      <div id="glass-tv-notice" class="glass-tv-notice is-hidden" role="status" aria-live="polite"><strong>Glass</strong><span id="glass-tv-notice-text"></span></div>
+    </div>
+    <div id="glass-tv-background-help" class="glass-tv-background-help" aria-hidden="true">Press any key to restore Glass</div>
+  </div>
+</div>
+<script src="glass-tv.js"></script>
+</body>
+</html>

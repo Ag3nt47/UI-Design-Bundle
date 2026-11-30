@@ -1,6 +1,6 @@
-# Angerona · Optimus · Palamedes UI Design Bundle
+# Angerona · Optimus · Palamedes · Glass TV UI Design Bundle
 
-A reusable collection of the original interfaces, themes, custom widgets, window effects, loading animations, icons, and visual references from three local projects. Captured **November 2, 2026**.
+A reusable collection of original interfaces, themes, custom widgets, window effects, loading animations, icons, and visual references from four local projects. The desktop collection was captured **November 2, 2026**; the TV-specific Glass section was added **November 30, 2026**.
 
 Start with the [visual gallery](gallery/index.html), [motion catalog](docs/MOTION-CATALOG.md), or [implementation guide](docs/IMPLEMENTATION.md). Each project contains source snapshots, integration examples, design tokens, an effect inventory, license notices, and a SHA-256 extraction manifest. Personal details and local paths are scrubbed; see the [public privacy policy](docs/PRIVACY.md).
 
@@ -9,6 +9,7 @@ Start with the [visual gallery](gallery/index.html), [motion catalog](docs/MOTIO
 | **Angerona** | Dark security workbench; cyan panel accents; animated telemetry, holographic orb, radial menu, window mask reveal/reverse close, orb collapse/restore, shark and swords indicators. Includes the richer AngeronaSuite and the smaller legacy dashboard. | [Source, examples, effects and provenance](projects/angerona/README.md) |
 | **Optimus** | Cyber maintenance console; starfield; custom header/window controls; animated window mask reveal/reverse close; global and local loading indicators; preserved historical UI variants. | [Source, examples, effects and provenance](projects/optimus/README.md) |
 | **Palamedes** | Instrument enclosure, tactile keys, Cyber / Slate / CRT skins, configurable backlight, boot/shutdown, standby, workspace transitions, orbit loader, modal and mobile navigation. | [Source, examples, effects and provenance](projects/palamedes/README.md) |
+| **Glass TV** | 10-foot glass launcher for webOS-class televisions; seven static/live-background treatments, remote focus, Control Center, update activity indicators, and a service-free browser preview. | [TV theme package, preview and integration notes](projects/glass-tv/README.md) |
 
 ## Visual references
 
@@ -23,6 +24,10 @@ Start with the [visual gallery](gallery/index.html), [motion catalog](docs/MOTIO
 ### Palamedes
 
 ![Palamedes original Cyber interface](docs/screenshots/palamedes-cyber.png)
+
+### Glass TV
+
+Open the [offline TV theme preview](projects/glass-tv/reusable/index.html). It contains no TV services or network calls; use a keyboard's arrow, Enter and Escape keys to exercise the remote-control focus model.
 
 More screenshots, live effect studies and animation links are in the [gallery](gallery/index.html). Captions distinguish existing upstream demonstrations, new UI-only captures, and browser adaptations of native motion.
 
@@ -42,7 +47,7 @@ python tools/serve_gallery.py
 
 Then visit `http://127.0.0.1:8099/gallery/`. The gallery runs locally and does not start any source application's services.
 
-For **Qt / PySide6**, use the Angerona and Optimus `showcase.py` entry points and their project guides. They exercise original presentation components with synthetic content. For **React**, start with [Palamedes' namespaced effects](projects/palamedes/reusable/README.md), or run its complete original renderer:
+For **Qt / PySide6**, use the Angerona and Optimus `showcase.py` entry points and their project guides. They exercise original presentation components with synthetic content. For **TV/browser UI**, open `projects/glass-tv/reusable/index.html` directly. For **React**, start with [Palamedes' namespaced effects](projects/palamedes/reusable/README.md), or run its complete original renderer:
 
 ```powershell
 node projects/palamedes/reusable/prepare-preview.mjs ../palamedes-ui-preview

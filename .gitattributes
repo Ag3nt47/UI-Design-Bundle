@@ -1,0 +1,4 @@
+# Generated collection artifacts intentionally retain their established CRLF format.
+catalog.json whitespace=cr-at-eol
+docs/validation-report.json whitespace=cr-at-eol
+gallery/index.html whitespace=cr-at-eol
