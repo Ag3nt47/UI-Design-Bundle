@@ -1,0 +1,55 @@
+/* Glass Wi-Fi sheet: fixed TV canvas, no runtime blur or layout animation. */
+.glass-tv-panel.glass-tv-wifi-panel { z-index:70; left:120px; right:120px; top:40px; bottom:40px; width:auto; padding:40px 48px; }
+.glass-tv-panel.glass-tv-wifi-panel.is-hidden { pointer-events:none; opacity:0; transform:translateX(1920px); }
+.glass-tv-wifi-panel h1 { display:flex; align-items:center; margin:0 0 15px; font-size:42px; line-height:1.2; font-weight:300; }
+.glass-tv-wifi-panel-icon { display:block; width:44px; height:44px; margin-right:16px; }
+.glass-tv-wifi-panel-icon svg { width:100%; height:100%; fill:none; stroke:#a8ebff; stroke-width:2.4; stroke-linecap:round; }
+.glass-tv-wifi-panel-icon circle { fill:#a8ebff; stroke:none; }
+.glass-tv-wifi-status { min-height:31px; margin:0 0 8px; font-size:24px; color:#b6e9fa; }
+.glass-tv-wifi-error { min-height:29px; margin:0 0 14px; font-size:21px; line-height:1.3; color:#ffd5a0; }
+.glass-tv-wifi-actions,.glass-tv-wifi-connect-actions,.glass-tv-wifi-password-row,.glass-tv-wifi-content,.glass-tv-wifi-key-row { display:flex; align-items:center; }
+.glass-tv-wifi-actions { margin-bottom:24px; }
+.glass-tv-wifi-panel .glass-tv-wifi-button { flex:0 0 auto; min-height:58px; min-width:180px; padding:12px 20px; margin-right:16px; border:2px solid rgba(221,235,255,.25); border-radius:18px; background:rgba(9,18,34,.45); color:#f4f6fb; font:inherit; font-size:22px; line-height:1.2; text-align:center; outline:none; transform:none; transition:background-color .12s ease-out,border-color .12s ease-out; }
+.glass-tv-wifi-panel .glass-tv-wifi-button.glass-tv-wifi-focused,.glass-tv-wifi-panel .glass-tv-wifi-button:focus,.glass-tv-wifi-panel .glass-tv-wifi-password.glass-tv-wifi-focused { transform:none; background:rgba(25,75,132,.76); border-color:#71c5ff; box-shadow:inset 0 1px 0 rgba(226,244,255,.5),0 0 0 2px rgba(41,153,255,.35),0 0 15px rgba(28,139,255,.45); }
+.glass-tv-wifi-panel .glass-tv-wifi-button:disabled { opacity:.45; transform:none; box-shadow:none; }
+.glass-tv-wifi-content { align-items:stretch; position:absolute; left:48px; right:48px; top:286px; bottom:92px; }
+.glass-tv-wifi-catalogue { flex:0 0 48%; min-width:0; padding-right:32px; }
+.glass-tv-wifi-detail { flex:1 1 auto; min-width:0; padding-left:30px; padding-right:20px; border-left:1px solid rgba(221,235,255,.18); overflow:hidden; }
+.glass-tv-wifi-panel h2 { font-size:27px; font-weight:400; line-height:1.2; margin:0 0 12px; color:#f4f6fb; overflow-wrap:break-word; word-wrap:break-word; }
+.glass-tv-wifi-list-hint { margin:0 0 18px; font-size:19px; line-height:1.3; color:rgba(244,246,251,.7); }
+.glass-tv-wifi-network-list { position:relative; height:calc(100% - 94px); padding:20px; margin-left:-20px; margin-right:-20px; overflow-x:hidden; overflow-y:auto; }
+.glass-tv-wifi-panel .glass-tv-wifi-network { position:relative; display:block; width:100%; min-height:94px; margin:0 0 14px; padding:14px 150px 14px 18px; text-align:left; }
+.glass-tv-wifi-ssid { display:block; margin-bottom:7px; font-size:25px; font-weight:500; line-height:1.15; white-space:pre-wrap; overflow-wrap:break-word; word-wrap:break-word; }
+.glass-tv-wifi-network-info { display:block; font-size:18px; line-height:1.2; color:rgba(244,246,251,.7); }
+.glass-tv-wifi-network-badge { position:absolute; right:16px; top:18px; color:#8eeab2; font-size:18px; line-height:1.2; }
+.glass-tv-wifi-empty,.glass-tv-wifi-join-hint { font-size:21px; line-height:1.4; color:rgba(244,246,251,.76); margin:0 0 17px; }
+.glass-tv-wifi-join { height:100%; overflow-x:hidden; overflow-y:auto; padding:8px 18px 20px; margin:-8px -18px 0; }
+.glass-tv-wifi-password-label { display:block; margin:0 0 8px; font-size:21px; color:rgba(244,246,251,.8); }
+.glass-tv-wifi-password-row { margin-bottom:17px; }
+.glass-tv-wifi-password { flex:1 1 auto; min-width:0; width:100%; height:56px; padding:10px 14px; border:2px solid rgba(221,235,255,.35); border-radius:14px; background:rgba(3,12,24,.7); color:#effaff; font:inherit; font-size:25px; outline:none; }
+.glass-tv-wifi-panel .glass-tv-wifi-password-row .glass-tv-wifi-button { min-width:160px; margin-left:14px; margin-right:0; padding:10px 12px; font-size:19px; }
+.glass-tv-wifi-connect-actions { margin-bottom:19px; }
+.glass-tv-wifi-panel .glass-tv-wifi-connect-actions .glass-tv-wifi-button { min-width:155px; }
+.glass-tv-wifi-keyboard { padding:7px; margin-left:-7px; margin-right:-7px; }
+.glass-tv-wifi-key-row { margin-bottom:7px; }
+.glass-tv-wifi-panel .glass-tv-wifi-key { min-width:0; width:55px; height:48px; min-height:48px; margin-right:6px; padding:8px 3px; border-radius:12px; font-size:22px; }
+.glass-tv-wifi-panel .glass-tv-wifi-key-utility .glass-tv-wifi-key { width:auto; flex:1 1 auto; min-width:65px; font-size:18px; padding:7px 8px; }
+.glass-tv-wifi-panel .glass-tv-wifi-key:last-child { margin-right:0; }
+.glass-tv-wifi-job-status { font-size:21px; line-height:1.3; color:#b6e9fa; margin:0 0 13px; }
+.glass-tv-wifi-job { display:flex; flex-direction:column; height:100%; }
+.glass-tv-wifi-steps { flex:1 1 auto; min-height:0; overflow-y:auto; padding:4px; margin:0 0 16px; list-style:none; }
+.glass-tv-wifi-steps.glass-tv-wifi-focused { outline:1px solid #71c5ff; outline-offset:3px; }
+.glass-tv-wifi-step { position:relative; padding:10px 12px; margin-bottom:9px; border:1px solid rgba(221,235,255,.18); border-radius:14px; background:rgba(7,17,32,.4); }
+.glass-tv-wifi-step strong { display:block; margin-right:110px; font-size:20px; line-height:1.15; font-weight:500; }
+.glass-tv-wifi-step small { display:block; font-size:17px; line-height:1.2; color:rgba(244,246,251,.7); margin-top:5px; overflow-wrap:break-word; word-wrap:break-word; }
+.glass-tv-wifi-step-state { position:absolute; right:12px; top:11px; font-size:17px; color:rgba(244,246,251,.7); }
+.glass-tv-wifi-step--passed .glass-tv-wifi-step-state { color:#8eeab2; }
+.glass-tv-wifi-step--failed .glass-tv-wifi-step-state { color:#ffaeb6; }
+.glass-tv-wifi-step--running { border-color:#71c5ff; }
+.glass-tv-wifi-step--running .glass-tv-wifi-step-state { color:#a8ebff; }
+.glass-tv-wifi-step--deferred .glass-tv-wifi-step-state,.glass-tv-wifi-step--unavailable .glass-tv-wifi-step-state { color:#ffd5a0; }
+.glass-tv-wifi-panel .glass-tv-wifi-hint { position:absolute; left:48px; bottom:28px; font-size:20px; color:rgba(244,246,251,.63); }
+.glass-tv-wifi-panel .is-hidden { display:none; }
+.glass-tv-wifi-network-list::-webkit-scrollbar,.glass-tv-wifi-steps::-webkit-scrollbar,.glass-tv-wifi-join::-webkit-scrollbar { width:8px; background:transparent; }
+.glass-tv-wifi-network-list::-webkit-scrollbar-thumb,.glass-tv-wifi-steps::-webkit-scrollbar-thumb,.glass-tv-wifi-join::-webkit-scrollbar-thumb { background:rgba(113,197,255,.4); border-radius:5px; }
+@media (prefers-reduced-motion:reduce) { .glass-tv-panel.glass-tv-wifi-panel,.glass-tv-wifi-panel .glass-tv-wifi-button { transition:none; } }

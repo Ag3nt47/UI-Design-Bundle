@@ -8,13 +8,15 @@
   var updates = document.getElementById('glass-tv-updates');
   var settings = document.getElementById('glass-tv-settings');
   var remote = document.getElementById('glass-tv-remote');
-  var panels = [control, updates, settings, remote];
+  var connectivity = window.GlassTVConnectivity.create({container: screen, onClose: function () { closePanels(); }});
+  var wifi = connectivity.wifi.getElement(), share = connectivity.share.getElement();
+  var panels = [control, updates, settings, remote, wifi, share];
   var notifications = window.GlassTVNotifications.create({container: screen});
   var currentScope = home;
   var currentTile = null;
   var updateTimer = 0;
   var bootTimer = 0, lastHomeTile = null, panelParent = null;
-  var usage = {}, noticeSerial = 0;
+  var usage = {}, noticeSerial = 0, networkFixture = 0;
   try { usage = JSON.parse(readPreference('glass-tv-usage', '{}')); if (!usage || typeof usage !== 'object') usage = {}; } catch (ignored) { usage = {}; }
   var backgroundView = false;
   var themes = ['aurora', 'ocean', 'sunset', 'graphite', 'forest', 'aquarium', 'aerial'];
@@ -139,16 +141,22 @@
 
   function openPanel(panel) {
     if (currentScope === home) lastHomeTile = currentTile;
-    panelParent = panel === updates && currentScope === settings ? settings : null;
+    panelParent = (panel === updates || panel === wifi || panel === share) && currentScope === settings ? settings : null;
+    connectivity.close();
+    screen.classList.remove('glass-tv-connectivity-open');
     panels.forEach(function (item) { item.classList.add('is-hidden'); item.setAttribute('aria-hidden', 'true'); });
     panel.classList.remove('is-hidden');
     panel.setAttribute('aria-hidden', 'false');
     currentScope = panel;
-    restoreFocus(panel);
+    screen.classList.toggle('glass-tv-connectivity-open', panel === wifi || panel === share);
+    if (panel === wifi || panel === share) connectivity.open(panel === wifi ? 'wifi' : 'share');
+    else restoreFocus(panel);
   }
 
   function closePanels(forceHome) {
-    if (!forceHome && currentScope === updates && panelParent === settings) { openPanel(settings); return; }
+    connectivity.close();
+    screen.classList.remove('glass-tv-connectivity-open');
+    if (!forceHome && currentScope !== settings && panelParent === settings) { openPanel(settings); return; }
     panels.forEach(function (item) { item.classList.add('is-hidden'); item.setAttribute('aria-hidden', 'true'); });
     currentScope = home;
     rankHome();
@@ -235,7 +243,10 @@
     else if (action === 'updates') openPanel(updates);
     else if (action === 'settings') openPanel(settings);
     else if (action === 'remote') openPanel(remote);
+    else if (action === 'wifi') openPanel(wifi);
+    else if (action === 'share') openPanel(share);
     else if (action.indexOf('remote-') === 0) { var states = {'remote-pair': 'pairing', 'remote-connect': 'connected', 'remote-download': 'downloading', 'remote-failed': 'failed', 'remote-retry': 'installing', 'remote-stop': 'stopped'}; remoteState(states[action] || 'stopped'); if (action === 'remote-retry') setFocus(tiles(remote)[0]); }
+    else if (action === 'network-fixture') { var labels = ['Acquiring network address', 'Screen sharing active', 'Offline network fixture']; document.querySelector('.glass-tv-network-badge small').textContent = labels[(networkFixture++) % labels.length] + ' · fixture'; }
     else if (action === 'loading') previewBoot();
     else if (action === 'theme') { applyTheme(tile.getAttribute('data-theme')); closePanels(true); }
     else if (action === 'background') { closePanels(true); setBackgroundView(true); }
@@ -252,6 +263,7 @@
       setBackgroundView(false);
       return;
     }
+    if (connectivity.isOpen()) { connectivity.key(event); return; }
     if (code === 37) moveFocus(-1, 0);
     else if (code === 39) moveFocus(1, 0);
     else if (code === 38) moveFocus(0, -1);
@@ -264,6 +276,7 @@
   }
 
   document.addEventListener('keydown', onKey);
+  document.addEventListener('visibilitychange', function () { if (document.hidden && connectivity.isOpen()) closePanels(); });
   document.addEventListener('click', function (event) {
     var tile = event.target;
     while (tile && tile !== document.body && !tile.classList.contains('glass-tv-tile')) tile = tile.parentNode;

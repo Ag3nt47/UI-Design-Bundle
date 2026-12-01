@@ -1,8 +1,8 @@
-# GlassOS 0.1.58 theme package
+# GlassOS 0.1.60 theme package
 
-Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment and clean-background mode without publishing the privileged webOS integration.
+Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment, Wi-Fi and Screen Share sheets, and clean-background mode without publishing the privileged webOS integration.
 
-This December 1 snapshot follows the GlassOS **0.1.58 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
+This December 1 snapshot follows the GlassOS **0.1.60 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
 
 [Open the service-free preview](reusable/index.html) directly in a browser. No build, package install, account or network connection is required.
 
@@ -20,6 +20,9 @@ This December 1 snapshot follows the GlassOS **0.1.58 presentation**. It remains
 - A clean Quick Settings row with Remote Update, LG Store, Homebrew Store and Settings. App Updates, Picture, Sound and Network live inside Settings.
 - Remote Update's centered version label, connected check, cyan segmented download sample, pulsing download emblem and failure-only Force update control. All remote states are explicitly labeled **offline fixtures**; they make no connection or installation attempt.
 - Sample installation uses a **green** segment that travels continuously left to right, leaves the bar, then resets left every **2.4 seconds**. It carries no numeric install percentage.
+- A passive Available Networks badge, manual network selection, password show/hide and the owned TV keyboard. These use fixed synthetic networks; no scan or connection is performed. Password input is cleared on submit, Back, selection change and closing.
+- A Screen Share Inputs shortcut and guides for Apple, Windows and Android devices, with labeled synthetic receiver availability and explicit launch-result fixtures. No receiver opens.
+- “Preview Network State” in Settings cycles labeled Acquiring network address and Screen sharing active fixtures without changing any network.
 - Control Center sheet motion, update activity spinner/progress sample and a “View Scenery” mode.
 - Apps, inputs and quick tiles rank by this preview's local usage when returning home; the current selection stays reachable.
 - A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry.
@@ -42,6 +45,10 @@ The preview substitutes CSS ambience for the two live-video themes and uses synt
 
 ![Green indeterminate installation fixture](media/screenshots/glass-tv-installing.png)
 
+![Wi-Fi keyboard with synthetic network names](media/screenshots/glass-tv-wifi.png)
+
+![Screen Share device guide with offline receiver fixtures](media/screenshots/glass-tv-screen-share.png)
+
 ## Preview controls
 
 | Input | Action |
@@ -53,11 +60,11 @@ The preview substitutes CSS ambience for the two live-video themes and uses synt
 
 Theme and focus preferences are stored in browser `localStorage`. Delete those two values or use a private window for a fresh preview.
 
-The usage order is local too (`glass-tv-usage`). Settings → Preview Startup replays the loading treatment. Add `?state=loading` to hold that presentation for inspection; any key continues into the home menu. Remote Update's “Show…” controls supply fixed sample states, including a 70% download. The existing App Updates “Run Demo” is also a synthetic presentation sequence.
+The usage order is local too (`glass-tv-usage`). Settings → Network opens the offline Wi-Fi fixture; Inputs → Screen Share opens the device guide. The persistent fixture label distinguishes these from a TV connection. Settings → Preview Startup replays the loading treatment. Add `?state=loading` to hold that presentation for inspection; any key continues into the home menu. Remote Update's “Show…” controls supply fixed sample states, including a 70% download. The existing App Updates “Run Demo” is also a synthetic presentation sequence.
 
 ## Reuse
 
-Copy all five files under `reusable/` together, including the separate notification module and stylesheet. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines. The notification module adapts the same lifecycle as the TV presentation with a container option and public class prefix.
+Copy all ten files under `reusable/` together, including the separate notification module and stylesheet. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines. The notification module adapts the same lifecycle as the TV presentation with a container option and public class prefix.
 
 For a real television app:
 
@@ -72,4 +79,4 @@ The reusable adaptation is covered by the repository's [MIT license](../../LICEN
 
 ## Validation
 
-Run `node projects/glass-tv/tests/notification-lifecycle.cjs` from the repository root for deterministic timing/queue checks. The optional `node projects/glass-tv/tests/browser.mjs` uses Node 22+ and an installed Chrome/Chromium (`CHROME_PATH` can select it), captures the isolated preview, and checks navigation, Settings, loading, sample update states and absence of external requests. See [validation.json](validation.json) and the collection's [capture notes](../../docs/VALIDATION.md).
+Run `node projects/glass-tv/tests/notification-lifecycle.cjs` from the repository root for deterministic timing/queue checks. The optional `node projects/glass-tv/tests/browser.mjs` uses Node 22+ and an installed Chrome/Chromium (`CHROME_PATH` can select it), captures the isolated preview, and checks navigation, Settings, loading, sample update states, manual Wi-Fi fixtures, credential cleanup, network badge labels and Screen Share actions and absence of external requests. See [validation.json](validation.json) and the collection's [capture notes](../../docs/VALIDATION.md).

@@ -1,0 +1,19 @@
+/* Glass Screen Share: fixed TV safe-area sheet; no runtime blur or loading animation. */
+.glass-tv-panel.glass-tv-screenshare-panel { z-index:70; left:120px; right:120px; top:70px; bottom:70px; width:auto; padding:42px 48px; }
+.glass-tv-panel.glass-tv-screenshare-panel.is-hidden { pointer-events:none; opacity:0; transform:translateX(1920px); }
+.glass-tv-screenshare-panel h1 { margin:0 0 12px; font-size:42px; line-height:1.2; font-weight:300; }
+.glass-tv-share-intro { margin:0 0 24px; font-size:25px; line-height:1.4; }
+.glass-tv-share-tabs,.glass-tv-share-actions { display:flex; flex-wrap:wrap; }
+.glass-tv-share-button { display:block; margin:0 18px 14px 0; padding:15px 24px; border:2px solid rgba(190,229,255,.38); border-radius:18px; background:rgba(17,37,66,.58); color:inherit; font:inherit; font-size:24px; line-height:1.3; min-height:64px; box-sizing:border-box; }
+.glass-tv-share-button:disabled { opacity:.45; }
+.glass-tv-share-button.glass-tv-share-selected { border-color:rgba(154,226,255,.85); background:rgba(43,104,169,.42); }
+.glass-tv-share-button.glass-tv-share-focused { outline:none; border-color:#b0efff; background:rgba(35,127,210,.65); box-shadow:0 0 6px 2px rgba(65,193,255,.6); }
+.glass-tv-share-guide { margin:6px 0 16px; padding:20px 26px; border:1px solid rgba(190,229,255,.25); border-radius:22px; background:rgba(8,20,41,.45); }
+.glass-tv-share-guide h2 { margin:0 0 12px; font-size:30px; font-weight:400; }
+.glass-tv-share-steps { margin:0 0 12px; padding-left:34px; font-size:24px; line-height:1.45; }
+.glass-tv-share-steps li { padding-left:4px; margin:0 0 9px; }
+.glass-tv-share-note { margin:12px 0 0; font-size:22px; line-height:1.4; color:#c1dcef; }
+.glass-tv-share-status { margin:10px 0; min-height:32px; font-size:24px; color:#b4e9fa; }
+.glass-tv-share-error { margin:8px 0 10px; min-height:28px; font-size:22px; color:#ffd4b5; }
+.glass-tv-share-footer { position:absolute; left:48px; bottom:25px; margin:0; font-size:20px; opacity:.75; }
+@media (prefers-reduced-motion:reduce) { .glass-tv-panel.glass-tv-screenshare-panel { transition:none; } }

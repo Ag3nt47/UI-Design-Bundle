@@ -1,6 +1,6 @@
 {
   "project": "Glass TV",
-  "evidence": "service-free adaptation of authored GlassOS 0.1.58 presentation; validation.json records the browser check scope",
+  "evidence": "service-free adaptation of authored GlassOS 0.1.60 presentation; validation.json records the browser check scope",
   "effects": [
     {
       "id": "tile-focus",
@@ -97,6 +97,12 @@
       "iterations": "infinite, normal direction",
       "behavior": "green segment travels continuously from -105% to 320%, fully off the right edge, then resets left; no percentage claimed",
       "source": "reusable/glass-tv.css:@keyframes glass-tv-install"
+    },
+    {
+      "id": "connectivity-sheets",
+      "trigger": "Available Networks badge, Settings Network or Screen Share Input",
+      "behavior": "large fixed sheets with manual network selection, owned password keyboard and device-specific sharing instructions; all public adapter replies are explicitly synthetic",
+      "source": "reusable/glass-tv-wifi-panel.js, glass-tv-screenshare-panel.js and glass-tv-connectivity.js"
     }
   ],
   "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
@@ -106,6 +112,6 @@
     "application launch or system service calls",
     "store or firmware update behavior"
   ],
-  "sourceVersion": "0.1.58",
+  "sourceVersion": "0.1.60",
   "snapshotDate": "2026-12-01"
 }

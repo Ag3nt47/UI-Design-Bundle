@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "sourceVersion": "0.1.58",
-  "checks": 7,
+  "sourceVersion": "0.1.60",
+  "checks": 10,
   "scenarios": [
     "exact GlassOS loading message and authored icon over background while home is hidden",
     "clean quick row with Remote Update, both stores, and Settings",
@@ -9,7 +9,10 @@
     "Settings children return to Settings; most-used quick tile moves first after returning home",
     "Live 4K and Aquarium lead the theme picker",
     "clearly labeled sample pairing, connected check, measured fixture download and glowing emblem",
-    "Force update appears for failure; indeterminate green installation travels off the right edge and resets left"
+    "Force update appears for failure; indeterminate green installation travels off the right edge and resets left",
+    "manual labeled Wi-Fi fixtures, owned keyboard, credential wipe and Settings Back return",
+    "passive network badge labels show explicitly selected acquiring-address and casting fixtures",
+    "Screen Share device guide opens receiver state only on explicit fixture action"
   ],
   "quick": [
     "Control Center",

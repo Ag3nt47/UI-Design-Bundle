@@ -17,7 +17,7 @@ Every project includes a detailed `effects.json` and README with implementation 
 | Palamedes lazy workspace loader | Circular orbit rotation, **1800 ms linear infinite**. | `Loading`, `.loading-orbit`; reusable loading orbit. |
 | Palamedes screen / popup | Screen entrance **300 ms**, mode picker **160 ms**, backdrop and toast **200 ms**. Settings/toast exit removes the node immediately. | Named original CSS keyframes; reusable screen/modal examples. |
 | Palamedes busy / mobile | Busy spinner **1000 ms**; mobile slide **250 ms**; common control transitions **180 ms**. | Original component and responsive CSS. |
-| GlassOS 0.1.58 focus | Focused TV tile scales to **1.06** over **120 ms** with a blue rim and glow; overflowing rows pan over **150 ms** with a conditional **24 px** alpha feather. | `projects/glass-tv/reusable/glass-tv.css`. |
+| GlassOS 0.1.60 focus | Focused TV tile scales to **1.06** over **120 ms** with a blue rim and glow; overflowing rows pan over **150 ms** with a conditional **24 px** alpha feather. | `projects/glass-tv/reusable/glass-tv.css`. |
 | Glass TV Control Center | Right-side sheet enters/exits with a **180 ms** transform/opacity transition. | Reusable preview; production integration should map Back to close. |
 | Glass TV update activity | Header and per-row rings rotate every **750 ms**; progress/result text remains separate from animation. | Reusable preview busy-state sample and project effect catalog. |
 | Glass TV background view | Chrome fades over **180 ms** and returns on any remote key. | Reusable preview `setBackgroundView`. |

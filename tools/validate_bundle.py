@@ -55,7 +55,7 @@ def main():
                 failures.append(f"Missing catalog: {project}/{required}")
 
     glass_base = ROOT / "projects" / "glass-tv" / "reusable"
-    glass_files = [glass_base / name for name in ("index.html", "glass-tv.css", "glass-tv.js")]
+    glass_files = sorted(file for file in glass_base.iterdir() if file.suffix in {".html", ".css", ".js"})
     glass_text = "\n".join(file.read_text(encoding="utf-8-sig") for file in glass_files if file.is_file())
     for theme in ("aurora", "ocean", "sunset", "graphite", "forest", "aquarium", "aerial"):
         if f"data-theme=\"{theme}\"" not in glass_text:
@@ -63,8 +63,10 @@ def main():
     for marker in ("glass-tv-panel", "glass-tv-spinner", "glass-tv-background-view", "prefers-reduced-motion"):
         if marker not in glass_text:
             failures.append(f"Glass TV preview is missing behavior marker: {marker}")
+    # SVG namespace identifiers create local nodes; they do not fetch a URL.
+    integration_text = glass_text.replace("http://www.w3.org/2000/svg", "")
     for forbidden in ("PalmServiceBridge", "luna://", "/media/developer", "http://", "https://"):
-        if forbidden in glass_text:
+        if forbidden in integration_text:
             failures.append(f"Glass TV public preview contains forbidden integration: {forbidden}")
 
     scanned = 0

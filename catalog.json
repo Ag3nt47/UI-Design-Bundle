@@ -762,13 +762,13 @@
     {
       "id": "glass-tv",
       "name": "GlassOS",
-      "description": "GlassOS 0.1.58 \u00b7 seven TV themes \u00b7 soft row edges \u00b7 loading icon \u00b7 sliding notices \u00b7 Remote Update preview",
+      "description": "GlassOS 0.1.60 \u00b7 TV themes \u00b7 Wi-Fi keyboard \u00b7 Screen Share \u00b7 loading icon \u00b7 sliding notices \u00b7 offline update fixtures",
       "readme": "projects/glass-tv/README.md",
-      "sourceFiles": 12,
-      "sourceBytes": 2670639,
+      "sourceFiles": 19,
+      "sourceBytes": 3626299,
       "effects": {
         "project": "Glass TV",
-        "evidence": "service-free adaptation of authored GlassOS 0.1.58 presentation; validation.json records the browser check scope",
+        "evidence": "service-free adaptation of authored GlassOS 0.1.60 presentation; validation.json records the browser check scope",
         "effects": [
           {
             "id": "tile-focus",
@@ -865,6 +865,12 @@
             "iterations": "infinite, normal direction",
             "behavior": "green segment travels continuously from -105% to 320%, fully off the right edge, then resets left; no percentage claimed",
             "source": "reusable/glass-tv.css:@keyframes glass-tv-install"
+          },
+          {
+            "id": "connectivity-sheets",
+            "trigger": "Available Networks badge, Settings Network or Screen Share Input",
+            "behavior": "large fixed sheets with manual network selection, owned password keyboard and device-specific sharing instructions; all public adapter replies are explicitly synthetic",
+            "source": "reusable/glass-tv-wifi-panel.js, glass-tv-screenshare-panel.js and glass-tv-connectivity.js"
           }
         ],
         "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
@@ -874,7 +880,7 @@
           "application launch or system service calls",
           "store or firmware update behavior"
         ],
-        "sourceVersion": "0.1.58",
+        "sourceVersion": "0.1.60",
         "snapshotDate": "2026-12-01"
       },
       "tokens": {
@@ -978,9 +984,9 @@
           "menuReveal": 650,
           "installSweep": 2400
         },
-        "sourceVersion": "0.1.58"
+        "sourceVersion": "0.1.60"
       },
-      "sourceVersion": "0.1.58"
+      "sourceVersion": "0.1.60"
     }
   ],
   "media": [
@@ -1233,6 +1239,20 @@
       "project": "glass-tv",
       "path": "projects/glass-tv/media/screenshots/glass-tv-remote-update.png",
       "label": "glass tv remote update",
+      "kind": "image",
+      "provenance": "See project README and original media manifest"
+    },
+    {
+      "project": "glass-tv",
+      "path": "projects/glass-tv/media/screenshots/glass-tv-screen-share.png",
+      "label": "glass tv screen share",
+      "kind": "image",
+      "provenance": "See project README and original media manifest"
+    },
+    {
+      "project": "glass-tv",
+      "path": "projects/glass-tv/media/screenshots/glass-tv-wifi.png",
+      "label": "glass tv wifi",
       "kind": "image",
       "provenance": "See project README and original media manifest"
     },

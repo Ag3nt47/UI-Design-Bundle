@@ -97,3 +97,13 @@ button{font:inherit;color:inherit}
 .glass-tv-pair-code.is-hidden,.glass-tv-connected.is-hidden,.glass-tv-remote-progress.is-hidden { display:none; }
 @keyframes glass-tv-install { from { transform:translateX(-105%); } to { transform:translateX(320%); } }
 @media(prefers-reduced-motion:reduce) { .glass-tv-boot-wheel,.glass-tv-remote-progress.is-indeterminate i { animation:none; } }
+
+/* Passive badge and labeled service-free connectivity sheets. */
+.glass-tv-network-row{position:absolute;right:48px;bottom:25px;}
+.glass-tv-network-badge{width:330px;height:91px;text-align:left;padding:14px 18px 12px 72px;border-radius:22px;}
+.glass-tv-network-badge svg{position:absolute;left:20px;top:24px;width:35px;height:35px;fill:none;stroke:#a8ebff;stroke-width:2.3;stroke-linecap:round;}
+.glass-tv-network-badge circle{fill:#a8ebff;stroke:none;}
+.glass-tv-network-badge span{font-size:22px}.glass-tv-network-badge small{display:block;font-size:16px;color:#b6d7e8;margin-top:5px;}
+.glass-tv-connectivity-fixture{position:absolute;right:48px;top:34px;font-size:16px;color:#b6d7e8;pointer-events:none;}
+
+.glass-tv-connectivity-open .glass-tv-home,.glass-tv-connectivity-open .glass-tv-top{opacity:.2;}
