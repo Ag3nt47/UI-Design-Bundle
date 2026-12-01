@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GlassOS 0.1.60 — offline theme preview</title>
+<title>GlassOS 0.1.70 — offline theme preview</title>
 <link rel="stylesheet" href="glass-tv.css">
 <link rel="stylesheet" href="glass-tv-notifications.css">
 <link rel="stylesheet" href="glass-tv-wifi-panel.css">
@@ -18,7 +18,7 @@
     <div class="glass-tv-live-label" aria-hidden="true">MEDIA-FREE PREVIEW</div>
     <div id="glass-tv-chrome" class="glass-tv-chrome">
       <header class="glass-tv-top">
-        <div class="glass-tv-brand"><b>GlassOS</b><span>0.1.60 · OFFLINE UI PREVIEW</span></div>
+        <div class="glass-tv-brand"><b>GlassOS</b><span>0.1.70 · OFFLINE UI PREVIEW</span></div>
         <div class="glass-tv-clock"><span id="glass-tv-time">--:--</span><small id="glass-tv-date"></small></div>
       </header>
       <main id="glass-tv-home" class="glass-tv-home" aria-label="Glass TV home">
@@ -62,6 +62,7 @@
         <div class="glass-tv-tiles glass-tv-theme-tiles" data-focus-row="0">
           <button class="glass-tv-tile" data-action="theme" data-theme="aerial"><i class="glass-tv-swatch glass-tv-swatch-aerial"></i><span>Live 4K</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="aquarium"><i class="glass-tv-swatch glass-tv-swatch-aquarium"></i><span>Aquarium</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="undersea"><i class="glass-tv-swatch glass-tv-swatch-undersea"></i><span>Under the Sea</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="aurora"><i class="glass-tv-swatch glass-tv-swatch-aurora"></i><span>Aurora</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="ocean"><i class="glass-tv-swatch glass-tv-swatch-ocean"></i><span>Deep Ocean</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="sunset"><i class="glass-tv-swatch glass-tv-swatch-sunset"></i><span>Sunset</span></button>
@@ -92,7 +93,7 @@
         </div><p class="glass-tv-hint">Offline UI preview · Press Back to close</p>
       </aside>
       <aside id="glass-tv-remote" class="glass-tv-panel glass-tv-remote-panel is-hidden" aria-label="Remote Update" aria-hidden="true">
-        <h1>Remote Update</h1><p class="glass-tv-version">GlassOS 0.1.60</p>
+        <h1>Remote Update</h1><p class="glass-tv-version">GlassOS 0.1.70</p>
         <p class="glass-tv-fixture-note">Offline UI preview · sample states only · no pairing, download or install</p>
         <h2 id="glass-tv-remote-state">Remote Update stopped</h2>
         <p id="glass-tv-remote-detail" class="glass-tv-status">Choose a sample state below to inspect its presentation.</p>
@@ -106,6 +107,7 @@
           <button class="glass-tv-tile" data-action="remote-download"><span>Show Download 70%</span></button>
           <button class="glass-tv-tile" data-action="remote-failed"><span>Show Failed</span></button>
         </div><div class="glass-tv-tiles glass-tv-state-controls" data-focus-row="1">
+          <button class="glass-tv-tile" data-action="remote-complete"><span>Show Complete Once</span></button>
           <button id="glass-tv-force-update" class="glass-tv-tile is-hidden" data-action="remote-retry"><span>Force update</span></button>
           <button class="glass-tv-tile" data-action="remote-stop"><span>Stop Remote Update</span></button>
           <button class="glass-tv-tile" data-action="close"><span>Close</span></button>

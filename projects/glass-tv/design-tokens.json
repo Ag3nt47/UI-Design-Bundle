@@ -19,7 +19,9 @@
     "progress": "#34c759",
     "activity": "#5ac8fa",
     "warning": "#ffd60a",
-    "remoteProgress": "#a2f7ff"
+    "remoteProgress": "#a2f7ff",
+    "networkHealthy": "#8eecb2",
+    "networkAcquiring": "#ffe0a3"
   },
   "themes": {
     "aurora": [
@@ -57,6 +59,11 @@
       "#1d3b5c",
       "#6b8fb3",
       "#d9b98a"
+    ],
+    "undersea": [
+      "#052d42",
+      "#08748b",
+      "#29b6b2"
     ]
   },
   "typography": {
@@ -99,5 +106,5 @@
     "menuReveal": 650,
     "installSweep": 2400
   },
-  "sourceVersion": "0.1.60"
+  "sourceVersion": "0.1.70"
 }

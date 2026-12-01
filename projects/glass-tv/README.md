@@ -1,8 +1,8 @@
-# GlassOS 0.1.60 theme package
+# GlassOS 0.1.70 theme package
 
 Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment, Wi-Fi and Screen Share sheets, and clean-background mode without publishing the privileged webOS integration.
 
-This December 1 snapshot follows the GlassOS **0.1.60 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
+This December 1 snapshot follows the GlassOS **0.1.70 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
 
 [Open the service-free preview](reusable/index.html) directly in a browser. No build, package install, account or network connection is required.
 
@@ -10,7 +10,7 @@ This December 1 snapshot follows the GlassOS **0.1.60 presentation**. It remains
 
 ## Included
 
-- Seven theme treatments, with **Live 4K first and Aquarium second**, followed by Aurora, Deep Ocean, Sunset, Graphite and Forest.
+- Eight theme treatments, with **Live 4K first and Aquarium second**, followed by Under the Sea, Aurora, Deep Ocean, Sunset, Graphite and Forest. Under the Sea uses an original blue/teal gradient and matching swatch; no footage or resolution claim is included.
 - A 10-foot focus system with large targets, directional navigation, strong focused-state contrast and Back behavior.
 - A compositing-light glass treatment made from flat translucent layers, gradients, opacity and transforms.
 - GlassOS startup icon and exact “Loading GlassOS Homescreen” message, cleared after the menu paints.
@@ -19,13 +19,14 @@ This December 1 snapshot follows the GlassOS **0.1.60 presentation**. It remains
 - Conditional **24 px row-edge feathering** and room for every focused border, with navigation across overflowing rows and back.
 - A clean Quick Settings row with Remote Update, LG Store, Homebrew Store and Settings. App Updates, Picture, Sound and Network live inside Settings.
 - Remote Update's centered version label, connected check, cyan segmented download sample, pulsing download emblem and failure-only Force update control. All remote states are explicitly labeled **offline fixtures**; they make no connection or installation attempt.
+- The explicit “Show Complete Once” sample emits one success card for its fixed fixture completion. An in-page flag prevents repeats during navigation; browser storage also prevents repeats after reload. Stop and progress controls leave its five readable seconds intact.
 - Sample installation uses a **green** segment that travels continuously left to right, leaves the bar, then resets left every **2.4 seconds**. It carries no numeric install percentage.
 - A passive Available Networks badge, manual network selection, password show/hide and the owned TV keyboard. These use fixed synthetic networks; no scan or connection is performed. Password input is cleared on submit, Back, selection change and closing.
 - A Screen Share Inputs shortcut and guides for Apple, Windows and Android devices, with labeled synthetic receiver availability and explicit launch-result fixtures. No receiver opens.
 - “Preview Network State” in Settings cycles labeled Acquiring network address and Screen sharing active fixtures without changing any network.
 - Control Center sheet motion, update activity spinner/progress sample and a “View Scenery” mode.
 - Apps, inputs and quick tiles rank by this preview's local usage when returning home; the current selection stays reachable.
-- A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry.
+- A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry. Focusing a sheet input keeps that canvas anchored while each sheet retains its own scrolling.
 - Machine-readable [design tokens](design-tokens.json), [effect inventory](effects.json) and [extraction manifest](extraction-manifest.json).
 
 ## Deliberately excluded
@@ -37,7 +38,11 @@ This is a theme package, not the installable TV application. It does not include
 - Aerial catalogs, network video URLs, Aquarium/Aerial footage or third-party app artwork;
 - an IPK, device deployment script or auto-start configuration.
 
-The preview substitutes CSS ambience for the two live-video themes and uses synthetic tile labels. A product integration should inject licensed/local media and implement platform actions behind a narrow adapter.
+The preview substitutes CSS ambience for the live-video themes and uses synthetic tile labels. A product integration should inject licensed/local media and implement platform actions behind a narrow adapter.
+
+![Original Under the Sea gradient with synthetic launcher tiles](media/screenshots/glass-tv-undersea.png)
+
+![Sample completion notification](media/screenshots/glass-tv-complete.png)
 
 ![GlassOS loading presentation](media/screenshots/glass-tv-loading.png)
 
@@ -60,7 +65,7 @@ The preview substitutes CSS ambience for the two live-video themes and uses synt
 
 Theme and focus preferences are stored in browser `localStorage`. Delete those two values or use a private window for a fresh preview.
 
-The usage order is local too (`glass-tv-usage`). Settings → Network opens the offline Wi-Fi fixture; Inputs → Screen Share opens the device guide. The persistent fixture label distinguishes these from a TV connection. Settings → Preview Startup replays the loading treatment. Add `?state=loading` to hold that presentation for inspection; any key continues into the home menu. Remote Update's “Show…” controls supply fixed sample states, including a 70% download. The existing App Updates “Run Demo” is also a synthetic presentation sequence.
+The usage order and sample completion receipt are local too (`glass-tv-usage` and `glass-tv-completion-fixture`). Remove the receipt to replay that one labeled completion fixture. Settings → Network opens the offline Wi-Fi fixture; Inputs → Screen Share opens the device guide. The persistent fixture label distinguishes these from a TV connection. Settings → Preview Startup replays the loading treatment. Add `?state=loading` to hold that presentation for inspection; any key continues into the home menu. Remote Update's “Show…” controls supply fixed sample states, including a 70% download. The existing App Updates “Run Demo” is also a synthetic presentation sequence.
 
 ## Reuse
 

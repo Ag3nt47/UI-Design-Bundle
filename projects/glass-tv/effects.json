@@ -1,6 +1,6 @@
 {
   "project": "Glass TV",
-  "evidence": "service-free adaptation of authored GlassOS 0.1.60 presentation; validation.json records the browser check scope",
+  "evidence": "service-free adaptation of authored GlassOS 0.1.70 presentation; validation.json records the browser check scope",
   "effects": [
     {
       "id": "tile-focus",
@@ -103,6 +103,19 @@
       "trigger": "Available Networks badge, Settings Network or Screen Share Input",
       "behavior": "large fixed sheets with manual network selection, owned password keyboard and device-specific sharing instructions; all public adapter replies are explicitly synthetic",
       "source": "reusable/glass-tv-wifi-panel.js, glass-tv-screenshare-panel.js and glass-tv-connectivity.js"
+    },
+    {
+      "id": "undersea-gradient",
+      "trigger": "Under the Sea theme card",
+      "behavior": "Original blue/teal CSS gradient and matching swatch; explicitly media-free without a 4K playback claim",
+      "source": "reusable/glass-tv.css:.glass-tv-theme-undersea"
+    },
+    {
+      "id": "completion-once",
+      "trigger": "explicit Show Complete Once sample control",
+      "behavior": "One transient success card per labeled sample completion, retained across panel navigation and reload by a local fixture receipt; progress/Stop controls cannot resolve that card early",
+      "source": "reusable/glass-tv.js:remoteState",
+      "minimumReadableMs": 5000
     }
   ],
   "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
@@ -112,6 +125,6 @@
     "application launch or system service calls",
     "store or firmware update behavior"
   ],
-  "sourceVersion": "0.1.60",
+  "sourceVersion": "0.1.70",
   "snapshotDate": "2026-12-01"
 }

@@ -16,10 +16,10 @@
   var currentTile = null;
   var updateTimer = 0;
   var bootTimer = 0, lastHomeTile = null, panelParent = null;
-  var usage = {}, noticeSerial = 0, networkFixture = 0;
+  var usage = {}, noticeSerial = 0, networkFixture = 0, sampleCompletionShown = false;
   try { usage = JSON.parse(readPreference('glass-tv-usage', '{}')); if (!usage || typeof usage !== 'object') usage = {}; } catch (ignored) { usage = {}; }
   var backgroundView = false;
-  var themes = ['aurora', 'ocean', 'sunset', 'graphite', 'forest', 'aquarium', 'aerial'];
+  var themes = ['aurora', 'ocean', 'sunset', 'graphite', 'forest', 'aquarium', 'aerial', 'undersea'];
 
   function readPreference(key, fallback) {
     try { return window.localStorage.getItem(key) || fallback; } catch (error) { return fallback; }
@@ -35,6 +35,19 @@
     var top = Math.max(0, (stage.clientHeight - 1080 * scale) / 2);
     screen.style.transform = 'translate(' + left + 'px,' + top + 'px) scale(' + scale + ')';
   }
+
+  // Leaf sheets own their list scroll. Focusing an input must never pan the
+  // fixed television canvas or clip its opposite edge in a desktop browser.
+  function pinCanvasScroll() {
+    stage.scrollLeft = stage.scrollTop = screen.scrollLeft = screen.scrollTop = 0;
+    var scrolling = document.scrollingElement || document.documentElement;
+    if (scrolling) scrolling.scrollLeft = scrolling.scrollTop = 0;
+  }
+  document.addEventListener('focus', function () {
+    pinCanvasScroll();
+    window.setTimeout(pinCanvasScroll, 0);
+    if (window.requestAnimationFrame) window.requestAnimationFrame(pinCanvasScroll);
+  }, true);
 
   function updateClock() {
     var now = new Date();
@@ -136,7 +149,7 @@
     for (i = 0; i < themes.length; i += 1) screen.classList.remove('glass-tv-theme-' + themes[i]);
     screen.classList.add('glass-tv-theme-' + name);
     savePreference('glass-tv-theme', name);
-    if (!silent) showNotice((name === 'aerial' ? 'Live 4K' : name.charAt(0).toUpperCase() + name.slice(1)) + ' theme active');
+    if (!silent) showNotice((name === 'aerial' ? 'Live 4K' : name === 'undersea' ? 'Under the Sea' : name.charAt(0).toUpperCase() + name.slice(1)) + ' theme active');
   }
 
   function openPanel(panel) {
@@ -178,21 +191,25 @@
   }
 
   function remoteState(state) {
-    var pairing = state === 'pairing', connected = state !== 'stopped' && !pairing, downloading = state === 'downloading', installing = state === 'installing', failed = state === 'failed';
-    document.getElementById('glass-tv-remote-state').textContent = pairing ? 'Waiting for a computer' : downloading ? 'Downloading GlassOS update' : installing ? 'Installing GlassOS update' : failed ? 'Remote Update needs attention' : connected ? 'Computer paired' : 'Remote Update stopped';
+    var pairing = state === 'pairing', connected = state !== 'stopped' && !pairing, downloading = state === 'downloading', installing = state === 'installing', failed = state === 'failed', complete = state === 'complete';
+    document.getElementById('glass-tv-remote-state').textContent = complete ? 'GlassOS update complete' : pairing ? 'Waiting for a computer' : downloading ? 'Downloading GlassOS update' : installing ? 'Installing GlassOS update' : failed ? 'Remote Update needs attention' : connected ? 'Computer paired' : 'Remote Update stopped';
     document.getElementById('glass-tv-remote-detail').textContent = pairing ? 'Sample pairing code — no actual pairing session is created.' : installing ? 'Sample install phase; no percentage is reported.' : 'Offline sample state only. No application or device is changed.';
     var code = document.getElementById('glass-tv-pair-code'); code.textContent = pairing ? '042691' : ''; code.classList.toggle('is-hidden', !pairing);
     document.getElementById('glass-tv-connected').classList.toggle('is-hidden', !connected);
-    var progress = document.getElementById('glass-tv-remote-progress'); progress.classList.toggle('is-hidden', !downloading && !installing);
-    if (downloading) progress.setAttribute('aria-valuenow', '70'); else progress.removeAttribute('aria-valuenow');
+    var progress = document.getElementById('glass-tv-remote-progress'); progress.classList.toggle('is-hidden', !downloading && !installing && !complete);
+    if (downloading || complete) progress.setAttribute('aria-valuenow', complete ? '100' : '70'); else progress.removeAttribute('aria-valuenow');
     progress.classList.toggle('is-indeterminate', installing);
-    document.getElementById('glass-tv-remote-fill').style.width = downloading ? '70%' : '40%';
-    document.getElementById('glass-tv-remote-percent').textContent = downloading ? '70%' : installing ? 'Working' : '';
-    document.getElementById('glass-tv-remote-error').textContent = failed ? 'Sample install failure. Force update retries the retained package after releasing renderer memory in a TV integration.' : '';
+    document.getElementById('glass-tv-remote-fill').style.width = complete ? '100%' : downloading ? '70%' : '40%';
+    document.getElementById('glass-tv-remote-percent').textContent = complete ? '100%' : downloading ? '70%' : installing ? 'Working' : '';
+    document.getElementById('glass-tv-remote-error').textContent = failed ? 'Sample installation failed. Your downloaded package is kept. Force update releases GlassOS display memory before retrying in a TV integration.' : '';
     document.getElementById('glass-tv-force-update').classList.toggle('is-hidden', !failed);
     notifications.resolve('sample-download'); notifications.resolve('sample-failure'); notifications.resolve('sample-pairing');
     if (downloading) notifications.show({key: 'sample-download', title: 'GlassOS update downloading', message: 'Sample download state · 70%', progress: 70, downloading: true, persistent: true, reopen: true});
     if (failed) notifications.show({key: 'sample-failure', title: 'GlassOS update failed', message: 'Sample failure · open Remote Update and choose Force update.', level: 'error', persistent: true, reopen: true});
+    if (complete && !sampleCompletionShown && readPreference('glass-tv-completion-fixture', '') !== 'sample-070') {
+      var accepted = notifications.show({key: 'sample-complete-066', title: 'GlassOS update complete', message: 'Sample completion · installed and verified presentation only.', progress: 100, level: 'success', persistent: false, durationMs: 5000});
+      if (accepted !== null) { sampleCompletionShown = true; savePreference('glass-tv-completion-fixture', 'sample-070'); }
+    }
     if (pairing) notifications.show({key: 'sample-pairing', title: 'Pair your computer with GlassOS', message: 'Sample code 042691 · offline fixture only', persistent: true, reopen: true});
   }
 
@@ -245,8 +262,8 @@
     else if (action === 'remote') openPanel(remote);
     else if (action === 'wifi') openPanel(wifi);
     else if (action === 'share') openPanel(share);
-    else if (action.indexOf('remote-') === 0) { var states = {'remote-pair': 'pairing', 'remote-connect': 'connected', 'remote-download': 'downloading', 'remote-failed': 'failed', 'remote-retry': 'installing', 'remote-stop': 'stopped'}; remoteState(states[action] || 'stopped'); if (action === 'remote-retry') setFocus(tiles(remote)[0]); }
-    else if (action === 'network-fixture') { var labels = ['Acquiring network address', 'Screen sharing active', 'Offline network fixture']; document.querySelector('.glass-tv-network-badge small').textContent = labels[(networkFixture++) % labels.length] + ' · fixture'; }
+    else if (action.indexOf('remote-') === 0) { var states = {'remote-pair': 'pairing', 'remote-connect': 'connected', 'remote-download': 'downloading', 'remote-failed': 'failed', 'remote-retry': 'installing', 'remote-stop': 'stopped', 'remote-complete': 'complete'}; remoteState(states[action] || 'stopped'); if (action === 'remote-retry') setFocus(tiles(remote)[0]); }
+    else if (action === 'network-fixture') { var labels = ['Acquiring network address', 'Screen sharing active', 'Offline network fixture']; var badge = document.querySelector('.glass-tv-network-badge'), at = (networkFixture++) % labels.length; badge.querySelector('small').textContent = labels[at] + ' · fixture'; badge.setAttribute('data-network-state', ['acquiring', 'sharing', 'healthy'][at]); }
     else if (action === 'loading') previewBoot();
     else if (action === 'theme') { applyTheme(tile.getAttribute('data-theme')); closePanels(true); }
     else if (action === 'background') { closePanels(true); setBackgroundView(true); }

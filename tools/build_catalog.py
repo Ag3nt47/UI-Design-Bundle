@@ -14,7 +14,7 @@ DESCRIPTIONS = {
     "angerona": "Cyan security workbench · holographic orb · mask reveal · live telemetry art",
     "optimus": "Cyber maintenance console · starfield · reverse close · ring and character loaders",
     "palamedes": "Math instrument · Cyber / Slate / CRT · power sequence · screen and orbit effects",
-    "glass-tv": "GlassOS 0.1.60 · TV themes · Wi-Fi keyboard · Screen Share · loading icon · sliding notices · offline update fixtures",
+    "glass-tv": "GlassOS 0.1.70 · Under the Sea · TV themes · Wi-Fi keyboard · Screen Share · loading icon · sliding notices · offline update fixtures",
 }
 
 def write_crlf(path, content):
