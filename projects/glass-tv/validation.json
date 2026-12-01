@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "sourceVersion": "0.1.58",
+  "checks": 7,
+  "scenarios": [
+    "exact GlassOS loading message and authored icon over background while home is hidden",
+    "clean quick row with Remote Update, both stores, and Settings",
+    "far-right navigation returns left with full focus border and conditional row feather",
+    "Settings children return to Settings; most-used quick tile moves first after returning home",
+    "Live 4K and Aquarium lead the theme picker",
+    "clearly labeled sample pairing, connected check, measured fixture download and glowing emblem",
+    "Force update appears for failure; indeterminate green installation travels off the right edge and resets left"
+  ],
+  "quick": [
+    "Control Center",
+    "Remote Update",
+    "LG Store",
+    "Homebrew Store",
+    "Manage Apps",
+    "View Scenery",
+    "PC Games",
+    "Settings"
+  ],
+  "themeOrder": [
+    "Live 4K",
+    "Aquarium",
+    "Aurora",
+    "Deep Ocean",
+    "Sunset",
+    "Graphite",
+    "Forest"
+  ],
+  "geometry": {
+    "label": "Settings",
+    "left": 1597.4000244140625,
+    "right": 1830.5999755859375,
+    "top": 732.3699951171875,
+    "bottom": 860.6300048828125,
+    "fade": "true",
+    "page": 0
+  },
+  "install": {
+    "color": "linear-gradient(90deg, rgb(101, 215, 145), rgb(181, 255, 208))",
+    "duration": "2.4s",
+    "timing": "linear",
+    "direction": "normal",
+    "frames": [
+      "translateX(-105%)",
+      "translateX(320%)"
+    ]
+  },
+  "sweep": {
+    "start": -457.8,
+    "end": 1394.43,
+    "reset": -457.028,
+    "width": 1090
+  },
+  "errors": [],
+  "externalRequests": [],
+  "scope": "isolated service-free browser adaptation; sample fixture states and synthetic clock; no TV or native system operations"
+}

@@ -15,11 +15,11 @@
     },
     {
       "project": "glass-tv",
-      "preservedFiles": 4
+      "preservedFiles": 12
     }
   ],
-  "preservedBytes": 23518410,
-  "textFilesScanned": 484,
+  "preservedBytes": 25398877,
+  "textFilesScanned": 489,
   "pythonFilesParsed": 385,
   "failures": [],
   "gallery": {

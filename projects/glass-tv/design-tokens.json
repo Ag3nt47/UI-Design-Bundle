@@ -1,30 +1,63 @@
 {
   "project": "Glass TV",
-  "snapshotDate": "2026-11-30",
+  "snapshotDate": "2026-12-01",
   "target": {
-    "surfacePx": [1920, 1080],
+    "surfacePx": [
+      1920,
+      1080
+    ],
     "viewingMode": "10-foot television UI",
     "browserBaseline": "ES5-compatible JavaScript; transform/opacity-first motion"
   },
   "colors": {
     "background": "#0b1020",
-    "glass": "rgba(255,255,255,0.10)",
-    "edge": "rgba(255,255,255,0.22)",
-    "focus": "rgba(255,255,255,0.32)",
+    "glass": "rgba(9,18,34,0.30)",
+    "edge": "rgba(221,235,255,0.25)",
+    "focus": "rgba(25,75,132,0.76)",
     "text": "#f4f6fb",
     "muted": "rgba(244,246,251,0.64)",
     "progress": "#34c759",
     "activity": "#5ac8fa",
-    "warning": "#ffd60a"
+    "warning": "#ffd60a",
+    "remoteProgress": "#a2f7ff"
   },
   "themes": {
-    "aurora": ["#0b1020", "rgba(92,120,255,0.55)", "rgba(255,110,170,0.40)", "rgba(60,210,200,0.40)"],
-    "ocean": ["#041626", "rgba(40,140,255,0.55)", "rgba(0,200,190,0.45)"],
-    "sunset": ["#1c0b1a", "rgba(255,120,60,0.55)", "rgba(200,60,160,0.50)"],
-    "graphite": ["#111317", "rgba(150,160,180,0.30)", "rgba(90,100,120,0.35)"],
-    "forest": ["#0a1a12", "rgba(70,190,120,0.45)", "rgba(200,220,90,0.30)"],
-    "aquariumFallback": ["#06344e", "#087487", "#d49a4c"],
-    "aerialFallback": ["#1d3b5c", "#6b8fb3", "#d9b98a"]
+    "aurora": [
+      "#0b1020",
+      "rgba(92,120,255,0.55)",
+      "rgba(255,110,170,0.40)",
+      "rgba(60,210,200,0.40)"
+    ],
+    "ocean": [
+      "#041626",
+      "rgba(40,140,255,0.55)",
+      "rgba(0,200,190,0.45)"
+    ],
+    "sunset": [
+      "#1c0b1a",
+      "rgba(255,120,60,0.55)",
+      "rgba(200,60,160,0.50)"
+    ],
+    "graphite": [
+      "#111317",
+      "rgba(150,160,180,0.30)",
+      "rgba(90,100,120,0.35)"
+    ],
+    "forest": [
+      "#0a1a12",
+      "rgba(70,190,120,0.45)",
+      "rgba(200,220,90,0.30)"
+    ],
+    "aquariumFallback": [
+      "#06344e",
+      "#087487",
+      "#d49a4c"
+    ],
+    "aerialFallback": [
+      "#1d3b5c",
+      "#6b8fb3",
+      "#d9b98a"
+    ]
   },
   "typography": {
     "family": "SF Pro Display, Helvetica Neue, LG Smart UI, Arial, sans-serif",
@@ -35,19 +68,36 @@
   },
   "geometry": {
     "pageInsetPx": 96,
-    "tilePx": [240, 150],
+    "tilePx": [
+      264,
+      165
+    ],
     "tileGapPx": 28,
     "tileRadiusPx": 26,
     "panelRadiusPx": 40,
     "panelInsetPx": 40,
-    "focusedScale": 1.08
+    "focusedScale": 1.06,
+    "quickTilePx": [
+      220,
+      121
+    ],
+    "focusCushionPx": 32,
+    "rowFeatherPx": 24
   },
   "motionMs": {
     "focus": 120,
     "rowPan": 150,
     "panel": 180,
-    "notice": 160,
     "backgroundView": 180,
-    "spinnerRotation": 750
-  }
+    "spinnerRotation": 750,
+    "noticeEnter": 380,
+    "noticeExit": 280,
+    "noticeReadableMinimum": 5000,
+    "noticeSlotMove": 300,
+    "downloadEmblemPulse": 1600,
+    "bootSpinnerRotation": 1500,
+    "menuReveal": 650,
+    "installSweep": 2400
+  },
+  "sourceVersion": "0.1.58"
 }

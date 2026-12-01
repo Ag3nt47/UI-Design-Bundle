@@ -1,0 +1,71 @@
+/* Append after style.css. Three cards inside the 1920x1080 title-safe area. */
+.glass-tv-notifications { position: absolute; z-index: 100; top: 48px; left: 50%;
+  width: 1656px; margin-left: -828px; display: flex; justify-content: center;
+  align-items: flex-start; pointer-events: none; }
+.glass-tv-toast-slot { flex: 0 0 536px; width: 536px; margin: 0 8px; }
+.glass-tv-toast-slot:empty { display: none; }
+@media (max-width: 1750px) {
+  .glass-tv-notifications { left: 32px; width: calc(100% - 64px); margin-left: 0; }
+  .glass-tv-toast-slot { flex: 0 1 536px; min-width: 0; max-width: 100%; }
+}
+.glass-tv-toast { position: relative; display: flex; align-items: flex-start; box-sizing: border-box;
+  min-height: 112px; width: 100%; padding: 20px 48px 20px 20px; border-radius: 22px;
+  border: 1px solid rgba(113,197,255,0.55); color: #f4f6fb;
+  background: rgba(10,23,42,0.96); pointer-events: auto;
+  box-shadow: inset 0 1px 0 rgba(226,244,255,0.22), 0 0 16px rgba(28,139,255,0.18), 0 12px 30px rgba(0,0,0,0.38);
+  -webkit-animation: glass-tv-toast-enter 0.38s cubic-bezier(0.2,0.8,0.2,1) both;
+  animation: glass-tv-toast-enter 0.38s cubic-bezier(0.2,0.8,0.2,1) both; }
+.glass-tv-toast--exiting { pointer-events: none;
+  -webkit-animation: glass-tv-toast-exit 0.28s cubic-bezier(0.4,0,0.6,1) both;
+  animation: glass-tv-toast-exit 0.28s cubic-bezier(0.4,0,0.6,1) both; }
+.glass-tv-toast-content { flex: 1 1 auto; min-width: 0; }
+.glass-tv-toast-title { display: block; font-size: 23px; line-height: 1.2; font-weight: 500; }
+.glass-tv-toast-message { display: block; margin-top: 5px; font-size: 20px; line-height: 1.3;
+  color: rgba(244,246,251,0.84); overflow-wrap: break-word; word-wrap: break-word; }
+.glass-tv-toast-mark { flex: 0 0 28px; box-sizing: border-box; width: 28px; height: 28px; margin: 1px 12px 0 0;
+  border: 2px solid #71c5ff; border-radius: 14px; color: #a9dbff;
+  font-size: 21px; font-weight: 500; line-height: 24px; text-align: center; }
+.glass-tv-toast--success .glass-tv-toast-mark { color: #8eecb2; border-color: #68db95; }
+.glass-tv-toast-check { display: block; width: 24px; height: 24px; }
+.glass-tv-toast-check path { fill: none; stroke: #8eecb2; stroke-width: 2.8; stroke-linecap: round;
+  stroke-linejoin: round; stroke-dasharray: 36; stroke-dashoffset: 0;
+  -webkit-animation: glass-tv-toast-check 0.4s ease-out; animation: glass-tv-toast-check 0.4s ease-out; }
+.glass-tv-toast--warning .glass-tv-toast-mark { color: #ffe0a3; border-color: #eab557; }
+.glass-tv-toast--error .glass-tv-toast-mark { color: #ffb4bb; border-color: #f4818e; }
+.glass-tv-toast--error { border-color: rgba(244,129,142,0.62); }
+.glass-tv-toast--downloading .glass-tv-toast-mark { color: #b9faff; border-color: #79e9f5;
+  -webkit-animation: glass-tv-download-pulse 1.6s ease-in-out infinite; animation: glass-tv-download-pulse 1.6s ease-in-out infinite; }
+@-webkit-keyframes glass-tv-download-pulse { 0%, 100% { -webkit-transform: scale(1); box-shadow: 0 0 7px rgba(99,226,255,0.35); }
+  50% { -webkit-transform: scale(1.13); box-shadow: 0 0 20px rgba(99,226,255,0.9); } }
+@keyframes glass-tv-download-pulse { 0%, 100% { transform: scale(1); box-shadow: 0 0 7px rgba(99,226,255,0.35); }
+  50% { transform: scale(1.13); box-shadow: 0 0 20px rgba(99,226,255,0.9); } }
+.glass-tv-toast-dismiss { position: absolute; top: 13px; right: 12px; width: 28px; height: 28px;
+  border: 1px solid rgba(221,235,255,0.28); border-radius: 14px; background: rgba(255,255,255,0.06);
+  color: #f4f6fb; font: inherit; font-size: 24px; line-height: 22px; text-align: center; }
+.glass-tv-toast-dismiss:hover, .glass-tv-toast-dismiss:focus { outline: none; border-color: #71c5ff;
+  background: rgba(25,75,132,0.76); box-shadow: 0 0 10px rgba(28,139,255,0.55); }
+.glass-tv-toast--persistent { padding-bottom: 42px; }
+.glass-tv-toast-hint { position: absolute; left: 60px; bottom: 14px; font-size: 15px;
+  line-height: 1.1; color: rgba(244,246,251,0.62); }
+.glass-tv-toast-hint:before { content: ''; display: inline-block; width: 9px; height: 9px;
+  margin-right: 7px; border-radius: 50%; background: #ee6575; }
+.glass-tv-toast-progress { height: 5px; margin-top: 13px; border-radius: 3px;
+  overflow: hidden; background: rgba(255,255,255,0.16); }
+.glass-tv-toast-progress i { display: block; height: 100%; background: #71c5ff; }
+@-webkit-keyframes glass-tv-toast-enter { from { opacity: 0; -webkit-transform: translateY(-32px); transform: translateY(-32px); }
+  to { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); } }
+@keyframes glass-tv-toast-enter { from { opacity: 0; transform: translateY(-32px); } to { opacity: 1; transform: translateY(0); } }
+@-webkit-keyframes glass-tv-toast-exit { from { opacity: 1; -webkit-transform: translateY(0); transform: translateY(0); }
+  to { opacity: 0; -webkit-transform: translateY(-32px); transform: translateY(-32px); } }
+@keyframes glass-tv-toast-exit { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-32px); } }
+@-webkit-keyframes glass-tv-toast-check { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+@keyframes glass-tv-toast-check { from { stroke-dashoffset: 36; } to { stroke-dashoffset: 0; } }
+@-webkit-keyframes glass-tv-toast-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes glass-tv-toast-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .glass-tv-toast, .glass-tv-toast--exiting { -webkit-animation: none; animation: none; }
+  .glass-tv-toast-slot { -webkit-transition: none !important; transition: none !important; }
+  .glass-tv-toast-check path { -webkit-animation: none; animation: none; }
+  .glass-tv-toast--downloading .glass-tv-toast-mark { -webkit-animation: none; animation: none; box-shadow: 0 0 12px rgba(99,226,255,0.6); }
+}
+.glass-tv-background-view .glass-tv-notifications { visibility: hidden; }

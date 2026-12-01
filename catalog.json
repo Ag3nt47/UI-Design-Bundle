@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-11-30",
+  "snapshotDate": "2026-12-01",
   "projects": [
     {
       "id": "angerona",
@@ -761,20 +761,20 @@
     },
     {
       "id": "glass-tv",
-      "name": "Glass TV",
-      "description": "10-foot glass launcher \u00b7 seven TV themes \u00b7 remote focus \u00b7 Control Center \u00b7 busy states",
+      "name": "GlassOS",
+      "description": "GlassOS 0.1.58 \u00b7 seven TV themes \u00b7 soft row edges \u00b7 loading icon \u00b7 sliding notices \u00b7 Remote Update preview",
       "readme": "projects/glass-tv/README.md",
-      "sourceFiles": 4,
-      "sourceBytes": 790172,
+      "sourceFiles": 12,
+      "sourceBytes": 2670639,
       "effects": {
         "project": "Glass TV",
-        "evidence": "service-free adaptation of the locally authored and TV-verified Glass launcher presentation layer",
+        "evidence": "service-free adaptation of authored GlassOS 0.1.58 presentation; validation.json records the browser check scope",
         "effects": [
           {
             "id": "tile-focus",
             "trigger": "directional remote or keyboard navigation",
             "durationMs": 120,
-            "behavior": "scale 1 to 1.08, brighter glass fill and rim, larger lift shadow",
+            "behavior": "scale 1 to 1.06, blue glass fill/rim and glow, with focus cushions kept inside row bounds",
             "source": "reusable/glass-tv.css:.glass-tv-tile.is-focused"
           },
           {
@@ -808,10 +808,12 @@
           },
           {
             "id": "notice",
-            "trigger": "theme change, panel action or completion",
-            "durationMs": 160,
-            "behavior": "bottom notice fades and translates 24 px",
-            "source": "reusable/glass-tv.css:.glass-tv-notice"
+            "trigger": "theme/action result or labeled sample remote state",
+            "durationMs": 380,
+            "behavior": "top card enters downward from -32px and leaves upward; occupied slots wait for exit, same-key reopening remains safe",
+            "source": "reusable/glass-tv-notifications.js and .css",
+            "exitDurationMs": 280,
+            "minimumReadableMs": 5000
           },
           {
             "id": "view-background",
@@ -819,19 +821,65 @@
             "durationMs": 180,
             "behavior": "all chrome fades to zero; any key restores it",
             "source": "reusable/glass-tv.css:.glass-tv-background-view"
+          },
+          {
+            "id": "row-feather",
+            "trigger": "a row has hidden cards beyond a horizontal edge",
+            "durationMs": 150,
+            "behavior": "24px alpha fade only on overflowing edges; selected border stays in the opaque padded area",
+            "source": "reusable/glass-tv.css:.glass-tv-row[data-row-left-fade]"
+          },
+          {
+            "id": "home-loading",
+            "trigger": "home creation, Preview Startup, or documented held loading fixture",
+            "durationMs": 1500,
+            "iterations": "infinite while loading",
+            "behavior": "Glass cube inside rotating cyan rim and exact Loading GlassOS Homescreen message; finishes after home paint",
+            "source": "reusable/index.html:#glass-tv-boot-screen"
+          },
+          {
+            "id": "download-emblem",
+            "trigger": "explicit sample download state",
+            "durationMs": 1600,
+            "iterations": "infinite while downloading",
+            "behavior": "cyan download emblem pulses with a glow; fixture labels distinguish supplied sample percent from a real operation",
+            "source": "reusable/glass-tv-notifications.css:.glass-tv-toast--downloading"
+          },
+          {
+            "id": "remote-update-states",
+            "trigger": "explicit offline fixture controls",
+            "behavior": "centered GlassOS version, green connected check, segmented cyan download bar, failure-only Force update, indeterminate sample install",
+            "source": "reusable/glass-tv.js:remoteState"
+          },
+          {
+            "id": "menu-reveal",
+            "trigger": "home is painted or restored over the scenery",
+            "durationMs": 650,
+            "behavior": "home chrome fades into view with cubic-bezier(0.22,0.61,0.36,1)",
+            "source": "reusable/glass-tv.css:.glass-tv-chrome"
+          },
+          {
+            "id": "install-sweep",
+            "trigger": "sample installation after Force update",
+            "durationMs": 2400,
+            "iterations": "infinite, normal direction",
+            "behavior": "green segment travels continuously from -105% to 320%, fully off the right edge, then resets left; no percentage claimed",
+            "source": "reusable/glass-tv.css:@keyframes glass-tv-install"
           }
         ],
-        "reducedMotion": "All animation and transition durations collapse to 0.001 ms; ambient CSS motion is disabled.",
+        "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
         "notIncluded": [
           "live video footage",
           "webOS decoder lifecycle",
           "application launch or system service calls",
           "store or firmware update behavior"
-        ]
+        ],
+        "sourceVersion": "0.1.58",
+        "snapshotDate": "2026-12-01"
       },
       "tokens": {
         "project": "Glass TV",
-        "snapshotDate": "2026-11-30",
+        "snapshotDate": "2026-12-01",
         "target": {
           "surfacePx": [
             1920,
@@ -842,14 +890,15 @@
         },
         "colors": {
           "background": "#0b1020",
-          "glass": "rgba(255,255,255,0.10)",
-          "edge": "rgba(255,255,255,0.22)",
-          "focus": "rgba(255,255,255,0.32)",
+          "glass": "rgba(9,18,34,0.30)",
+          "edge": "rgba(221,235,255,0.25)",
+          "focus": "rgba(25,75,132,0.76)",
           "text": "#f4f6fb",
           "muted": "rgba(244,246,251,0.64)",
           "progress": "#34c759",
           "activity": "#5ac8fa",
-          "warning": "#ffd60a"
+          "warning": "#ffd60a",
+          "remoteProgress": "#a2f7ff"
         },
         "themes": {
           "aurora": [
@@ -899,24 +948,39 @@
         "geometry": {
           "pageInsetPx": 96,
           "tilePx": [
-            240,
-            150
+            264,
+            165
           ],
           "tileGapPx": 28,
           "tileRadiusPx": 26,
           "panelRadiusPx": 40,
           "panelInsetPx": 40,
-          "focusedScale": 1.08
+          "focusedScale": 1.06,
+          "quickTilePx": [
+            220,
+            121
+          ],
+          "focusCushionPx": 32,
+          "rowFeatherPx": 24
         },
         "motionMs": {
           "focus": 120,
           "rowPan": 150,
           "panel": 180,
-          "notice": 160,
           "backgroundView": 180,
-          "spinnerRotation": 750
-        }
-      }
+          "spinnerRotation": 750,
+          "noticeEnter": 380,
+          "noticeExit": 280,
+          "noticeReadableMinimum": 5000,
+          "noticeSlotMove": 300,
+          "downloadEmblemPulse": 1600,
+          "bootSpinnerRotation": 1500,
+          "menuReveal": 650,
+          "installSweep": 2400
+        },
+        "sourceVersion": "0.1.58"
+      },
+      "sourceVersion": "0.1.58"
     }
   ],
   "media": [
@@ -1148,6 +1212,27 @@
       "project": "glass-tv",
       "path": "projects/glass-tv/media/screenshots/glass-tv-aurora.png",
       "label": "glass tv aurora",
+      "kind": "image",
+      "provenance": "See project README and original media manifest"
+    },
+    {
+      "project": "glass-tv",
+      "path": "projects/glass-tv/media/screenshots/glass-tv-installing.png",
+      "label": "glass tv installing",
+      "kind": "image",
+      "provenance": "See project README and original media manifest"
+    },
+    {
+      "project": "glass-tv",
+      "path": "projects/glass-tv/media/screenshots/glass-tv-loading.png",
+      "label": "glass tv loading",
+      "kind": "image",
+      "provenance": "See project README and original media manifest"
+    },
+    {
+      "project": "glass-tv",
+      "path": "projects/glass-tv/media/screenshots/glass-tv-remote-update.png",
+      "label": "glass tv remote update",
       "kind": "image",
       "provenance": "See project README and original media manifest"
     },

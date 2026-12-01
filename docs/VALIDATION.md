@@ -33,6 +33,9 @@ Screenshots cover actual rendered application states rather than substitute mock
 - The preview uses synthetic tiles and CSS-only substitutes for Aquarium and Aerial Scenery. No third-party footage or remote catalog is bundled.
 - Arrow keys, Enter and Escape exercise the same 10-foot navigation states expected from a TV remote. Theme and focus preferences use browser `localStorage` only.
 - Static inspection checks the seven theme identifiers, Control Center transition, focus scaling, activity spinner, reduced-motion handling and absence of external URLs.
+- The December 1 presentation refresh tracks GlassOS 0.1.58. Its notification lifecycle has ten deterministic timing/queue scenarios, including full readable time, lost animation events, same-key reopening, hidden time and shutdown cleanup. The adapted JavaScript also parses on the older Node 0.12.2 runtime used for compatibility checks.
+- The real Chrome acceptance check exercises seven groups: the exact loading icon/message and 650 ms menu reveal, clean quick row, far-right-and-back navigation with conditional feathering, Settings child/back/usage ordering, theme order, labeled sample remote states with download glow, and failed-update retry with a green indeterminate install segment. Deterministic animation sampling proves that the segment leaves right and resets left, using a 2.4-second linear normal-direction cycle. It reports zero page errors and zero external requests. This is a browser adaptation check, not a TV boot or native service check.
+- The four GlassOS screenshots capture only the isolated service-free preview. App labels, pairing code, computer label and update progress are synthetic fixture data. The home and Remote Update captures use a synthetic noon clock; the loading capture holds the authored overlay through its documented fixture query.
 
 ## Gallery and publication
 

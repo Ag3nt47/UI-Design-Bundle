@@ -6,12 +6,16 @@
   var home = document.getElementById('glass-tv-home');
   var control = document.getElementById('glass-tv-control');
   var updates = document.getElementById('glass-tv-updates');
-  var notice = document.getElementById('glass-tv-notice');
-  var noticeText = document.getElementById('glass-tv-notice-text');
+  var settings = document.getElementById('glass-tv-settings');
+  var remote = document.getElementById('glass-tv-remote');
+  var panels = [control, updates, settings, remote];
+  var notifications = window.GlassTVNotifications.create({container: screen});
   var currentScope = home;
   var currentTile = null;
-  var noticeTimer = 0;
   var updateTimer = 0;
+  var bootTimer = 0, lastHomeTile = null, panelParent = null;
+  var usage = {}, noticeSerial = 0;
+  try { usage = JSON.parse(readPreference('glass-tv-usage', '{}')); if (!usage || typeof usage !== 'object') usage = {}; } catch (ignored) { usage = {}; }
   var backgroundView = false;
   var themes = ['aurora', 'ocean', 'sunset', 'graphite', 'forest', 'aquarium', 'aerial'];
 
@@ -41,7 +45,39 @@
   }
 
   function tiles(scope) {
-    return Array.prototype.slice.call(scope.querySelectorAll('.glass-tv-tile'));
+    return Array.prototype.slice.call(scope.querySelectorAll('.glass-tv-tile')).filter(function (tile) { return !tile.classList.contains('is-hidden'); });
+  }
+
+  function updateFade(box) {
+    var row = box.parentNode, last = box.lastElementChild, shift = box._glassShift || 0;
+    if (!row.classList.contains('glass-tv-row')) return;
+    var end = last ? last.offsetLeft + last.offsetWidth - shift : 0;
+    row.setAttribute('data-row-left-fade', shift > 0.5 ? 'true' : 'false');
+    row.setAttribute('data-row-right-fade', end > box.clientWidth + 0.5 ? 'true' : 'false');
+  }
+
+  function revealTile(tile) {
+    var box = tile.parentNode;
+    if (!box || !box.parentNode.classList.contains('glass-tv-row')) return;
+    var shift = box._glassShift || 0, left = tile.offsetLeft, right = left + tile.offsetWidth;
+    if (left < shift) shift = left;
+    else if (right > shift + box.clientWidth) shift = right - box.clientWidth;
+    box._glassShift = Math.max(0, shift);
+    box.style.transform = 'translateX(' + (-box._glassShift) + 'px)';
+    updateFade(box);
+  }
+
+  function usageKey(tile) { return (tile.getAttribute('data-action') + ':' + tile.textContent.replace(/\s+/g, ' ').trim()).slice(0, 128); }
+  function rankHome() {
+    var rows = home.querySelectorAll('.glass-tv-tiles');
+    for (var i = 0; i < rows.length; i++) {
+      var box = rows[i], items = Array.prototype.slice.call(box.children);
+      items.forEach(function (tile, at) { if (typeof tile._sourceOrder !== 'number') tile._sourceOrder = at; });
+      var score = function (tile) { var value = usage[usageKey(tile)]; return typeof value === 'number' && isFinite(value) && value >= 0 && value <= 100000 ? value : 0; };
+      items.sort(function (a, b) { return score(b) - score(a) || a._sourceOrder - b._sourceOrder; });
+      items.forEach(function (tile) { box.appendChild(tile); });
+      box._glassShift = 0; box.style.transform = 'translateX(0px)'; updateFade(box);
+    }
   }
 
   function rowFor(tile) {
@@ -55,6 +91,7 @@
     for (i = 0; i < all.length; i += 1) all[i].classList.remove('is-focused');
     tile.classList.add('is-focused');
     currentTile = tile;
+    revealTile(tile);
     savePreference('glass-tv-focus', tile.textContent.replace(/\s+/g, ' ').trim());
   }
 
@@ -88,39 +125,67 @@
   }
 
   function showNotice(message) {
-    window.clearTimeout(noticeTimer);
-    noticeText.textContent = message;
-    notice.classList.remove('is-hidden');
-    noticeTimer = window.setTimeout(function () { notice.classList.add('is-hidden'); }, 2200);
+    notifications.show({key: 'preview-' + (++noticeSerial), title: 'GlassOS', message: message, persistent: false});
   }
 
-  function applyTheme(name) {
+  function applyTheme(name, silent) {
     var i;
     if (themes.indexOf(name) < 0) name = 'aurora';
     for (i = 0; i < themes.length; i += 1) screen.classList.remove('glass-tv-theme-' + themes[i]);
     screen.classList.add('glass-tv-theme-' + name);
     savePreference('glass-tv-theme', name);
-    showNotice((name === 'aerial' ? 'Aerial Scenery' : name.charAt(0).toUpperCase() + name.slice(1)) + ' theme active');
+    if (!silent) showNotice((name === 'aerial' ? 'Live 4K' : name.charAt(0).toUpperCase() + name.slice(1)) + ' theme active');
   }
 
   function openPanel(panel) {
-    control.classList.add('is-hidden');
-    updates.classList.add('is-hidden');
-    control.setAttribute('aria-hidden', 'true');
-    updates.setAttribute('aria-hidden', 'true');
+    if (currentScope === home) lastHomeTile = currentTile;
+    panelParent = panel === updates && currentScope === settings ? settings : null;
+    panels.forEach(function (item) { item.classList.add('is-hidden'); item.setAttribute('aria-hidden', 'true'); });
     panel.classList.remove('is-hidden');
     panel.setAttribute('aria-hidden', 'false');
     currentScope = panel;
     restoreFocus(panel);
   }
 
-  function closePanels() {
-    control.classList.add('is-hidden');
-    updates.classList.add('is-hidden');
-    control.setAttribute('aria-hidden', 'true');
-    updates.setAttribute('aria-hidden', 'true');
+  function closePanels(forceHome) {
+    if (!forceHome && currentScope === updates && panelParent === settings) { openPanel(settings); return; }
+    panels.forEach(function (item) { item.classList.add('is-hidden'); item.setAttribute('aria-hidden', 'true'); });
     currentScope = home;
-    restoreFocus(home);
+    rankHome();
+    if (lastHomeTile && home.contains(lastHomeTile)) setFocus(lastHomeTile); else restoreFocus(home);
+  }
+
+  function finishBoot() {
+    window.clearTimeout(bootTimer);
+    screen.removeAttribute('data-home-loading');
+    document.getElementById('glass-tv-boot-screen').classList.add('is-hidden');
+    document.getElementById('glass-tv-boot-screen').setAttribute('aria-hidden', 'true');
+  }
+
+  function previewBoot() {
+    closePanels(true); screen.setAttribute('data-home-loading', 'true');
+    document.getElementById('glass-tv-boot-screen').classList.remove('is-hidden');
+    document.getElementById('glass-tv-boot-screen').setAttribute('aria-hidden', 'false');
+    bootTimer = window.setTimeout(finishBoot, 1800);
+  }
+
+  function remoteState(state) {
+    var pairing = state === 'pairing', connected = state !== 'stopped' && !pairing, downloading = state === 'downloading', installing = state === 'installing', failed = state === 'failed';
+    document.getElementById('glass-tv-remote-state').textContent = pairing ? 'Waiting for a computer' : downloading ? 'Downloading GlassOS update' : installing ? 'Installing GlassOS update' : failed ? 'Remote Update needs attention' : connected ? 'Computer paired' : 'Remote Update stopped';
+    document.getElementById('glass-tv-remote-detail').textContent = pairing ? 'Sample pairing code — no actual pairing session is created.' : installing ? 'Sample install phase; no percentage is reported.' : 'Offline sample state only. No application or device is changed.';
+    var code = document.getElementById('glass-tv-pair-code'); code.textContent = pairing ? '042691' : ''; code.classList.toggle('is-hidden', !pairing);
+    document.getElementById('glass-tv-connected').classList.toggle('is-hidden', !connected);
+    var progress = document.getElementById('glass-tv-remote-progress'); progress.classList.toggle('is-hidden', !downloading && !installing);
+    if (downloading) progress.setAttribute('aria-valuenow', '70'); else progress.removeAttribute('aria-valuenow');
+    progress.classList.toggle('is-indeterminate', installing);
+    document.getElementById('glass-tv-remote-fill').style.width = downloading ? '70%' : '40%';
+    document.getElementById('glass-tv-remote-percent').textContent = downloading ? '70%' : installing ? 'Working' : '';
+    document.getElementById('glass-tv-remote-error').textContent = failed ? 'Sample install failure. Force update retries the retained package after releasing renderer memory in a TV integration.' : '';
+    document.getElementById('glass-tv-force-update').classList.toggle('is-hidden', !failed);
+    notifications.resolve('sample-download'); notifications.resolve('sample-failure'); notifications.resolve('sample-pairing');
+    if (downloading) notifications.show({key: 'sample-download', title: 'GlassOS update downloading', message: 'Sample download state · 70%', progress: 70, downloading: true, persistent: true, reopen: true});
+    if (failed) notifications.show({key: 'sample-failure', title: 'GlassOS update failed', message: 'Sample failure · open Remote Update and choose Force update.', level: 'error', persistent: true, reopen: true});
+    if (pairing) notifications.show({key: 'sample-pairing', title: 'Pair your computer with GlassOS', message: 'Sample code 042691 · offline fixture only', persistent: true, reopen: true});
   }
 
   function setBackgroundView(active) {
@@ -164,11 +229,16 @@
 
   function activate(tile) {
     if (!tile) return;
+    if (home.contains(tile)) { var key = usageKey(tile), value = usage[key]; usage[key] = typeof value === 'number' && isFinite(value) && value >= 0 && value < 100000 ? value + 1 : 1; savePreference('glass-tv-usage', JSON.stringify(usage)); }
     var action = tile.getAttribute('data-action');
     if (action === 'control') openPanel(control);
     else if (action === 'updates') openPanel(updates);
-    else if (action === 'theme') { applyTheme(tile.getAttribute('data-theme')); closePanels(); }
-    else if (action === 'background') { closePanels(); setBackgroundView(true); }
+    else if (action === 'settings') openPanel(settings);
+    else if (action === 'remote') openPanel(remote);
+    else if (action.indexOf('remote-') === 0) { var states = {'remote-pair': 'pairing', 'remote-connect': 'connected', 'remote-download': 'downloading', 'remote-failed': 'failed', 'remote-retry': 'installing', 'remote-stop': 'stopped'}; remoteState(states[action] || 'stopped'); if (action === 'remote-retry') setFocus(tiles(remote)[0]); }
+    else if (action === 'loading') previewBoot();
+    else if (action === 'theme') { applyTheme(tile.getAttribute('data-theme')); closePanels(true); }
+    else if (action === 'background') { closePanels(true); setBackgroundView(true); }
     else if (action === 'demo-update') runUpdateDemo();
     else if (action === 'close') closePanels();
     else showNotice(tile.getAttribute('data-message') || 'Preview action');
@@ -176,6 +246,7 @@
 
   function onKey(event) {
     var code = event.keyCode;
+    if (screen.hasAttribute('data-home-loading')) { event.preventDefault(); finishBoot(); return; }
     if (backgroundView) {
       event.preventDefault();
       setBackgroundView(false);
@@ -199,9 +270,14 @@
     if (tile && tile.classList.contains('glass-tv-tile')) { setFocus(tile); activate(tile); }
   });
   window.addEventListener('resize', scalePreview);
-  applyTheme(readPreference('glass-tv-theme', 'aurora'));
+  applyTheme(readPreference('glass-tv-theme', 'aurora'), true);
   updateClock();
   window.setInterval(updateClock, 30000);
   scalePreview();
+  rankHome();
   restoreFocus(home);
+  if (window.location.search.indexOf('state=loading') < 0) {
+    if (window.requestAnimationFrame) window.requestAnimationFrame(function () { window.requestAnimationFrame(finishBoot); });
+    else bootTimer = window.setTimeout(finishBoot, 50);
+  }
 }());

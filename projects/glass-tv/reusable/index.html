@@ -2,16 +2,21 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Glass TV — offline theme preview</title>
+<title>GlassOS 0.1.58 — offline theme preview</title>
 <link rel="stylesheet" href="glass-tv.css">
+<link rel="stylesheet" href="glass-tv-notifications.css">
 <body>
 <div id="glass-tv-stage" class="glass-tv-stage">
-  <div id="glass-tv-screen" class="glass-tv-screen glass-tv-theme-aurora">
+  <div id="glass-tv-screen" class="glass-tv-screen glass-tv-theme-aurora" data-home-loading="true">
     <div class="glass-tv-backdrop" aria-hidden="true"></div>
+    <div id="glass-tv-boot-screen" class="glass-tv-boot-screen" role="status" aria-live="polite">
+      <span class="glass-tv-boot-symbol" aria-hidden="true"><i class="glass-tv-boot-wheel"></i><svg viewBox="0 0 48 48"><path d="M24 7L40 16V33L24 42L8 33V16Z M8 16L24 25L40 16 M24 25V42"/></svg></span>
+      <span>Loading GlassOS Homescreen</span>
+    </div>
     <div class="glass-tv-live-label" aria-hidden="true">MEDIA-FREE PREVIEW</div>
     <div id="glass-tv-chrome" class="glass-tv-chrome">
       <header class="glass-tv-top">
-        <div class="glass-tv-brand"><b>GLASS</b><span>TV THEME PREVIEW</span></div>
+        <div class="glass-tv-brand"><b>GlassOS</b><span>0.1.58 · OFFLINE UI PREVIEW</span></div>
         <div class="glass-tv-clock"><span id="glass-tv-time">--:--</span><small id="glass-tv-date"></small></div>
       </header>
       <main id="glass-tv-home" class="glass-tv-home" aria-label="Glass TV home">
@@ -37,8 +42,13 @@
           <h2>Quick settings</h2>
           <div class="glass-tv-tiles" data-focus-row="2">
             <button class="glass-tv-tile" data-action="control"><i class="glass-tv-icon">◐</i><span>Control Center</span></button>
-            <button class="glass-tv-tile" data-action="updates"><i class="glass-tv-icon">↻</i><span>App Updates</span><em class="glass-tv-badge">2</em></button>
-            <button class="glass-tv-tile" data-action="background"><i class="glass-tv-icon">◇</i><span>View Background</span></button>
+            <button class="glass-tv-tile" data-action="remote"><i class="glass-tv-icon">⇄</i><span>Remote Update</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="LG Store opens through a TV integration; this preview stays offline."><i class="glass-tv-icon">▤</i><span>LG Store</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Homebrew Store opens through a TV integration; this preview stays offline."><i class="glass-tv-icon">▦</i><span>Homebrew Store</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="A TV integration supplies the installed app catalogue."><i class="glass-tv-icon">▣</i><span>Manage Apps</span></button>
+            <button class="glass-tv-tile" data-action="background"><i class="glass-tv-icon">◇</i><span>View Scenery</span></button>
+            <button class="glass-tv-tile" data-action="notice" data-message="Connect a compatible game-streaming app in a TV integration."><i class="glass-tv-icon">PC</i><span>PC Games</span></button>
+            <button class="glass-tv-tile" data-action="settings"><i class="glass-tv-icon">⚙</i><span>Settings</span></button>
           </div>
         </section>
       </main>
@@ -46,13 +56,13 @@
         <h1>Control Center</h1>
         <h2>Theme</h2>
         <div class="glass-tv-tiles glass-tv-theme-tiles" data-focus-row="0">
+          <button class="glass-tv-tile" data-action="theme" data-theme="aerial"><i class="glass-tv-swatch glass-tv-swatch-aerial"></i><span>Live 4K</span></button>
+          <button class="glass-tv-tile" data-action="theme" data-theme="aquarium"><i class="glass-tv-swatch glass-tv-swatch-aquarium"></i><span>Aquarium</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="aurora"><i class="glass-tv-swatch glass-tv-swatch-aurora"></i><span>Aurora</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="ocean"><i class="glass-tv-swatch glass-tv-swatch-ocean"></i><span>Deep Ocean</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="sunset"><i class="glass-tv-swatch glass-tv-swatch-sunset"></i><span>Sunset</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="graphite"><i class="glass-tv-swatch glass-tv-swatch-graphite"></i><span>Graphite</span></button>
           <button class="glass-tv-tile" data-action="theme" data-theme="forest"><i class="glass-tv-swatch glass-tv-swatch-forest"></i><span>Forest</span></button>
-          <button class="glass-tv-tile" data-action="theme" data-theme="aquarium"><i class="glass-tv-swatch glass-tv-swatch-aquarium"></i><span>Live Aquarium</span></button>
-          <button class="glass-tv-tile" data-action="theme" data-theme="aerial"><i class="glass-tv-swatch glass-tv-swatch-aerial"></i><span>Aerial Scenery</span></button>
         </div>
         <h2>Preview</h2>
         <div class="glass-tv-tiles" data-focus-row="1">
@@ -60,6 +70,41 @@
           <button class="glass-tv-tile" data-action="close"><i class="glass-tv-icon">×</i><span>Close</span></button>
         </div>
         <p class="glass-tv-hint">Press Escape / Back to close</p>
+      </aside>
+      <aside id="glass-tv-settings" class="glass-tv-panel is-hidden" aria-label="Settings" aria-hidden="true">
+        <h1>Settings</h1><h2>Apps, picture &amp; sound</h2>
+        <div class="glass-tv-tiles" data-focus-row="0">
+          <button class="glass-tv-tile" data-action="updates"><i class="glass-tv-icon">↻</i><span>App Updates</span></button>
+          <button class="glass-tv-tile" data-action="notice" data-message="Picture settings require a TV integration."><i class="glass-tv-icon">▧</i><span>Picture</span></button>
+          <button class="glass-tv-tile" data-action="notice" data-message="Every GlassOS sound uses the TV's current master volume and mute."><i class="glass-tv-icon">♪</i><span>Sound</span></button>
+          <button class="glass-tv-tile" data-action="notice" data-message="Network reconnection is supplied by a TV integration."><i class="glass-tv-icon">⌁</i><span>Network</span></button>
+        </div><h2>Sounds &amp; system</h2>
+        <div class="glass-tv-tiles" data-focus-row="1">
+          <button class="glass-tv-tile" data-action="notice" data-message="Welcome and goodbye cues follow the current TV volume; no audio plays in this preview."><i class="glass-tv-icon">♫</i><span>Sounds</span></button>
+          <button class="glass-tv-tile" data-action="loading"><i class="glass-tv-icon">◇</i><span>Preview Startup</span></button>
+          <button class="glass-tv-tile" data-action="notice" data-message="All TV Settings opens through a platform adapter."><i class="glass-tv-icon">⚙</i><span>All TV Settings</span></button>
+          <button class="glass-tv-tile" data-action="close"><i class="glass-tv-icon">×</i><span>Close</span></button>
+        </div><p class="glass-tv-hint">Offline UI preview · Press Back to close</p>
+      </aside>
+      <aside id="glass-tv-remote" class="glass-tv-panel glass-tv-remote-panel is-hidden" aria-label="Remote Update" aria-hidden="true">
+        <h1>Remote Update</h1><p class="glass-tv-version">GlassOS 0.1.58</p>
+        <p class="glass-tv-fixture-note">Offline UI preview · sample states only · no pairing, download or install</p>
+        <h2 id="glass-tv-remote-state">Remote Update stopped</h2>
+        <p id="glass-tv-remote-detail" class="glass-tv-status">Choose a sample state below to inspect its presentation.</p>
+        <p id="glass-tv-pair-code" class="glass-tv-pair-code is-hidden" aria-label="Sample pairing code"></p>
+        <p id="glass-tv-connected" class="glass-tv-connected is-hidden"><b>✓</b> Connected client: Sample computer</p>
+        <div id="glass-tv-remote-progress" class="glass-tv-remote-progress is-hidden" role="progressbar" aria-label="Sample update download" aria-valuemin="0" aria-valuemax="100"><div><i id="glass-tv-remote-fill"></i></div><span id="glass-tv-remote-percent"></span></div>
+        <p id="glass-tv-remote-error" class="glass-tv-remote-error"></p>
+        <div class="glass-tv-tiles glass-tv-state-controls" data-focus-row="0">
+          <button class="glass-tv-tile" data-action="remote-pair"><span>Show Pairing</span></button>
+          <button class="glass-tv-tile" data-action="remote-connect"><span>Show Connected</span></button>
+          <button class="glass-tv-tile" data-action="remote-download"><span>Show Download 70%</span></button>
+          <button class="glass-tv-tile" data-action="remote-failed"><span>Show Failed</span></button>
+        </div><div class="glass-tv-tiles glass-tv-state-controls" data-focus-row="1">
+          <button id="glass-tv-force-update" class="glass-tv-tile is-hidden" data-action="remote-retry"><span>Force update</span></button>
+          <button class="glass-tv-tile" data-action="remote-stop"><span>Stop Remote Update</span></button>
+          <button class="glass-tv-tile" data-action="close"><span>Close</span></button>
+        </div><p class="glass-tv-hint">Fixture controls change visible state only · Back closes this menu</p>
       </aside>
       <aside id="glass-tv-updates" class="glass-tv-panel glass-tv-update-panel is-hidden" aria-label="App Updates" aria-hidden="true">
         <h1>App Updates</h1>
@@ -82,11 +127,11 @@
         </div>
         <p class="glass-tv-hint">Visual behavior only · no platform services</p>
       </aside>
-      <div id="glass-tv-notice" class="glass-tv-notice is-hidden" role="status" aria-live="polite"><strong>Glass</strong><span id="glass-tv-notice-text"></span></div>
     </div>
-    <div id="glass-tv-background-help" class="glass-tv-background-help" aria-hidden="true">Press any key to restore Glass</div>
+    <div id="glass-tv-background-help" class="glass-tv-background-help" aria-hidden="true">Press any key to restore GlassOS</div>
   </div>
 </div>
+<script src="glass-tv-notifications.js"></script>
 <script src="glass-tv.js"></script>
 </body>
 </html>

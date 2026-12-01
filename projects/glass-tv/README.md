@@ -1,6 +1,8 @@
-# Glass TV theme package
+# GlassOS 0.1.58 theme package
 
 Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment and clean-background mode without publishing the privileged webOS integration.
+
+This December 1 snapshot follows the GlassOS **0.1.58 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
 
 [Open the service-free preview](reusable/index.html) directly in a browser. No build, package install, account or network connection is required.
 
@@ -8,10 +10,18 @@ Glass is a 1920×1080 launcher visual system designed for a television viewed fr
 
 ## Included
 
-- Seven theme treatments: Aurora, Deep Ocean, Sunset, Graphite, Forest, Live Aquarium and Aerial Scenery.
+- Seven theme treatments, with **Live 4K first and Aquarium second**, followed by Aurora, Deep Ocean, Sunset, Graphite and Forest.
 - A 10-foot focus system with large targets, directional navigation, strong focused-state contrast and Back behavior.
 - A compositing-light glass treatment made from flat translucent layers, gradients, opacity and transforms.
-- Control Center sheet motion, update activity spinner/progress sample, notices and a “View Background” mode.
+- GlassOS startup icon and exact “Loading GlassOS Homescreen” message, cleared after the menu paints.
+- A **650 ms** menu reveal over the selected background. This preserves the browser presentation without claiming to replace the TV's earlier firmware boot stage.
+- Notifications slide down over **380 ms**, stay readable for at least **five seconds after entry**, then leave upward over **280 ms**. Queued replacements wait for the previous card; reduced motion removes movement.
+- Conditional **24 px row-edge feathering** and room for every focused border, with navigation across overflowing rows and back.
+- A clean Quick Settings row with Remote Update, LG Store, Homebrew Store and Settings. App Updates, Picture, Sound and Network live inside Settings.
+- Remote Update's centered version label, connected check, cyan segmented download sample, pulsing download emblem and failure-only Force update control. All remote states are explicitly labeled **offline fixtures**; they make no connection or installation attempt.
+- Sample installation uses a **green** segment that travels continuously left to right, leaves the bar, then resets left every **2.4 seconds**. It carries no numeric install percentage.
+- Control Center sheet motion, update activity spinner/progress sample and a “View Scenery” mode.
+- Apps, inputs and quick tiles rank by this preview's local usage when returning home; the current selection stays reachable.
 - A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry.
 - Machine-readable [design tokens](design-tokens.json), [effect inventory](effects.json) and [extraction manifest](extraction-manifest.json).
 
@@ -26,6 +36,12 @@ This is a theme package, not the installable TV application. It does not include
 
 The preview substitutes CSS ambience for the two live-video themes and uses synthetic tile labels. A product integration should inject licensed/local media and implement platform actions behind a narrow adapter.
 
+![GlassOS loading presentation](media/screenshots/glass-tv-loading.png)
+
+![Remote Update with explicitly labeled sample states](media/screenshots/glass-tv-remote-update.png)
+
+![Green indeterminate installation fixture](media/screenshots/glass-tv-installing.png)
+
 ## Preview controls
 
 | Input | Action |
@@ -37,9 +53,11 @@ The preview substitutes CSS ambience for the two live-video themes and uses synt
 
 Theme and focus preferences are stored in browser `localStorage`. Delete those two values or use a private window for a fresh preview.
 
+The usage order is local too (`glass-tv-usage`). Settings → Preview Startup replays the loading treatment. Add `?state=loading` to hold that presentation for inspection; any key continues into the home menu. Remote Update's “Show…” controls supply fixed sample states, including a 70% download. The existing App Updates “Run Demo” is also a synthetic presentation sequence.
+
 ## Reuse
 
-Copy `reusable/index.html`, `reusable/glass-tv.css` and `reusable/glass-tv.js` together. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines.
+Copy all five files under `reusable/` together, including the separate notification module and stylesheet. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines. The notification module adapts the same lifecycle as the TV presentation with a container option and public class prefix.
 
 For a real television app:
 
@@ -51,3 +69,7 @@ For a real television app:
 6. Respect reduced-motion preference and retain a static fallback for every live theme.
 
 The reusable adaptation is covered by the repository's [MIT license](../../LICENSE). No license to omitted third-party media or platform trademarks is granted.
+
+## Validation
+
+Run `node projects/glass-tv/tests/notification-lifecycle.cjs` from the repository root for deterministic timing/queue checks. The optional `node projects/glass-tv/tests/browser.mjs` uses Node 22+ and an installed Chrome/Chromium (`CHROME_PATH` can select it), captures the isolated preview, and checks navigation, Settings, loading, sample update states and absence of external requests. See [validation.json](validation.json) and the collection's [capture notes](../../docs/VALIDATION.md).

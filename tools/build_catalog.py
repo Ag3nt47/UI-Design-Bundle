@@ -8,13 +8,13 @@ NAMES = {
     "angerona": "Angerona",
     "optimus": "Optimus",
     "palamedes": "Palamedes",
-    "glass-tv": "Glass TV",
+    "glass-tv": "GlassOS",
 }
 DESCRIPTIONS = {
     "angerona": "Cyan security workbench · holographic orb · mask reveal · live telemetry art",
     "optimus": "Cyber maintenance console · starfield · reverse close · ring and character loaders",
     "palamedes": "Math instrument · Cyber / Slate / CRT · power sequence · screen and orbit effects",
-    "glass-tv": "10-foot glass launcher · seven TV themes · remote focus · Control Center · busy states",
+    "glass-tv": "GlassOS 0.1.58 · seven TV themes · soft row edges · loading icon · sliding notices · Remote Update preview",
 }
 
 def write_crlf(path, content):
@@ -34,6 +34,8 @@ def main():
                    "effects": json.loads((base / "effects.json").read_text(encoding="utf-8-sig")),
                    "tokens": json.loads((base / "design-tokens.json").read_text(encoding="utf-8-sig"))}
         projects.append(project)
+        if manifest.get("sourceVersion"):
+            project["sourceVersion"] = manifest["sourceVersion"]
         for folder in (base / "media", base / "reference"):
             if folder.is_dir():
                 for file in sorted(folder.rglob("*")):
@@ -54,7 +56,7 @@ def main():
                                   "label": file.stem.replace("-", " "),
                                   "kind": "video" if file.suffix.lower() in {".mp4", ".webm"} else "image",
                                   "provenance": "New UI-only capture; see docs/VALIDATION.md"})
-    catalog = {"snapshotDate": "2026-11-30", "projects": projects, "media": media}
+    catalog = {"snapshotDate": "2026-12-01", "projects": projects, "media": media}
     write_crlf(ROOT / "catalog.json", json.dumps(catalog, indent=2) + "\n")
     template = (ROOT / "gallery/template.html").read_text(encoding="utf-8")
     encoded = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")

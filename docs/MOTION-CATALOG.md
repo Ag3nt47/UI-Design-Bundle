@@ -17,10 +17,15 @@ Every project includes a detailed `effects.json` and README with implementation 
 | Palamedes lazy workspace loader | Circular orbit rotation, **1800 ms linear infinite**. | `Loading`, `.loading-orbit`; reusable loading orbit. |
 | Palamedes screen / popup | Screen entrance **300 ms**, mode picker **160 ms**, backdrop and toast **200 ms**. Settings/toast exit removes the node immediately. | Named original CSS keyframes; reusable screen/modal examples. |
 | Palamedes busy / mobile | Busy spinner **1000 ms**; mobile slide **250 ms**; common control transitions **180 ms**. | Original component and responsive CSS. |
-| Glass TV focus | Focused TV tile scales to **1.08** over **120 ms** with a brighter rim and lift shadow. | `projects/glass-tv/reusable/glass-tv.css`. |
+| GlassOS 0.1.58 focus | Focused TV tile scales to **1.06** over **120 ms** with a blue rim and glow; overflowing rows pan over **150 ms** with a conditional **24 px** alpha feather. | `projects/glass-tv/reusable/glass-tv.css`. |
 | Glass TV Control Center | Right-side sheet enters/exits with a **180 ms** transform/opacity transition. | Reusable preview; production integration should map Back to close. |
 | Glass TV update activity | Header and per-row rings rotate every **750 ms**; progress/result text remains separate from animation. | Reusable preview busy-state sample and project effect catalog. |
 | Glass TV background view | Chrome fades over **180 ms** and returns on any remote key. | Reusable preview `setBackgroundView`. |
+| GlassOS loading | Glass cube icon inside a **1500 ms** rotating ring, with “Loading GlassOS Homescreen” until the menu paints. | Reusable preview boot overlay; optional held fixture. |
+| GlassOS home reveal | Menu fades over the background with a **650 ms** cubic-bezier(0.22,0.61,0.36,1) transition. | `.glass-tv-chrome`. |
+| GlassOS notifications | Downward entry **380 ms**, at least **5000 ms** readable time, upward exit **280 ms**; occupied slots wait for exit completion. | `glass-tv-notifications.js` and `.css`; reduced motion removes movement. |
+| GlassOS download emblem | **1600 ms** glow/scale pulse on the download symbol; sample install remains indeterminate. | Remote Update's explicitly labeled offline fixture. |
+| GlassOS installation | A green segment moves **-105% → 320%** over **2400 ms linear**, exits right, then resets left with normal-direction repeats. | Remote Update's sample installation; numeric percentage is absent. |
 
 The simple `source://angerona-legacy` legacy copy has no authored opening animation; close hides to tray. Palamedes' Electron shell shows at `ready-to-show` and uses native close/minimize without a custom native tween. These absences are recorded so future integrations do not mistake a browser power effect for a native window effect.
 

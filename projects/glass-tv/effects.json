@@ -1,12 +1,12 @@
 {
   "project": "Glass TV",
-  "evidence": "service-free adaptation of the locally authored and TV-verified Glass launcher presentation layer",
+  "evidence": "service-free adaptation of authored GlassOS 0.1.58 presentation; validation.json records the browser check scope",
   "effects": [
     {
       "id": "tile-focus",
       "trigger": "directional remote or keyboard navigation",
       "durationMs": 120,
-      "behavior": "scale 1 to 1.08, brighter glass fill and rim, larger lift shadow",
+      "behavior": "scale 1 to 1.06, blue glass fill/rim and glow, with focus cushions kept inside row bounds",
       "source": "reusable/glass-tv.css:.glass-tv-tile.is-focused"
     },
     {
@@ -40,10 +40,12 @@
     },
     {
       "id": "notice",
-      "trigger": "theme change, panel action or completion",
-      "durationMs": 160,
-      "behavior": "bottom notice fades and translates 24 px",
-      "source": "reusable/glass-tv.css:.glass-tv-notice"
+      "trigger": "theme/action result or labeled sample remote state",
+      "durationMs": 380,
+      "behavior": "top card enters downward from -32px and leaves upward; occupied slots wait for exit, same-key reopening remains safe",
+      "source": "reusable/glass-tv-notifications.js and .css",
+      "exitDurationMs": 280,
+      "minimumReadableMs": 5000
     },
     {
       "id": "view-background",
@@ -51,13 +53,59 @@
       "durationMs": 180,
       "behavior": "all chrome fades to zero; any key restores it",
       "source": "reusable/glass-tv.css:.glass-tv-background-view"
+    },
+    {
+      "id": "row-feather",
+      "trigger": "a row has hidden cards beyond a horizontal edge",
+      "durationMs": 150,
+      "behavior": "24px alpha fade only on overflowing edges; selected border stays in the opaque padded area",
+      "source": "reusable/glass-tv.css:.glass-tv-row[data-row-left-fade]"
+    },
+    {
+      "id": "home-loading",
+      "trigger": "home creation, Preview Startup, or documented held loading fixture",
+      "durationMs": 1500,
+      "iterations": "infinite while loading",
+      "behavior": "Glass cube inside rotating cyan rim and exact Loading GlassOS Homescreen message; finishes after home paint",
+      "source": "reusable/index.html:#glass-tv-boot-screen"
+    },
+    {
+      "id": "download-emblem",
+      "trigger": "explicit sample download state",
+      "durationMs": 1600,
+      "iterations": "infinite while downloading",
+      "behavior": "cyan download emblem pulses with a glow; fixture labels distinguish supplied sample percent from a real operation",
+      "source": "reusable/glass-tv-notifications.css:.glass-tv-toast--downloading"
+    },
+    {
+      "id": "remote-update-states",
+      "trigger": "explicit offline fixture controls",
+      "behavior": "centered GlassOS version, green connected check, segmented cyan download bar, failure-only Force update, indeterminate sample install",
+      "source": "reusable/glass-tv.js:remoteState"
+    },
+    {
+      "id": "menu-reveal",
+      "trigger": "home is painted or restored over the scenery",
+      "durationMs": 650,
+      "behavior": "home chrome fades into view with cubic-bezier(0.22,0.61,0.36,1)",
+      "source": "reusable/glass-tv.css:.glass-tv-chrome"
+    },
+    {
+      "id": "install-sweep",
+      "trigger": "sample installation after Force update",
+      "durationMs": 2400,
+      "iterations": "infinite, normal direction",
+      "behavior": "green segment travels continuously from -105% to 320%, fully off the right edge, then resets left; no percentage claimed",
+      "source": "reusable/glass-tv.css:@keyframes glass-tv-install"
     }
   ],
-  "reducedMotion": "All animation and transition durations collapse to 0.001 ms; ambient CSS motion is disabled.",
+  "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
   "notIncluded": [
     "live video footage",
     "webOS decoder lifecycle",
     "application launch or system service calls",
     "store or firmware update behavior"
-  ]
+  ],
+  "sourceVersion": "0.1.58",
+  "snapshotDate": "2026-12-01"
 }

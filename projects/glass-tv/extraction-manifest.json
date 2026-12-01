@@ -1,43 +1,121 @@
 {
-  "project": "Glass TV",
-  "snapshotDate": "2026-11-30",
+  "project": "GlassOS",
+  "snapshotDate": "2026-12-01",
   "sourceRoot": "source://glass-tv",
-  "version": "public-theme-package-1",
+  "version": "public-theme-package-2",
+  "sourceVersion": "0.1.58",
   "license": "MIT",
-  "copyPolicy": "Service-free adaptation only. Excludes privileged webOS services, updater code, device data, boot hooks, network catalogs, app artwork and video media.",
+  "copyPolicy": "Service-free presentation adaptation only. Excludes privileged services, native updater, boot hooks, private device data, network media catalogs, stock app artwork and installable TV packages.",
   "files": [
     {
-      "source": "source://glass-tv/public-adaptation/index.html",
-      "sourceRelative": "reusable/index.html",
-      "bundleRelative": "reusable/index.html",
-      "sha256": "daf04ba839224360d0c644729d689561c6fafb81e99e14eb395061b15c361e25",
-      "bytes": 6749,
-      "adaptation": true
-    },
-    {
-      "source": "source://glass-tv/public-adaptation/glass-tv.css",
-      "sourceRelative": "reusable/glass-tv.css",
-      "bundleRelative": "reusable/glass-tv.css",
-      "sha256": "d2d66a897769ef284492fb8ed0506a11861bf26854c21c525d1c68e764b554dc",
-      "bytes": 9123,
-      "adaptation": true
-    },
-    {
-      "source": "source://glass-tv/public-adaptation/glass-tv.js",
-      "sourceRelative": "reusable/glass-tv.js",
-      "bundleRelative": "reusable/glass-tv.js",
-      "sha256": "0691efab9c44e8acb50702976081a719a4d50a5b91fe012338c8d98bdbf097d9",
-      "bytes": 8017,
-      "adaptation": true
-    },
-    {
-      "source": "source://glass-tv/public-adaptation/glass-tv-aurora.png",
+      "source": "source://glass-tv/public-adaptation/media/screenshots/glass-tv-aurora.png",
       "sourceRelative": "media/screenshots/glass-tv-aurora.png",
       "bundleRelative": "media/screenshots/glass-tv-aurora.png",
-      "sha256": "6e4c5abe86a0ba623f498c319c8cbeb3fa92992be9681b32f44d810553278414",
-      "bytes": 766283,
+      "sha256": "bd279c854841bea559096c4dc7dfb8a31907227e667b9045504ed1d51da57249",
+      "bytes": 755718,
       "adaptation": true,
-      "provenance": "Headless browser capture of the service-free preview at 1920x1080; synthetic labels only."
+      "provenance": "Isolated service-free Chrome capture; synthetic app labels/clock and clearly labeled sample update states; no TV screenshot or external media."
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/media/screenshots/glass-tv-installing.png",
+      "sourceRelative": "media/screenshots/glass-tv-installing.png",
+      "bundleRelative": "media/screenshots/glass-tv-installing.png",
+      "sha256": "17ad8c1a1d37287d5804d3e3930ac00b02494db984b340a79a697d7f43d6a680",
+      "bytes": 600498,
+      "adaptation": true,
+      "provenance": "Isolated service-free Chrome capture; synthetic app labels/clock and clearly labeled sample update states; no TV screenshot or external media."
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/media/screenshots/glass-tv-loading.png",
+      "sourceRelative": "media/screenshots/glass-tv-loading.png",
+      "bundleRelative": "media/screenshots/glass-tv-loading.png",
+      "sha256": "f6ded01a8920586d08903603c0abc557e3dc4281e92b7597dbf6885c5d10eb2b",
+      "bytes": 610679,
+      "adaptation": true,
+      "provenance": "Isolated service-free Chrome capture; synthetic app labels/clock and clearly labeled sample update states; no TV screenshot or external media."
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/media/screenshots/glass-tv-remote-update.png",
+      "sourceRelative": "media/screenshots/glass-tv-remote-update.png",
+      "bundleRelative": "media/screenshots/glass-tv-remote-update.png",
+      "sha256": "8e75f2d096adf347a003e5cb7f4832d3351b12343fb26db3be5a3e123026ec3a",
+      "bytes": 616280,
+      "adaptation": true,
+      "provenance": "Isolated service-free Chrome capture; synthetic app labels/clock and clearly labeled sample update states; no TV screenshot or external media."
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/reusable/glass-tv-notifications.css",
+      "sourceRelative": "reusable/glass-tv-notifications.css",
+      "bundleRelative": "reusable/glass-tv-notifications.css",
+      "sha256": "9f56d541c72d9fd7cdbdd61e4d3caaf44b70c9702f6a31e20f7bf8e276317682",
+      "bytes": 5880,
+      "adaptation": true,
+      "derivedFrom": {
+        "source": "source://glassos-0.1.58/glass-notifications.css",
+        "sha256": "9f45f65ffd12f7dfa8b7e38268feebbabaf0aab787200b2ee710a91cb6e1b5cb",
+        "adaptation": "Public class/API prefix and optional presentation container; no platform integrations."
+      }
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/reusable/glass-tv-notifications.js",
+      "sourceRelative": "reusable/glass-tv-notifications.js",
+      "bundleRelative": "reusable/glass-tv-notifications.js",
+      "sha256": "5f8e7513ece9f4aab5705354e5d1ccd6264b2a91c47be17c8408b84fb1401ebb",
+      "bytes": 19070,
+      "adaptation": true,
+      "derivedFrom": {
+        "source": "source://glassos-0.1.58/glass-notifications.js",
+        "sha256": "72f6175e548bf036e836e07ff6a2ad662ee7d8687c632fefaa85a7159c74f2b8",
+        "adaptation": "Public class/API prefix and optional presentation container; no platform integrations."
+      }
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/reusable/glass-tv.css",
+      "sourceRelative": "reusable/glass-tv.css",
+      "bundleRelative": "reusable/glass-tv.css",
+      "sha256": "0ddf45c0f20ce6a409095c5e325ae99fa66518a684703604be0424bd6f473bab",
+      "bytes": 14485,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/reusable/glass-tv.js",
+      "sourceRelative": "reusable/glass-tv.js",
+      "bundleRelative": "reusable/glass-tv.js",
+      "sha256": "b369c2aebbcf248c3ad493af4690d73c88a7e034ee00c00886509cf3ebdc825e",
+      "bytes": 14759,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/reusable/index.html",
+      "sourceRelative": "reusable/index.html",
+      "bundleRelative": "reusable/index.html",
+      "sha256": "02906a2835c92db67ffb44145acfb29b155b25a5f750f6d0b41bed474f7afcd3",
+      "bytes": 11953,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/tests/browser.mjs",
+      "sourceRelative": "tests/browser.mjs",
+      "bundleRelative": "tests/browser.mjs",
+      "sha256": "1f8916aceb9a916871c8bf7a3c32a3b467e629de70b58a1f3f42eb81eedff3a1",
+      "bytes": 11378,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/tests/notification-lifecycle.cjs",
+      "sourceRelative": "tests/notification-lifecycle.cjs",
+      "bundleRelative": "tests/notification-lifecycle.cjs",
+      "sha256": "7afadd12c96102c449cebc2e31b2b6eee564aef647908c6a40d62f89e37f7a3f",
+      "bytes": 8204,
+      "adaptation": true
+    },
+    {
+      "source": "source://glass-tv/public-adaptation/validation.json",
+      "sourceRelative": "validation.json",
+      "bundleRelative": "validation.json",
+      "sha256": "9a634a1664f75841559b77730d855907d82158be798565eac51c1b36009e070b",
+      "bytes": 1735,
+      "adaptation": true
     }
   ]
 }
