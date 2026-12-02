@@ -1,8 +1,8 @@
-# GlassOS 0.1.70 theme package
+# GlassOS 0.1.76 theme package
 
 Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment, Wi-Fi and Screen Share sheets, and clean-background mode without publishing the privileged webOS integration.
 
-This December 1 snapshot follows the GlassOS **0.1.70 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
+This December 1 snapshot follows the GlassOS **0.1.76 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
 
 [Open the service-free preview](reusable/index.html) directly in a browser. No build, package install, account or network connection is required.
 
@@ -26,8 +26,18 @@ This December 1 snapshot follows the GlassOS **0.1.70 presentation**. It remains
 - “Preview Network State” in Settings cycles labeled Acquiring network address and Screen sharing active fixtures without changing any network.
 - Control Center sheet motion, update activity spinner/progress sample and a “View Scenery” mode.
 - Apps, inputs and quick tiles rank by this preview's local usage when returning home; the current selection stays reachable.
+- A clean bottom-center energy volume bar with supplied0–100 values, mute retaining the level, and720ms left/right pulses. Settings offers explicitly labeled silent sample controls; no audio or native volume operation runs.
+- `S` and `I` preview shortcuts open Glass Settings and the Inputs row. These are browser fixtures; native key routing and TV startup are outside the public package.
 - A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry. Focusing a sheet input keeps that canvas anchored while each sheet retains its own scrolling.
 - Machine-readable [design tokens](design-tokens.json), [effect inventory](effects.json) and [extraction manifest](extraction-manifest.json).
+
+## Sound integration notes
+
+GlassOS uses **Luxe** as the default for focus, select, Back, welcome and goodbye. Welcome and goodbye remain three seconds long. The interface cues are normalized to the welcome cue’s loudness range with a peak ceiling; Glass leaves the TV’s master volume and mute unchanged. The native service repairs its missing interface-cue cache without replaying an old gesture or changing a user’s later sound choices.
+
+The public preview only describes these defaults in Settings → Sounds. It includes no sound bank, audio playback, PulseAudio operation, native cache or volume adapter. Validate actual audibility and volume behavior separately in a device integration.
+
+The native interface retains the energy bar introduced in0.1.74, with directional720ms pulses and the real TV level/mute. This public package adds its authored presentation through `GlassTVVolume.create({container})`. Supply `update({volume:0..100,muted:boolean})`; invalid or unavailable values hide it. `hide()` and `destroy()` cancel its timer. The included Settings controls supply silent sample values only. The native volume read/ownership adapter stays outside this public package.
 
 ## Deliberately excluded
 
@@ -41,6 +51,8 @@ This is a theme package, not the installable TV application. It does not include
 The preview substitutes CSS ambience for the live-video themes and uses synthetic tile labels. A product integration should inject licensed/local media and implement platform actions behind a narrow adapter.
 
 ![Original Under the Sea gradient with synthetic launcher tiles](media/screenshots/glass-tv-undersea.png)
+
+![Silent energy volume fixture](media/screenshots/glass-tv-volume.png)
 
 ![Sample completion notification](media/screenshots/glass-tv-complete.png)
 
@@ -59,6 +71,7 @@ The preview substitutes CSS ambience for the live-video themes and uses syntheti
 | Input | Action |
 | --- | --- |
 | Arrow keys | Move focus between TV tiles |
+| `S` / `I` | Open Glass Settings / focus Inputs (browser fixtures) |
 | Enter / Space | Activate the focused tile |
 | Escape / Backspace | Close the open panel |
 | `B` or “View Background” | Hide the interface; any key restores it |
@@ -69,7 +82,7 @@ The usage order and sample completion receipt are local too (`glass-tv-usage` an
 
 ## Reuse
 
-Copy all ten files under `reusable/` together, including the separate notification module and stylesheet. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines. The notification module adapts the same lifecycle as the TV presentation with a container option and public class prefix.
+Copy all twelve files under `reusable/` together, including the separate notification module and stylesheet. Keep the `glass-tv-` class prefix if embedding the package into a larger page. The JavaScript is intentionally ES5-compatible for older TV browser engines. The notification module adapts the same lifecycle as the TV presentation with a container option and public class prefix.
 
 For a real television app:
 
@@ -85,3 +98,5 @@ The reusable adaptation is covered by the repository's [MIT license](../../LICEN
 ## Validation
 
 Run `node projects/glass-tv/tests/notification-lifecycle.cjs` from the repository root for deterministic timing/queue checks. The optional `node projects/glass-tv/tests/browser.mjs` uses Node 22+ and an installed Chrome/Chromium (`CHROME_PATH` can select it), captures the isolated preview, and checks navigation, Settings, loading, sample update states, manual Wi-Fi fixtures, credential cleanup, network badge labels and Screen Share actions and absence of external requests. See [validation.json](validation.json) and the collection's [capture notes](../../docs/VALIDATION.md).
+
+The public0.1.76 label describes this presentation snapshot. It does not establish an actual firmware boot test, native root persistence, Store styling, update installation or physical-remote routing. Those private platform components are excluded.

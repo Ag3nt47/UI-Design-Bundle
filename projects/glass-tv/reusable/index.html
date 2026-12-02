@@ -2,11 +2,12 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GlassOS 0.1.70 — offline theme preview</title>
+<title>GlassOS 0.1.76 — offline theme preview</title>
 <link rel="stylesheet" href="glass-tv.css">
 <link rel="stylesheet" href="glass-tv-notifications.css">
 <link rel="stylesheet" href="glass-tv-wifi-panel.css">
 <link rel="stylesheet" href="glass-tv-screenshare-panel.css">
+<link rel="stylesheet" href="glass-tv-volume.css">
 <body>
 <div id="glass-tv-stage" class="glass-tv-stage">
   <div id="glass-tv-screen" class="glass-tv-screen glass-tv-theme-aurora" data-home-loading="true">
@@ -18,7 +19,7 @@
     <div class="glass-tv-live-label" aria-hidden="true">MEDIA-FREE PREVIEW</div>
     <div id="glass-tv-chrome" class="glass-tv-chrome">
       <header class="glass-tv-top">
-        <div class="glass-tv-brand"><b>GlassOS</b><span>0.1.70 · OFFLINE UI PREVIEW</span></div>
+        <div class="glass-tv-brand"><b>GlassOS</b><span>0.1.76 · OFFLINE UI PREVIEW</span></div>
         <div class="glass-tv-clock"><span id="glass-tv-time">--:--</span><small id="glass-tv-date"></small></div>
       </header>
       <main id="glass-tv-home" class="glass-tv-home" aria-label="Glass TV home">
@@ -85,15 +86,20 @@
           <button class="glass-tv-tile" data-action="wifi"><i class="glass-tv-icon">⌁</i><span>Network</span></button>
         </div><h2>Sounds &amp; system</h2>
         <div class="glass-tv-tiles" data-focus-row="1">
-          <button class="glass-tv-tile" data-action="notice" data-message="Welcome and goodbye cues follow the current TV volume; no audio plays in this preview."><i class="glass-tv-icon">♫</i><span>Sounds</span></button>
+          <button class="glass-tv-tile" data-action="notice" data-message="Luxe is the default for focus, select, Back, welcome and goodbye. TV sounds follow its current volume and mute; this preview stays silent."><i class="glass-tv-icon">♫</i><span>Sounds</span></button>
           <button class="glass-tv-tile" data-action="network-fixture"><i class="glass-tv-icon">⌁</i><span>Preview Network State</span></button>
           <button class="glass-tv-tile" data-action="loading"><i class="glass-tv-icon">◇</i><span>Preview Startup</span></button>
           <button class="glass-tv-tile" data-action="notice" data-message="All TV Settings opens through a platform adapter."><i class="glass-tv-icon">⚙</i><span>All TV Settings</span></button>
           <button class="glass-tv-tile" data-action="close"><i class="glass-tv-icon">×</i><span>Close</span></button>
+        </div><h2>Sample volume · silent fixture</h2>
+        <div class="glass-tv-tiles" data-focus-row="2">
+          <button class="glass-tv-tile" data-action="volume-down"><span>Sample Volume Down</span></button>
+          <button class="glass-tv-tile" data-action="volume-up"><span>Sample Volume Up</span></button>
+          <button class="glass-tv-tile" data-action="volume-mute"><span>Sample Mute</span></button>
         </div><p class="glass-tv-hint">Offline UI preview · Press Back to close</p>
       </aside>
       <aside id="glass-tv-remote" class="glass-tv-panel glass-tv-remote-panel is-hidden" aria-label="Remote Update" aria-hidden="true">
-        <h1>Remote Update</h1><p class="glass-tv-version">GlassOS 0.1.70</p>
+        <h1>Remote Update</h1><p class="glass-tv-version">GlassOS 0.1.76</p>
         <p class="glass-tv-fixture-note">Offline UI preview · sample states only · no pairing, download or install</p>
         <h2 id="glass-tv-remote-state">Remote Update stopped</h2>
         <p id="glass-tv-remote-detail" class="glass-tv-status">Choose a sample state below to inspect its presentation.</p>
@@ -142,6 +148,7 @@
 <script src="glass-tv-wifi-panel.js"></script>
 <script src="glass-tv-screenshare-panel.js"></script>
 <script src="glass-tv-connectivity.js"></script>
+<script src="glass-tv-volume.js"></script>
 <script src="glass-tv.js"></script>
 </body>
 </html>

@@ -1,0 +1,15 @@
+/* Geometry is in the authored1920x1080 canvas, scaled with the public preview. */
+.glass-tv-volume{position:absolute;left:50%;bottom:48px;width:560px;min-height:76px;padding:20px 24px 28px;border:1px solid rgba(164,217,255,.35);border-radius:24px;background:rgba(10,22,36,.94);box-shadow:0 8px 30px rgba(0,0,0,.35);display:flex;align-items:center;gap:20px;pointer-events:none;z-index:40;opacity:0;transform:translate(-50%,12px);transition:opacity .18s ease,transform .18s ease}
+.glass-tv-volume.is-visible{opacity:1;transform:translate(-50%,0)}
+.glass-tv-volume-icon{width:24px;height:28px;flex:0 0 24px;fill:rgba(224,244,255,.94);stroke:rgba(224,244,255,.94);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.glass-tv-volume-waves,.glass-tv-volume-cross{fill:none}.glass-tv-volume-cross{display:none}.glass-tv-volume.is-muted .glass-tv-volume-waves{display:none}.glass-tv-volume.is-muted .glass-tv-volume-cross{display:block}
+.glass-tv-volume-track{height:12px;position:relative;flex:1 1 auto;overflow:hidden;border-radius:6px;background:rgba(194,224,247,.16);box-shadow:inset 0 0 0 1px rgba(199,232,255,.12)}
+.glass-tv-volume-fill{display:block;position:absolute;left:0;top:0;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#48a9e8,#b6f6ff);box-shadow:0 0 12px rgba(93,223,231,.5);transition:width .18s ease-out,opacity .18s ease}
+.glass-tv-volume-value{min-width:48px;text-align:right;font-size:25px;color:#edf8ff}.glass-tv-volume.is-muted .glass-tv-volume-value{font-size:20px}.glass-tv-volume.is-muted .glass-tv-volume-fill{opacity:.35}
+.glass-tv-volume small{position:absolute;bottom:8px;left:68px;font-size:11px;letter-spacing:2px;color:#a6c4d6}
+.glass-tv-volume-pulse{display:none;position:absolute;top:0;left:-24%;height:100%;width:24%;background:linear-gradient(90deg,transparent,rgba(224,255,255,.92),transparent);border-radius:6px}
+.glass-tv-volume.pulse-up .glass-tv-volume-pulse{display:block;-webkit-animation:glass-tv-volume-up .72s ease-out;animation:glass-tv-volume-up .72s ease-out}
+.glass-tv-volume.pulse-down .glass-tv-volume-pulse{display:block;-webkit-animation:glass-tv-volume-down .72s ease-out;animation:glass-tv-volume-down .72s ease-out}
+@-webkit-keyframes glass-tv-volume-up{from{-webkit-transform:translateX(0)}to{-webkit-transform:translateX(520%)}}@keyframes glass-tv-volume-up{from{transform:translateX(0)}to{transform:translateX(520%)}}
+@-webkit-keyframes glass-tv-volume-down{from{-webkit-transform:translateX(520%)}to{-webkit-transform:translateX(0)}}@keyframes glass-tv-volume-down{from{transform:translateX(520%)}to{transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.glass-tv-volume,.glass-tv-volume-fill{transition:none!important}.glass-tv-volume-pulse{display:none!important;-webkit-animation:none!important;animation:none!important}}

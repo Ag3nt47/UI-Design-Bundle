@@ -89,7 +89,10 @@
       121
     ],
     "focusCushionPx": 32,
-    "rowFeatherPx": 24
+    "rowFeatherPx": 24,
+    "volumeWidthPx": 560,
+    "volumeBottomPx": 48,
+    "volumeRailHeightPx": 12
   },
   "motionMs": {
     "focus": 120,
@@ -104,7 +107,10 @@
     "downloadEmblemPulse": 1600,
     "bootSpinnerRotation": 1500,
     "menuReveal": 650,
-    "installSweep": 2400
+    "installSweep": 2400,
+    "volumePulse": 720,
+    "volumeFill": 180,
+    "volumeHideAfter": 4400
   },
-  "sourceVersion": "0.1.70"
+  "sourceVersion": "0.1.76"
 }

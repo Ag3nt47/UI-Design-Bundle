@@ -12,6 +12,7 @@
   var wifi = connectivity.wifi.getElement(), share = connectivity.share.getElement();
   var panels = [control, updates, settings, remote, wifi, share];
   var notifications = window.GlassTVNotifications.create({container: screen});
+  var volume = window.GlassTVVolume.create({container: screen}), sampleVolume = 32, sampleMuted = false;
   var currentScope = home;
   var currentTile = null;
   var updateTimer = 0;
@@ -262,6 +263,12 @@
     else if (action === 'remote') openPanel(remote);
     else if (action === 'wifi') openPanel(wifi);
     else if (action === 'share') openPanel(share);
+    else if (action.indexOf('volume-') === 0) {
+      if (action === 'volume-up') sampleVolume = Math.min(100, sampleVolume + 1);
+      else if (action === 'volume-down') sampleVolume = Math.max(0, sampleVolume - 1);
+      else if (action === 'volume-mute') sampleMuted = !sampleMuted;
+      volume.update({volume: sampleVolume, muted: sampleMuted});
+    }
     else if (action.indexOf('remote-') === 0) { var states = {'remote-pair': 'pairing', 'remote-connect': 'connected', 'remote-download': 'downloading', 'remote-failed': 'failed', 'remote-retry': 'installing', 'remote-stop': 'stopped', 'remote-complete': 'complete'}; remoteState(states[action] || 'stopped'); if (action === 'remote-retry') setFocus(tiles(remote)[0]); }
     else if (action === 'network-fixture') { var labels = ['Acquiring network address', 'Screen sharing active', 'Offline network fixture']; var badge = document.querySelector('.glass-tv-network-badge'), at = (networkFixture++) % labels.length; badge.querySelector('small').textContent = labels[at] + ' · fixture'; badge.setAttribute('data-network-state', ['acquiring', 'sharing', 'healthy'][at]); }
     else if (action === 'loading') previewBoot();
@@ -288,12 +295,14 @@
     else if (code === 13 || code === 32) activate(currentTile);
     else if (code === 27 || code === 8 || code === 461) closePanels();
     else if (code === 66) setBackgroundView(true);
+    else if (code === 83) openPanel(settings);
+    else if (code === 73) { closePanels(true); setFocus(home.querySelector('[data-focus-row="1"] .glass-tv-tile')); }
     else return;
     event.preventDefault();
   }
 
   document.addEventListener('keydown', onKey);
-  document.addEventListener('visibilitychange', function () { if (document.hidden && connectivity.isOpen()) closePanels(); });
+  document.addEventListener('visibilitychange', function () { if (document.hidden) { volume.hide(); if (connectivity.isOpen()) closePanels(); } });
   document.addEventListener('click', function (event) {
     var tile = event.target;
     while (tile && tile !== document.body && !tile.classList.contains('glass-tv-tile')) tile = tile.parentNode;

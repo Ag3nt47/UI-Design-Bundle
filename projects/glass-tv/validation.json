@@ -1,11 +1,15 @@
 {
   "passed": true,
-  "sourceVersion": "0.1.70",
-  "checks": 12,
+  "sourceVersion": "0.1.76",
+  "checks": 16,
   "scenarios": [
     "exact GlassOS loading message and authored icon over background while home is hidden",
     "clean quick row with Remote Update, both stores, and Settings",
     "far-right navigation returns left with full focus border and conditional row feather",
+    "Luxe defaults are described without audio playback, sound assets or a volume operation",
+    "preferred Settings and Inputs keyboard fixtures route directly to owned Glass UI",
+    "silent energy bar follows supplied sample level,720ms directional pulses,rapid repeats and mute retaining level",
+    "energy-bar invalid/unknown values are hidden,zero/100 are real values,destroy cancels view and reduced motion removes pulse",
     "Settings children return to Settings; most-used quick tile moves first after returning home",
     "Live 4K and Aquarium lead the theme picker",
     "original Under the Sea gradient is selectable, media-free and does not claim4K playback",
@@ -38,8 +42,8 @@
   ],
   "geometry": {
     "label": "Settings",
-    "left": 1597.4000244140625,
-    "right": 1830.5999755859375,
+    "left": 1602.1580810546875,
+    "right": 1835.3580322265625,
     "top": 732.3699951171875,
     "bottom": 860.6300048828125,
     "fade": "true",
@@ -73,6 +77,14 @@
     "end": 1394.43,
     "reset": -457.028,
     "width": 1090
+  },
+  "volumeMotion": {
+    "duration": "0.72s",
+    "name": "glass-tv-volume-up",
+    "frames": [
+      "translateX(0px)",
+      "translateX(520%)"
+    ]
   },
   "errors": [],
   "externalRequests": [],

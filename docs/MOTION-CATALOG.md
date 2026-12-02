@@ -17,7 +17,7 @@ Every project includes a detailed `effects.json` and README with implementation 
 | Palamedes lazy workspace loader | Circular orbit rotation, **1800 ms linear infinite**. | `Loading`, `.loading-orbit`; reusable loading orbit. |
 | Palamedes screen / popup | Screen entrance **300 ms**, mode picker **160 ms**, backdrop and toast **200 ms**. Settings/toast exit removes the node immediately. | Named original CSS keyframes; reusable screen/modal examples. |
 | Palamedes busy / mobile | Busy spinner **1000 ms**; mobile slide **250 ms**; common control transitions **180 ms**. | Original component and responsive CSS. |
-| GlassOS 0.1.70 focus | Focused TV tile scales to **1.06** over **120 ms** with a blue rim and glow; overflowing rows pan over **150 ms** with a conditional **24 px** alpha feather. | `projects/glass-tv/reusable/glass-tv.css`. |
+| GlassOS 0.1.76 focus | Focused TV tile scales to **1.06** over **120 ms** with a blue rim and glow; overflowing rows pan over **150 ms** with a conditional **24 px** alpha feather. | `projects/glass-tv/reusable/glass-tv.css`. |
 | Glass TV Control Center | Right-side sheet enters/exits with a **180 ms** transform/opacity transition. | Reusable preview; production integration should map Back to close. |
 | Glass TV update activity | Header and per-row rings rotate every **750 ms**; progress/result text remains separate from animation. | Reusable preview busy-state sample and project effect catalog. |
 | Glass TV background view | Chrome fades over **180 ms** and returns on any remote key. | Reusable preview `setBackgroundView`. |
@@ -27,6 +27,7 @@ Every project includes a detailed `effects.json` and README with implementation 
 | GlassOS download emblem | **1600 ms** glow/scale pulse on the download symbol; sample install remains indeterminate. | Remote Update's explicitly labeled offline fixture. |
 | GlassOS installation | A green segment moves **-105% → 320%** over **2400 ms linear**, exits right, then resets left with normal-direction repeats. | Remote Update's sample installation; numeric percentage is absent. |
 | GlassOS Under the Sea | Original blue/teal gradient with a matching swatch; no media or playback claim. | `.glass-tv-theme-undersea` and `.glass-tv-swatch-undersea`. |
+| GlassOS energy volume | Fill follows a supplied0–100 level over180ms; up/right and down/left energy pulses last720ms. Muting keeps the saved level and removes the pulse; reduced motion disables movement. | `glass-tv-volume.js` and `.css`; silent labeled fixture controls. |
 | GlassOS completion sample | One transient success notice for the fixed offline completion, with at least 5000 ms readable time; later menu navigation and Stop do not reopen or resolve it early. | `glass-tv.js:remoteState`. |
 
 The simple `source://angerona-legacy` legacy copy has no authored opening animation; close hides to tray. Palamedes' Electron shell shows at `ready-to-show` and uses native close/minimize without a custom native tween. These absences are recorded so future integrations do not mistake a browser power effect for a native window effect.

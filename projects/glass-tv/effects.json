@@ -1,6 +1,6 @@
 {
   "project": "Glass TV",
-  "evidence": "service-free adaptation of authored GlassOS 0.1.70 presentation; validation.json records the browser check scope",
+  "evidence": "service-free adaptation of authored GlassOS 0.1.76 presentation; validation.json records the browser check scope",
   "effects": [
     {
       "id": "tile-focus",
@@ -116,6 +116,15 @@
       "behavior": "One transient success card per labeled sample completion, retained across panel navigation and reload by a local fixture receipt; progress/Stop controls cannot resolve that card early",
       "source": "reusable/glass-tv.js:remoteState",
       "minimumReadableMs": 5000
+    },
+    {
+      "id": "energy-volume",
+      "trigger": "supplied valid level or labeled silent sample controls",
+      "durationMs": 720,
+      "fillDurationMs": 180,
+      "hideAfterMs": 4400,
+      "behavior": "compact bottom-center fill follows0\u2013100; up pulses right, down pulses left; mute retains saved level and removes pulses; invalid state hides; reduced motion removes movement",
+      "source": "reusable/glass-tv-volume.js and .css"
     }
   ],
   "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
@@ -125,6 +134,6 @@
     "application launch or system service calls",
     "store or firmware update behavior"
   ],
-  "sourceVersion": "0.1.70",
+  "sourceVersion": "0.1.76",
   "snapshotDate": "2026-12-01"
 }

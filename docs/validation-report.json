@@ -15,19 +15,20 @@
     },
     {
       "project": "glass-tv",
-      "preservedFiles": 21
+      "preservedFiles": 24
     }
   ],
-  "preservedBytes": 27910678,
-  "textFilesScanned": 494,
+  "preservedBytes": 28718099,
+  "textFilesScanned": 496,
   "pythonFilesParsed": 385,
   "failures": [],
   "gallery": {
     "pageErrors": 0,
     "filterVerified": true,
     "windowReplayVerified": true,
-    "glassSourceVersion": "0.1.70",
-    "glassSyntheticCaptures": 8
+    "glassSourceVersion": "0.1.76",
+    "glassSyntheticCaptures": 9,
+    "glassBrowserChecks": 16
   },
   "palamedes": {
     "productionBuild": "passed",
