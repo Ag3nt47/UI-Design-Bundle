@@ -11,7 +11,7 @@ Captured November 2, 2026 from local projects owned or supplied by the user.
 | Palamedes | `source://palamedes`, version 1.0.0, repository declared in its original package file. |
 | Glass TV | `source://glass-tv`, derived from the locally authored Glass webOS launcher line after live-TV theme verification. The public package is a service-free adaptation, not the installable TV application. |
 
-The Glass section was refreshed on December 1, 2026 from the authored GlassOS 0.1.76 presentation line. Its loader, blue focus treatment, conditional row feather and notification lifecycle, Wi-Fi keyboard, Screen Share guide and original Under the Sea gradient are adapted into the existing public browser package. No proprietary platform source, installed application artwork, TV package, native update service or private device state was copied into that refresh. Notification source digests and published adaptation hashes are retained in its extraction manifest.
+The Glass section was refreshed on December 1, 2026 from the authored GlassOS 0.1.78 presentation line. Its loader, blue focus treatment, conditional row feather and notification lifecycle, Wi-Fi keyboard, Screen Share guide and original Under the Sea gradient are adapted into the existing public browser package. No proprietary platform source, installed application artwork, TV package, native update service or private device state was copied into that refresh. Notification source digests and published adaptation hashes are retained in its extraction manifest.
 
 Each project's extraction manifest records the actual copied paths and SHA-256 hashes. Where a source directory is a filesystem distribution rather than a Git checkout, no source commit is asserted. Collection commits identify the bundle's snapshots, not the upstream project's release identity.
 
@@ -21,4 +21,6 @@ The collection preserves authored UI and supporting source needed to trace appea
 
 The source catalog and licenses are the authority for individual files. Source roots use non-identifying aliases. Relative source paths and published hashes make copies verifiable; pre-redaction hashes preserve traceability when publication privacy edits change a file. No private local source map is included.
 
-The 0.1.76 refresh adds native Luxe sound behavior as written integration notes and silent Settings copy only. No PCM/WAV cue, sound service, device diagnostic, private acceptance receipt or native root configuration is included.
+The 0.1.78 refresh adds native Luxe sound behavior as written integration notes and silent Settings copy only. No PCM/WAV cue, sound service, device diagnostic, private acceptance receipt or native root configuration is included.
+
+The 0.1.78 pulse-containment follow-up changes only the public volume presentation and its synthetic evidence. Its added pixel comparisons come from the isolated browser; no actual TV frame or privileged code was copied.

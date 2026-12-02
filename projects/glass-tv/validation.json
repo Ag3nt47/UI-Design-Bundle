@@ -1,7 +1,7 @@
 {
   "passed": true,
-  "sourceVersion": "0.1.76",
-  "checks": 16,
+  "sourceVersion": "0.1.78",
+  "checks": 17,
   "scenarios": [
     "exact GlassOS loading message and authored icon over background while home is hidden",
     "clean quick row with Remote Update, both stores, and Settings",
@@ -9,6 +9,7 @@
     "Luxe defaults are described without audio playback, sound assets or a volume operation",
     "preferred Settings and Inputs keyboard fixtures route directly to owned Glass UI",
     "silent energy bar follows supplied sample level,720ms directional pulses,rapid repeats and mute retaining level",
+    "pulse pixels stay inside current fill at1/33/100 with both feasible directions; synthetic captures prove zero changed pixels outside fill",
     "energy-bar invalid/unknown values are hidden,zero/100 are real values,destroy cancels view and reduced motion removes pulse",
     "Settings children return to Settings; most-used quick tile moves first after returning home",
     "Live 4K and Aquarium lead the theme picker",
@@ -42,8 +43,8 @@
   ],
   "geometry": {
     "label": "Settings",
-    "left": 1602.1580810546875,
-    "right": 1835.3580322265625,
+    "left": 1597.400146484375,
+    "right": 1830.60009765625,
     "top": 732.3699951171875,
     "bottom": 860.6300048828125,
     "fade": "true",
@@ -86,6 +87,68 @@
       "translateX(520%)"
     ]
   },
+  "containment": [
+    {
+      "level": 1,
+      "direction": "up",
+      "changed": 10,
+      "outside": 0,
+      "fill": {
+        "left": 749,
+        "right": 752.96875,
+        "top": 982.5,
+        "bottom": 994.5
+      }
+    },
+    {
+      "level": 33,
+      "direction": "up",
+      "changed": 357,
+      "outside": 0,
+      "fill": {
+        "left": 749,
+        "right": 880.328125,
+        "top": 982.5,
+        "bottom": 994.5
+      }
+    },
+    {
+      "level": 100,
+      "direction": "up",
+      "changed": 1103,
+      "outside": 0,
+      "fill": {
+        "left": 749,
+        "right": 1147,
+        "top": 982.5,
+        "bottom": 994.5
+      }
+    },
+    {
+      "level": 1,
+      "direction": "down",
+      "changed": 10,
+      "outside": 0,
+      "fill": {
+        "left": 749,
+        "right": 752.96875,
+        "top": 982.5,
+        "bottom": 994.5
+      }
+    },
+    {
+      "level": 33,
+      "direction": "down",
+      "changed": 364,
+      "outside": 0,
+      "fill": {
+        "left": 749,
+        "right": 880.328125,
+        "top": 982.5,
+        "bottom": 994.5
+      }
+    }
+  ],
   "errors": [],
   "externalRequests": [],
   "scope": "isolated service-free browser adaptation; sample fixture states and synthetic clock; no TV or native system operations"

@@ -762,13 +762,13 @@
     {
       "id": "glass-tv",
       "name": "GlassOS",
-      "description": "GlassOS 0.1.76 \u00b7 Under the Sea \u00b7 TV themes \u00b7 energy volume \u00b7 Wi-Fi keyboard \u00b7 Screen Share \u00b7 loading icon \u00b7 sliding notices \u00b7 offline update fixtures",
+      "description": "GlassOS 0.1.78 \u00b7 Under the Sea \u00b7 TV themes \u00b7 energy volume \u00b7 Wi-Fi keyboard \u00b7 Screen Share \u00b7 loading icon \u00b7 sliding notices \u00b7 offline update fixtures",
       "readme": "projects/glass-tv/README.md",
       "sourceFiles": 24,
-      "sourceBytes": 5989861,
+      "sourceBytes": 5974631,
       "effects": {
         "project": "Glass TV",
-        "evidence": "service-free adaptation of authored GlassOS 0.1.76 presentation; validation.json records the browser check scope",
+        "evidence": "service-free adaptation of authored GlassOS 0.1.78 presentation; validation.json records the browser check scope",
         "effects": [
           {
             "id": "tile-focus",
@@ -891,8 +891,9 @@
             "durationMs": 720,
             "fillDurationMs": 180,
             "hideAfterMs": 4400,
-            "behavior": "compact bottom-center fill follows0\u2013100; up pulses right, down pulses left; mute retains saved level and removes pulses; invalid state hides; reduced motion removes movement",
-            "source": "reusable/glass-tv-volume.js and .css"
+            "behavior": "compact bottom-center fill follows0\u2013100; up pulses right,down pulses left inside the current fill; mute retains saved level and removes pulses; invalid state hides; reduced motion removes movement",
+            "source": "reusable/glass-tv-volume.js and .css",
+            "pulseClip": "current filled rail"
           }
         ],
         "reducedMotion": "Notifications remove movement and dismiss immediately; boot/download movement stops; other preview animation/transition durations collapse.",
@@ -902,7 +903,7 @@
           "application launch or system service calls",
           "store or firmware update behavior"
         ],
-        "sourceVersion": "0.1.76",
+        "sourceVersion": "0.1.78",
         "snapshotDate": "2026-12-01"
       },
       "tokens": {
@@ -999,7 +1000,8 @@
           "rowFeatherPx": 24,
           "volumeWidthPx": 560,
           "volumeBottomPx": 48,
-          "volumeRailHeightPx": 12
+          "volumeRailHeightPx": 12,
+          "volumePulseClip": "current filled rail"
         },
         "motionMs": {
           "focus": 120,
@@ -1019,9 +1021,9 @@
           "volumeFill": 180,
           "volumeHideAfter": 4400
         },
-        "sourceVersion": "0.1.76"
+        "sourceVersion": "0.1.78"
       },
-      "sourceVersion": "0.1.76"
+      "sourceVersion": "0.1.78"
     }
   ],
   "media": [

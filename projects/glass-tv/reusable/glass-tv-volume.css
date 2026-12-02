@@ -4,7 +4,7 @@
 .glass-tv-volume-icon{width:24px;height:28px;flex:0 0 24px;fill:rgba(224,244,255,.94);stroke:rgba(224,244,255,.94);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .glass-tv-volume-waves,.glass-tv-volume-cross{fill:none}.glass-tv-volume-cross{display:none}.glass-tv-volume.is-muted .glass-tv-volume-waves{display:none}.glass-tv-volume.is-muted .glass-tv-volume-cross{display:block}
 .glass-tv-volume-track{height:12px;position:relative;flex:1 1 auto;overflow:hidden;border-radius:6px;background:rgba(194,224,247,.16);box-shadow:inset 0 0 0 1px rgba(199,232,255,.12)}
-.glass-tv-volume-fill{display:block;position:absolute;left:0;top:0;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#48a9e8,#b6f6ff);box-shadow:0 0 12px rgba(93,223,231,.5);transition:width .18s ease-out,opacity .18s ease}
+.glass-tv-volume-fill{display:block;position:absolute;left:0;top:0;height:100%;width:0;overflow:hidden;border-radius:6px;background:linear-gradient(90deg,#48a9e8,#b6f6ff);box-shadow:0 0 12px rgba(93,223,231,.5);transition:width .18s ease-out,opacity .18s ease}
 .glass-tv-volume-value{min-width:48px;text-align:right;font-size:25px;color:#edf8ff}.glass-tv-volume.is-muted .glass-tv-volume-value{font-size:20px}.glass-tv-volume.is-muted .glass-tv-volume-fill{opacity:.35}
 .glass-tv-volume small{position:absolute;bottom:8px;left:68px;font-size:11px;letter-spacing:2px;color:#a6c4d6}
 .glass-tv-volume-pulse{display:none;position:absolute;top:0;left:-24%;height:100%;width:24%;background:linear-gradient(90deg,transparent,rgba(224,255,255,.92),transparent);border-radius:6px}

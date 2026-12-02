@@ -33,7 +33,7 @@ Angerona and Optimus use **PySide6 / Qt Widgets**: custom `paintEvent` art, Qt t
 
 Palamedes uses **React / CSS** in a browser or Electron renderer. Its reusable effect components need React and their CSS; the entire original renderer also needs the dependencies in its package lock. The boot strip is decorative timed progress. A real task's progress value should come from the task rather than from that timer.
 
-Glass TV uses **plain HTML / CSS / ES5-compatible JavaScript** for an older television browser. Its 1920×1080 design surface is scaled to the preview window, focus is explicit rather than pointer-dependent, and animations use opacity/transform/composited gradients. The reusable package substitutes CSS ambience for live video. A device integration should own media decoding, app launch, system settings and update services outside the theme layer. The 0.1.76 preview adds namespaced Wi-Fi and Screen Share sheets through `glass-tv-connectivity.js`, whose adapter returns only labeled synthetic state. Copy all twelve files from `reusable/` together. Password fields stay in memory and are cleared on submission, selection change, Back, hiding or closing; the preview adapter never records them.
+Glass TV uses **plain HTML / CSS / ES5-compatible JavaScript** for an older television browser. Its 1920×1080 design surface is scaled to the preview window, focus is explicit rather than pointer-dependent, and animations use opacity/transform/composited gradients. The reusable package substitutes CSS ambience for live video. A device integration should own media decoding, app launch, system settings and update services outside the theme layer. The 0.1.78 preview adds namespaced Wi-Fi and Screen Share sheets through `glass-tv-connectivity.js`, whose adapter returns only labeled synthetic state. Copy all twelve files from `reusable/` together. Password fields stay in memory and are cleared on submission, selection change, Back, hiding or closing; the preview adapter never records them.
 
 The gallery includes browser studies of native reveals to make their timing easy to compare. Those studies are labeled adaptations. Use the Qt implementations to obtain actual native window behavior.
 
@@ -43,8 +43,10 @@ Follow the project README for each showcase. They are intentionally separate fro
 
 When integrating only styles, do not copy application configuration, user data or secrets. This collection includes no API keys and does not require provisioning any key to preview the effects.
 
-The 0.1.76 public preview adds an original Under the Sea CSS gradient and a labeled once-only completion card. The fixed sample completion receipt is local presentation state only; no package, recovery worker or native update API is published.
+The 0.1.78 public preview adds an original Under the Sea CSS gradient and a labeled once-only completion card. The fixed sample completion receipt is local presentation state only; no package, recovery worker or native update API is published.
 
-The 0.1.76 sound notes describe the native Luxe defaults for all five event cues and cache repair. The reusable preview stays silent: it contains no sound assets or playback/volume service. Device adapters must follow the existing TV master volume and mute, keep explicit later choices, and avoid replaying a gesture while repairing a missing cue.
+The 0.1.78 sound notes describe the native Luxe defaults for all five event cues and cache repair. The reusable preview stays silent: it contains no sound assets or playback/volume service. Device adapters must follow the existing TV master volume and mute, keep explicit later choices, and avoid replaying a gesture while repairing a missing cue.
 
 GlassTVVolume is a presentation-only energy bar. It accepts a supplied valid0–100 level and Boolean mute, expands/contracts the fill over180ms, and runs directional720ms pulses. Invalid values hide the view;4400ms of inactivity hides it; destroy removes owned nodes/timers. It never calls a device API. The Settings controls and S/I preferred-panel shortcuts are explicitly browser fixtures.
+
+The 0.1.78 follow-up nests the volume pulse inside its filled rail and clips that rail. The supplied-value API, 720ms timing and silent fixture controls are unchanged. No private boot, update worker, root service or TV acceptance file is included.

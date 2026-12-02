@@ -1,6 +1,6 @@
 # Angerona · Optimus · Palamedes · Glass TV UI Design Bundle
 
-A reusable collection of original interfaces, themes, custom widgets, window effects, loading animations, icons, and visual references from four local projects. The desktop collection was captured **November 2, 2026**; the TV-specific Glass section was refreshed to **GlassOS 0.1.76 on December 1, 2026**.
+A reusable collection of original interfaces, themes, custom widgets, window effects, loading animations, icons, and visual references from four local projects. The desktop collection was captured **November 2, 2026**; the TV-specific Glass section was refreshed to **GlassOS 0.1.78 on December 1, 2026**.
 
 Start with the [visual gallery](gallery/index.html), [motion catalog](docs/MOTION-CATALOG.md), or [implementation guide](docs/IMPLEMENTATION.md). Each project contains source snapshots, integration examples, design tokens, an effect inventory, license notices, and a SHA-256 extraction manifest. Personal details and local paths are scrubbed; see the [public privacy policy](docs/PRIVACY.md).
 
@@ -9,7 +9,7 @@ Start with the [visual gallery](gallery/index.html), [motion catalog](docs/MOTIO
 | **Angerona** | Dark security workbench; cyan panel accents; animated telemetry, holographic orb, radial menu, window mask reveal/reverse close, orb collapse/restore, shark and swords indicators. Includes the richer AngeronaSuite and the smaller legacy dashboard. | [Source, examples, effects and provenance](projects/angerona/README.md) |
 | **Optimus** | Cyber maintenance console; starfield; custom header/window controls; animated window mask reveal/reverse close; global and local loading indicators; preserved historical UI variants. | [Source, examples, effects and provenance](projects/optimus/README.md) |
 | **Palamedes** | Instrument enclosure, tactile keys, Cyber / Slate / CRT skins, configurable backlight, boot/shutdown, standby, workspace transitions, orbit loader, modal and mobile navigation. | [Source, examples, effects and provenance](projects/palamedes/README.md) |
-| **GlassOS 0.1.76** | Eight TV themes including Under the Sea, full-width remote navigation with soft row edges, Glass loading icon, sliding notifications, Settings, Wi-Fi, Screen Share and Remote Update presentation; service-free browser app. | [TV theme package, preview and integration notes](projects/glass-tv/README.md) |
+| **GlassOS 0.1.78** | Eight TV themes including Under the Sea, full-width remote navigation with soft row edges, Glass loading icon, sliding notifications, Settings, Wi-Fi, Screen Share and Remote Update presentation; service-free browser app. | [TV theme package, preview and integration notes](projects/glass-tv/README.md) |
 
 ## Visual references
 

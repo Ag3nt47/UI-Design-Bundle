@@ -18,7 +18,7 @@
       "preservedFiles": 24
     }
   ],
-  "preservedBytes": 28718099,
+  "preservedBytes": 28702869,
   "textFilesScanned": 496,
   "pythonFilesParsed": 385,
   "failures": [],
@@ -26,9 +26,11 @@
     "pageErrors": 0,
     "filterVerified": true,
     "windowReplayVerified": true,
-    "glassSourceVersion": "0.1.76",
+    "glassSourceVersion": "0.1.78",
     "glassSyntheticCaptures": 9,
-    "glassBrowserChecks": 16
+    "glassBrowserChecks": 17,
+    "glassVolumeContainmentPairs": 5,
+    "glassPulsePixelsOutsideFill": 0
   },
   "palamedes": {
     "productionBuild": "passed",

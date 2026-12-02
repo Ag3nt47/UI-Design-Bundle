@@ -1,8 +1,8 @@
-# GlassOS 0.1.76 theme package
+# GlassOS 0.1.78 theme package
 
 Glass is a 1920×1080 launcher visual system designed for a television viewed from across the room. This public package preserves its themes, focus behavior, Control Center, update activity treatment, Wi-Fi and Screen Share sheets, and clean-background mode without publishing the privileged webOS integration.
 
-This December 1 snapshot follows the GlassOS **0.1.76 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
+This December 1 snapshot follows the GlassOS **0.1.78 presentation**. It remains a service-free browser application and reusable theme package; the installable TV application and native services are outside this public package.
 
 [Open the service-free preview](reusable/index.html) directly in a browser. No build, package install, account or network connection is required.
 
@@ -26,7 +26,7 @@ This December 1 snapshot follows the GlassOS **0.1.76 presentation**. It remains
 - “Preview Network State” in Settings cycles labeled Acquiring network address and Screen sharing active fixtures without changing any network.
 - Control Center sheet motion, update activity spinner/progress sample and a “View Scenery” mode.
 - Apps, inputs and quick tiles rank by this preview's local usage when returning home; the current selection stays reachable.
-- A clean bottom-center energy volume bar with supplied0–100 values, mute retaining the level, and720ms left/right pulses. Settings offers explicitly labeled silent sample controls; no audio or native volume operation runs.
+- A clean bottom-center energy volume bar with supplied0–100 values, mute retaining the level, and720ms left/right pulses clipped inside the currently filled amount. Settings offers explicitly labeled silent sample controls; no audio or native volume operation runs.
 - `S` and `I` preview shortcuts open Glass Settings and the Inputs row. These are browser fixtures; native key routing and TV startup are outside the public package.
 - A responsive browser harness that scales the authored 1920×1080 surface without changing its layout geometry. Focusing a sheet input keeps that canvas anchored while each sheet retains its own scrolling.
 - Machine-readable [design tokens](design-tokens.json), [effect inventory](effects.json) and [extraction manifest](extraction-manifest.json).
@@ -37,7 +37,7 @@ GlassOS uses **Luxe** as the default for focus, select, Back, welcome and goodby
 
 The public preview only describes these defaults in Settings → Sounds. It includes no sound bank, audio playback, PulseAudio operation, native cache or volume adapter. Validate actual audibility and volume behavior separately in a device integration.
 
-The native interface retains the energy bar introduced in0.1.74, with directional720ms pulses and the real TV level/mute. This public package adds its authored presentation through `GlassTVVolume.create({container})`. Supply `update({volume:0..100,muted:boolean})`; invalid or unavailable values hide it. `hide()` and `destroy()` cancel its timer. The included Settings controls supply silent sample values only. The native volume read/ownership adapter stays outside this public package.
+The native interface retains the energy bar introduced in0.1.74, with directional720ms pulses and the real TV level/mute. This public package adds its authored presentation through `GlassTVVolume.create({container})`. Supply `update({volume:0..100,muted:boolean})`; invalid or unavailable values hide it. The pulse is a child of the filled rail and clips to that changing width, including very low levels. `hide()` and `destroy()` cancel its timer. The included Settings controls supply silent sample values only. The native volume read/ownership adapter stays outside this public package.
 
 ## Deliberately excluded
 
@@ -99,4 +99,6 @@ The reusable adaptation is covered by the repository's [MIT license](../../LICEN
 
 Run `node projects/glass-tv/tests/notification-lifecycle.cjs` from the repository root for deterministic timing/queue checks. The optional `node projects/glass-tv/tests/browser.mjs` uses Node 22+ and an installed Chrome/Chromium (`CHROME_PATH` can select it), captures the isolated preview, and checks navigation, Settings, loading, sample update states, manual Wi-Fi fixtures, credential cleanup, network badge labels and Screen Share actions and absence of external requests. See [validation.json](validation.json) and the collection's [capture notes](../../docs/VALIDATION.md).
 
-The public0.1.76 label describes this presentation snapshot. It does not establish an actual firmware boot test, native root persistence, Store styling, update installation or physical-remote routing. Those private platform components are excluded.
+The 0.1.78 change contains the pulse inside the current fill. Actual Chrome pixel comparisons at 1%, 33% and 100% (plus both feasible directions) detect no changed pulse pixels outside it.
+
+The public0.1.78 label describes this presentation snapshot. It does not establish an actual firmware boot test, native root persistence, Store styling, update installation or physical-remote routing. Those private platform components are excluded.

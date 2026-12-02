@@ -6,7 +6,7 @@
     var container = options.container || document.body;
     var view = document.createElement('div'), timer = null, previous = null, destroyed = false;
     view.className = 'glass-tv-volume'; view.setAttribute('aria-hidden', 'true');
-    view.innerHTML = '<svg class="glass-tv-volume-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4z"/><path class="glass-tv-volume-waves" d="M22 10q7 6 0 12M25 6q12 10 0 20"/><path class="glass-tv-volume-cross" d="M23 12l7 8m0-8l-7 8"/></svg><div class="glass-tv-volume-track" role="progressbar" aria-label="Sample volume" aria-valuemin="0" aria-valuemax="100"><i class="glass-tv-volume-fill"></i><i class="glass-tv-volume-pulse"></i></div><span class="glass-tv-volume-value"></span><small>VOLUME FIXTURE</small>';
+    view.innerHTML = '<svg class="glass-tv-volume-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M4 12h6l8-7v22l-8-7H4z"/><path class="glass-tv-volume-waves" d="M22 10q7 6 0 12M25 6q12 10 0 20"/><path class="glass-tv-volume-cross" d="M23 12l7 8m0-8l-7 8"/></svg><div class="glass-tv-volume-track" role="progressbar" aria-label="Sample volume" aria-valuemin="0" aria-valuemax="100"><span class="glass-tv-volume-fill"><i class="glass-tv-volume-pulse"></i></span></div><span class="glass-tv-volume-value"></span><small>VOLUME FIXTURE</small>';
     var track = view.querySelector('.glass-tv-volume-track'), fill = view.querySelector('.glass-tv-volume-fill'), label = view.querySelector('.glass-tv-volume-value');
     container.appendChild(view);
     function hide() {
