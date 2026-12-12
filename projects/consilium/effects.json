@@ -15,7 +15,7 @@
     {
       "id": "project-cascade",
       "source": "consilium-update-orbit.js",
-      "mechanism": "hover or focus expands one bounded folder level into an adjacent column; repository clicks toggle multi-selection",
+      "mechanism": "hover, focus or click expands one bounded folder level into an adjacent column; an ordinary repository click focuses it, while the tick, Space or a modifier-click builds a multi-selection",
       "cascade_duration_ms": 300,
       "column_duration_ms": 220,
       "data": "fixed synthetic tree in the public preview"
@@ -23,7 +23,7 @@
     {
       "id": "keyboard-and-motion-policy",
       "source": "consilium-update-orbit.js",
-      "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu; reduced motion removes transforms and animation"
+      "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
     }
   ],
   "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",

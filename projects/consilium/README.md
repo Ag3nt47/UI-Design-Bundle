@@ -8,7 +8,7 @@ Open [`reusable/index.html`](reusable/index.html) directly for the offline demon
 
 Copy the three files in `reusable/` and preserve the `consilium-update-*` class namespace. The demonstration JavaScript shows pointer, focus, Escape, click-outside, multi-selection, and reduced-motion behavior. Replace its fixed `tree` object and sample callbacks with application-owned data and actions.
 
-The primary button remains independently clickable. The action menu opens on hover or keyboard focus; Arrow Up and Alt+Arrow Down move focus into it. A 260 ms close delay gives the pointer time to cross layered surfaces. The project cascade uses adjacent columns rather than an unbounded recursive DOM tree.
+The primary button remains independently clickable. The action menu opens on hover or keyboard focus; Arrow Up and Alt+Arrow Down move focus into it. In the project browser, Up/Down move between rows, Left opens a folder, Right returns to its parent, Enter focuses one repository immediately, and Space or the circular tick builds a multi-selection. Container folders expand instead of masquerading as selectable projects. A 260 ms close delay gives the pointer time to cross layered surfaces. The project cascade uses adjacent columns rather than an unbounded recursive DOM tree.
 
 Production integrations should:
 

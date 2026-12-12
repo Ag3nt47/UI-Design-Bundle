@@ -9,8 +9,8 @@
     {
       "source": "source://consilium/update-action-orbit/README.md",
       "bundleRelative": "README.md",
-      "sha256": "34c456360f0e2431c63f39b80a7b8b20be49cc7e5ce4f16712cb879b00a333a4",
-      "bytes": 2121,
+      "sha256": "6ecd52490f621335d67a05028577645d5cabf965c867477d728e360bed01da02",
+      "bytes": 2394,
       "adaptation": true
     },
     {
@@ -23,8 +23,8 @@
     {
       "source": "source://consilium/update-action-orbit/effects.json",
       "bundleRelative": "effects.json",
-      "sha256": "8f98465a5a59a7b171b2566777584f16c08e6b55b4bcb3fe4322549d5eaadc04",
-      "bytes": 1365,
+      "sha256": "467efd7370de90190e1952310b04f38d56b939559f093f8dae6193c3238e894f",
+      "bytes": 1482,
       "adaptation": true
     },
     {
@@ -44,8 +44,8 @@
     {
       "source": "source://consilium/update-action-orbit/reusable/consilium-update-orbit.js",
       "bundleRelative": "reusable/consilium-update-orbit.js",
-      "sha256": "f29f651c6cf6e5e812257a597afb44ee0147648d50ce360fe9cc10b7e1e6be3d",
-      "bytes": 4837,
+      "sha256": "a8fc12f9c329686b0f90fb5fc940ba882b7f394024417dedbfe2c763f6ee35c3",
+      "bytes": 9814,
       "adaptation": true
     }
   ]

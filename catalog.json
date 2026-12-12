@@ -1028,10 +1028,10 @@
     {
       "id": "consilium",
       "name": "Consilium",
-      "description": "Update action orbit \u00b7 cascading project picker \u00b7 multi-select review \u00b7 glass and Netrunner themes",
+      "description": "Update action orbit \u00b7 cascading project picker \u00b7 single-focus and multi-select review \u00b7 glass and Netrunner themes",
       "readme": "projects/consilium/README.md",
       "sourceFiles": 6,
-      "sourceBytes": 20833,
+      "sourceBytes": 26200,
       "effects": {
         "project": "Consilium",
         "version": "update-action-orbit-1",
@@ -1049,7 +1049,7 @@
           {
             "id": "project-cascade",
             "source": "consilium-update-orbit.js",
-            "mechanism": "hover or focus expands one bounded folder level into an adjacent column; repository clicks toggle multi-selection",
+            "mechanism": "hover, focus or click expands one bounded folder level into an adjacent column; an ordinary repository click focuses it, while the tick, Space or a modifier-click builds a multi-selection",
             "cascade_duration_ms": 300,
             "column_duration_ms": 220,
             "data": "fixed synthetic tree in the public preview"
@@ -1057,7 +1057,7 @@
           {
             "id": "keyboard-and-motion-policy",
             "source": "consilium-update-orbit.js",
-            "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu; reduced motion removes transforms and animation"
+            "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
           }
         ],
         "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
