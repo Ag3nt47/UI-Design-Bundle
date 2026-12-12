@@ -24,7 +24,7 @@ def main():
     failures = []
     manifests = []
     total = 0
-    for project in ("angerona", "optimus", "palamedes", "glass-tv"):
+    for project in ("angerona", "optimus", "palamedes", "glass-tv", "consilium"):
         base = ROOT / "projects" / project
         manifest = base / "extraction-manifest.json"
         if not manifest.exists():
@@ -68,6 +68,19 @@ def main():
     for forbidden in ("PalmServiceBridge", "luna://", "/media/developer", "http://", "https://"):
         if forbidden in integration_text:
             failures.append(f"Glass TV public preview contains forbidden integration: {forbidden}")
+
+    consilium_base = ROOT / "projects" / "consilium" / "reusable"
+    consilium_text = "\n".join(
+        file.read_text(encoding="utf-8-sig")
+        for file in sorted(consilium_base.iterdir())
+        if file.is_file()
+    )
+    for marker in ("consilium-update-orbit", "consilium-project-cascade", "prefers-reduced-motion", "Choose GitHub project", "Update All"):
+        if marker not in consilium_text:
+            failures.append(f"Consilium update-orbit preview is missing behavior marker: {marker}")
+    for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket", "invoke(", "github.com"):
+        if forbidden in consilium_text:
+            failures.append(f"Consilium public preview contains forbidden integration: {forbidden}")
 
     scanned = 0
     python_files = 0

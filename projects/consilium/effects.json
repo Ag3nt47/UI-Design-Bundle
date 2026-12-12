@@ -1,0 +1,31 @@
+{
+  "project": "Consilium",
+  "version": "update-action-orbit-1",
+  "evidence": "service-free browser adaptation of the desktop interaction",
+  "source_base": "reusable/",
+  "effects": [
+    {
+      "id": "update-action-orbit",
+      "source": "consilium-update-orbit.css",
+      "mechanism": "hover/focus lifts a three-action glass menu above the still-clickable primary button",
+      "duration_ms": 280,
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "close_delay_ms": 260
+    },
+    {
+      "id": "project-cascade",
+      "source": "consilium-update-orbit.js",
+      "mechanism": "hover, focus or click expands one bounded folder level into an adjacent column; an ordinary repository click focuses it, while the tick, Space or a modifier-click builds a multi-selection",
+      "cascade_duration_ms": 300,
+      "column_duration_ms": 220,
+      "data": "fixed synthetic tree in the public preview"
+    },
+    {
+      "id": "keyboard-and-motion-policy",
+      "source": "consilium-update-orbit.js",
+      "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
+    }
+  ],
+  "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
+  "runtime_status": "Open reusable/index.html in a current browser; pointer, keyboard, multi-selection and reduced-motion paths are available."
+}

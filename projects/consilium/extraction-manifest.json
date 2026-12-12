@@ -1,0 +1,52 @@
+{
+  "project": "Consilium",
+  "snapshotDate": "2026-12-12",
+  "sourceRoot": "source://consilium/update-action-orbit",
+  "version": "update-action-orbit-1",
+  "license": "MIT",
+  "copyPolicy": "Service-free presentation adaptation only. Excludes filesystem access, GitHub calls, updater backend, repository mutation, AI orchestration, credentials, local paths and private project data.",
+  "files": [
+    {
+      "source": "source://consilium/update-action-orbit/README.md",
+      "bundleRelative": "README.md",
+      "sha256": "6ecd52490f621335d67a05028577645d5cabf965c867477d728e360bed01da02",
+      "bytes": 2394,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/update-action-orbit/design-tokens.json",
+      "bundleRelative": "design-tokens.json",
+      "sha256": "bacd9366913d09a936080d21f16538b3760eda5230374282a91104dad5162870",
+      "bytes": 1133,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/update-action-orbit/effects.json",
+      "bundleRelative": "effects.json",
+      "sha256": "467efd7370de90190e1952310b04f38d56b939559f093f8dae6193c3238e894f",
+      "bytes": 1482,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/update-action-orbit/reusable/index.html",
+      "bundleRelative": "reusable/index.html",
+      "sha256": "f082721b91f800281d011ec5ab5cd4e807e167e49dd046d0cc9e206e805caecb",
+      "bytes": 2772,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/update-action-orbit/reusable/consilium-update-orbit.css",
+      "bundleRelative": "reusable/consilium-update-orbit.css",
+      "sha256": "0c48514c27648c1bc5d2a716a3f81c459c50839399fbae3b1bb9cbbcbe07a935",
+      "bytes": 8605,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/update-action-orbit/reusable/consilium-update-orbit.js",
+      "bundleRelative": "reusable/consilium-update-orbit.js",
+      "sha256": "a8fc12f9c329686b0f90fb5fc940ba882b7f394024417dedbfe2c763f6ee35c3",
+      "bytes": 9814,
+      "adaptation": true
+    }
+  ]
+}

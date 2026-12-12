@@ -29,6 +29,8 @@ Every project includes a detailed `effects.json` and README with implementation 
 | GlassOS Under the Sea | Original blue/teal gradient with a matching swatch; no media or playback claim. | `.glass-tv-theme-undersea` and `.glass-tv-swatch-undersea`. |
 | GlassOS energy volume | Fill follows a supplied0–100 level over180ms; up/right and down/left energy pulses last720ms and clip to the current fill width. Muting keeps the saved level and removes the pulse; reduced motion disables movement. | `glass-tv-volume.js` and `.css`; silent labeled fixture controls. |
 | GlassOS completion sample | One transient success notice for the fixed offline completion, with at least 5000 ms readable time; later menu navigation and Stop do not reopen or resolve it early. | `glass-tv.js:remoteState`. |
+| Consilium update action orbit | Hover/focus reveal over **280 ms** with a **260 ms** close delay; the ordinary update button remains clickable. | `projects/consilium/reusable/consilium-update-orbit.css`. |
+| Consilium project cascade | Folder hover/focus/click adds a column over **220 ms**; the overall cascade settles over **300 ms**. A plain project click focuses it, while its tick, Space or modifier-click builds a multi-selection. | `projects/consilium/reusable/consilium-update-orbit.js`; fixed synthetic preview data. |
 
 The simple `source://angerona-legacy` legacy copy has no authored opening animation; close hides to tray. Palamedes' Electron shell shows at `ready-to-show` and uses native close/minimize without a custom native tween. These absences are recorded so future integrations do not mistake a browser power effect for a native window effect.
 
