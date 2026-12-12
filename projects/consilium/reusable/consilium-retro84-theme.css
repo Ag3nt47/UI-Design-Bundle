@@ -1,0 +1,113 @@
+/* Retro84 — synthwave / outrun CRT. No remote fonts or assets. */
+[data-theme="retro84"] {
+  --bg: #1a0b2e;
+  --panel: rgba(42, 12, 69, .9);
+  --raised: rgba(59, 13, 84, .94);
+  --border: rgba(255, 42, 133, .58);
+  --text: #f8edff;
+  --muted: #b9a5c9;
+  --accent: #ff2a85;
+  --success: #00f5d4;
+  --warning: #ffd166;
+  --danger: #ff4d6d;
+  font-family: ui-monospace, "SF Mono", "JetBrains Mono", monospace;
+  background:
+    radial-gradient(ellipse at 50% 108%, rgba(255, 42, 133, .38), transparent 46%),
+    linear-gradient(155deg, #1a0b2e 0%, #3b0d54 100%);
+}
+
+[data-theme="retro84"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255, 42, 133, .045) 3px 4px),
+    repeating-linear-gradient(to right, transparent 0 7px, rgba(0, 245, 212, .018) 7px 8px);
+}
+
+[data-theme="retro84"] .workspace::before {
+  content: "";
+  position: absolute;
+  inset: 56% 0 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: .28;
+  background:
+    repeating-linear-gradient(90deg, rgba(0, 245, 212, .3) 0 1px, transparent 1px 54px),
+    repeating-linear-gradient(0deg, rgba(255, 42, 133, .34) 0 1px, transparent 1px 28px);
+  transform: perspective(420px) rotateX(58deg) scale(1.35);
+  transform-origin: 50% 100%;
+}
+
+[data-theme="retro84"] .sidebar {
+  background:
+    linear-gradient(180deg, rgba(255, 42, 133, .11), transparent 30%),
+    rgba(26, 11, 46, .94);
+  border-right-color: rgba(0, 245, 212, .5);
+  box-shadow: 9px 0 30px rgba(255, 42, 133, .1);
+}
+
+[data-theme="retro84"] :is(.agent, .message, .telemetry, .command-box, .composer) {
+  position: relative;
+  background-color: rgba(29, 9, 50, .9);
+  box-shadow:
+    inset 0 0 20px rgba(139, 92, 246, .1),
+    0 0 9px rgba(255, 42, 133, .2),
+    0 0 22px rgba(0, 245, 212, .06);
+}
+
+[data-theme="retro84"] :is(.agent, .message, .telemetry, .command-box, .composer)::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-top: 1px solid rgba(0, 245, 212, .75);
+  border-bottom: 1px solid rgba(255, 42, 133, .74);
+  pointer-events: none;
+}
+
+[data-theme="retro84"] :is(.brand, .topbar h2, .agent strong, .theme-kicker) {
+  text-transform: uppercase;
+  letter-spacing: .075em;
+  text-shadow: 0 0 7px currentColor;
+}
+
+[data-theme="retro84"] .agent-state { color: var(--success); text-shadow: 0 0 7px rgba(0, 245, 212, .8); }
+[data-theme="retro84"] .pending .agent-state { color: var(--warning); text-shadow: 0 0 7px rgba(255, 209, 102, .75); }
+
+[data-theme="retro84"] .command-box {
+  border-color: var(--success);
+  background: rgba(6, 4, 19, .94);
+  color: #c9fff7;
+  box-shadow: inset 0 0 22px rgba(0, 245, 212, .08), 0 0 16px rgba(0, 245, 212, .16);
+}
+
+[data-theme="retro84"] .send {
+  background: var(--accent);
+  color: #1a0b2e;
+  box-shadow: 0 0 8px rgba(255, 42, 133, .75), 0 0 24px rgba(255, 42, 133, .3);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+[data-theme="retro84"] .pill {
+  border-color: var(--warning);
+  color: var(--warning);
+  box-shadow: 0 0 8px rgba(255, 209, 102, .24);
+}
+
+[data-theme="retro84"] .track {
+  border: 1px solid rgba(0, 245, 212, .24);
+  background: rgba(4, 3, 14, .76);
+  box-shadow: inset 0 0 7px rgba(0, 245, 212, .12);
+}
+
+[data-theme="retro84"] .fill {
+  background: var(--success);
+  box-shadow: 0 0 8px var(--success), 0 0 18px var(--success);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="retro84"] .workspace::before { transform: none; opacity: .12; }
+}

@@ -1,6 +1,6 @@
 {
   "project": "Consilium",
-  "version": "update-action-orbit-1",
+  "version": "interaction-themes-2",
   "evidence": "service-free browser adaptation of the desktop interaction",
   "source_base": "reusable/",
   "effects": [
@@ -24,6 +24,19 @@
       "id": "keyboard-and-motion-policy",
       "source": "consilium-update-orbit.js",
       "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
+    },
+    {
+      "id": "netrunner-hud-language",
+      "source": "consilium-netrunner-theme.css",
+      "mechanism": "chamfered card geometry, corner reticles, micro-index tags, segmented telemetry, crisp status flashes and a stepped working pulse",
+      "pulse_duration_ms": 900,
+      "motion": "steps(4, end); disabled by prefers-reduced-motion"
+    },
+    {
+      "id": "retro84-crt-language",
+      "source": "consilium-retro84-theme.css",
+      "mechanism": "violet-to-magenta depth, cyan and pink neon rails, terminal cards, scanlines and a perspective outrun grid",
+      "motion": "static decorative layers; perspective is flattened by prefers-reduced-motion"
     }
   ],
   "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",

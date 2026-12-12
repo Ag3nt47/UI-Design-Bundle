@@ -1,6 +1,6 @@
 {
   "project": "Consilium",
-  "version": "update-action-orbit-1",
+  "version": "interaction-themes-2",
   "source": "service-free public adaptation",
   "themes": {
     "vision-glass": {
@@ -15,15 +15,34 @@
       "blur_px": 22
     },
     "netrunner": {
-      "background": "#02090b",
-      "panel": "rgba(2, 15, 18, 0.96)",
-      "border": "#07596b",
-      "text": "#d7fbff",
-      "muted": "#69a1a9",
-      "accent": "#00b3ff",
-      "warmAccent": "#f6c760",
+      "background": "#090b0e",
+      "panel": "#0e1418",
+      "border": "#294047",
+      "text": "#d5f7f2",
+      "muted": "#6f9098",
+      "accent": "#00f0ff",
+      "success": "#2eff7b",
+      "warning": "#ffb000",
+      "danger": "#ff2a6d",
       "radius_px": 0,
-      "blur_px": 18
+      "corner_cut_px": 10,
+      "segment_px": 10,
+      "segment_gap_px": 3
+    },
+    "retro84": {
+      "background": "#1a0b2e",
+      "backgroundEnd": "#3b0d54",
+      "panel": "rgba(42, 12, 69, 0.9)",
+      "border": "rgba(255, 42, 133, 0.58)",
+      "text": "#f8edff",
+      "muted": "#b9a5c9",
+      "accent": "#ff2a85",
+      "success": "#00f5d4",
+      "warning": "#ffd166",
+      "danger": "#ff4d6d",
+      "radius_px": 0,
+      "grid_x_px": 54,
+      "grid_y_px": 28
     }
   },
   "menu": {
@@ -41,6 +60,6 @@
     "column_enter_ms": 220,
     "hover_ms": 150,
     "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
-    "reduced_motion": "no transform, animation, or transition"
+    "reduced_motion": "no menu transforms or transitions; Netrunner pulse stops and the Retro84 perspective grid becomes static"
   }
 }

@@ -1,51 +1,79 @@
 {
   "project": "Consilium",
   "snapshotDate": "2026-12-12",
-  "sourceRoot": "source://consilium/update-action-orbit",
-  "version": "update-action-orbit-1",
+  "sourceRoot": "source://consilium/interaction-themes",
+  "version": "interaction-themes-2",
   "license": "MIT",
   "copyPolicy": "Service-free presentation adaptation only. Excludes filesystem access, GitHub calls, updater backend, repository mutation, AI orchestration, credentials, local paths and private project data.",
   "files": [
     {
-      "source": "source://consilium/update-action-orbit/README.md",
+      "source": "source://consilium/interaction-themes/README.md",
       "bundleRelative": "README.md",
-      "sha256": "6ecd52490f621335d67a05028577645d5cabf965c867477d728e360bed01da02",
-      "bytes": 2394,
+      "sha256": "a9ea8aba1ae4b798b5867bc046ec5eef0f088fd9bbc63f7a04d40dcbd8d696a4",
+      "bytes": 3399,
       "adaptation": true
     },
     {
-      "source": "source://consilium/update-action-orbit/design-tokens.json",
+      "source": "source://consilium/interaction-themes/design-tokens.json",
       "bundleRelative": "design-tokens.json",
-      "sha256": "bacd9366913d09a936080d21f16538b3760eda5230374282a91104dad5162870",
-      "bytes": 1133,
+      "sha256": "07be84359ffa788d2aaa687128a78c6445512b7f91e5b42e56a71b19eb053465",
+      "bytes": 1694,
       "adaptation": true
     },
     {
-      "source": "source://consilium/update-action-orbit/effects.json",
+      "source": "source://consilium/interaction-themes/effects.json",
       "bundleRelative": "effects.json",
-      "sha256": "467efd7370de90190e1952310b04f38d56b939559f093f8dae6193c3238e894f",
-      "bytes": 1482,
+      "sha256": "1a0e8a8e6d65cbffeed34950cc6f2f295756a648afc7e27bc54cfe01837a88a0",
+      "bytes": 2153,
       "adaptation": true
     },
     {
-      "source": "source://consilium/update-action-orbit/reusable/index.html",
+      "source": "source://consilium/interaction-themes/reusable/index.html",
       "bundleRelative": "reusable/index.html",
       "sha256": "f082721b91f800281d011ec5ab5cd4e807e167e49dd046d0cc9e206e805caecb",
       "bytes": 2772,
       "adaptation": true
     },
     {
-      "source": "source://consilium/update-action-orbit/reusable/consilium-update-orbit.css",
+      "source": "source://consilium/interaction-themes/reusable/consilium-update-orbit.css",
       "bundleRelative": "reusable/consilium-update-orbit.css",
       "sha256": "0c48514c27648c1bc5d2a716a3f81c459c50839399fbae3b1bb9cbbcbe07a935",
       "bytes": 8605,
       "adaptation": true
     },
     {
-      "source": "source://consilium/update-action-orbit/reusable/consilium-update-orbit.js",
+      "source": "source://consilium/interaction-themes/reusable/consilium-update-orbit.js",
       "bundleRelative": "reusable/consilium-update-orbit.js",
       "sha256": "a8fc12f9c329686b0f90fb5fc940ba882b7f394024417dedbfe2c763f6ee35c3",
       "bytes": 9814,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/interaction-themes/reusable/consilium-theme-stage.css",
+      "bundleRelative": "reusable/consilium-theme-stage.css",
+      "sha256": "c1c000b32733b13e3b21b065c353674d465c70013872fd4c05a1150caaa11c38",
+      "bytes": 3793,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/interaction-themes/reusable/consilium-netrunner-theme.css",
+      "bundleRelative": "reusable/consilium-netrunner-theme.css",
+      "sha256": "923fe62fad8350d7f6b5fb7fb2a26fb49999fe0649c49f1fff566af3c180d7df",
+      "bytes": 3914,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/interaction-themes/reusable/consilium-retro84-theme.css",
+      "bundleRelative": "reusable/consilium-retro84-theme.css",
+      "sha256": "cbbfec689418a00c5c1c0878ddc32ade0c2040d35c266231267c45031fa0bdeb",
+      "bytes": 3504,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/interaction-themes/reusable/theme-identities.html",
+      "bundleRelative": "reusable/theme-identities.html",
+      "sha256": "8602c47123f661099c59ec4600a77ada97b189a6343bd3596d63ea576c704870",
+      "bytes": 4389,
       "adaptation": true
     }
   ]

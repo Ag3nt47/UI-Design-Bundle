@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Consilium theme identities</title>
+  <link rel="stylesheet" href="consilium-theme-stage.css">
+  <link rel="stylesheet" href="consilium-netrunner-theme.css">
+  <link rel="stylesheet" href="consilium-retro84-theme.css">
+</head>
+<body>
+  <main class="theme-gallery">
+    <p class="gallery-kicker">Consilium · reusable theme languages</p>
+    <h1>Structure, not a palette swap.</h1>
+    <p class="gallery-intro">Two service-free, offline theme previews. Netrunner uses a compact tactical HUD language; Retro84 uses an outrun CRT language. The files contain presentation only—no scripts, network calls, local paths, or application authority.</p>
+    <section class="theme-grid" aria-label="Theme previews">
+      <article class="theme-shell" data-theme="netrunner">
+        <div class="theme-app">
+          <aside class="sidebar">
+            <p class="theme-kicker">SYS.01 // NODE_SYNC</p>
+            <div class="brand">CONSILIUM<small>TACTICAL COUNCIL</small></div>
+            <div class="agent-list">
+              <div class="agent working" data-hud-node="GPT"><strong>CHATGPT</strong><small>CLOUD NODE</small><span class="agent-state">WORKING</span></div>
+              <div class="agent" data-hud-node="CLAUDE"><strong>CLAUDE</strong><small>REVIEW NODE</small><span class="agent-state">READY</span></div>
+              <div class="agent pending" data-hud-node="GEMINI"><strong>GEMINI</strong><small>QUOTA NODE</small><span class="agent-state">ICE CHK</span></div>
+            </div>
+          </aside>
+          <section class="workspace">
+            <header class="topbar"><div><p class="theme-kicker">ICE_CHK / 0xA1</p><h2>ACTIVE STREAM</h2></div><span class="pill">AUTO-RUN</span></header>
+            <div class="message" data-hud-node="HUMAN"><small>HUMAN // 13:47:22</small><p>Review every project for security and performance updates.</p></div>
+            <div class="message" data-hud-node="GPT"><small>CHATGPT // STREAM</small><p>Repository inventory complete. Prioritizing reachable fixes.</p></div>
+            <div class="telemetry"><div class="telemetry-head"><span>PC PRESSURE</span><span>76%</span></div><div class="track"><div class="fill"></div></div></div>
+            <div class="command-box">$ cargo test --workspace<br>STATUS 0x00 · 917 PASSED</div>
+            <div class="composer"><span>TRANSMIT TO COUNCIL…</span><button class="send" type="button">SEND</button></div>
+          </section>
+        </div>
+      </article>
+
+      <article class="theme-shell" data-theme="retro84">
+        <div class="theme-app">
+          <aside class="sidebar">
+            <p class="theme-kicker">RETRO84 // NIGHT DRIVE</p>
+            <div class="brand">CONSILIUM<small>ARCADE COUNCIL</small></div>
+            <div class="agent-list">
+              <div class="agent" data-hud-node="GPT"><strong>CHATGPT</strong><small>CLOUD PLAYER</small><span class="agent-state">COMPLETED</span></div>
+              <div class="agent" data-hud-node="CLAUDE"><strong>CLAUDE</strong><small>REVIEW PLAYER</small><span class="agent-state">READY</span></div>
+              <div class="agent pending" data-hud-node="GEMINI"><strong>GEMINI</strong><small>QUOTA PLAYER</small><span class="agent-state">WARNING</span></div>
+            </div>
+          </aside>
+          <section class="workspace">
+            <header class="topbar"><div><p class="theme-kicker">OUTRUN CONSOLE</p><h2>RELEASE HIGHWAY</h2></div><span class="pill">PERSONA 84</span></header>
+            <div class="message" data-hud-node="HUMAN"><small>HUMAN // 13:47:22</small><p>Give the interface its own synthwave identity.</p></div>
+            <div class="message" data-hud-node="GPT"><small>CHATGPT // COMPLETE</small><p>Neon frames, terminal readouts and CRT depth are online.</p></div>
+            <div class="telemetry"><div class="telemetry-head"><span>PC PRESSURE</span><span>76%</span></div><div class="track"><div class="fill"></div></div></div>
+            <div class="command-box">C:\CONSILIUM&gt; release-check<br>COMPLETED · EXIT 0</div>
+            <div class="composer"><span>ENTER COUNCIL MESSAGE…</span><button class="send" type="button">SEND</button></div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+</body>
+</html>

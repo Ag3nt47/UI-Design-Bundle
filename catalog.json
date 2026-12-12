@@ -1028,13 +1028,13 @@
     {
       "id": "consilium",
       "name": "Consilium",
-      "description": "Update action orbit \u00b7 cascading project picker \u00b7 single-focus and multi-select review \u00b7 glass and Netrunner themes",
+      "description": "Update action orbit \u00b7 cascading project picker \u00b7 GlassOS, Netrunner HUD and Retro84 CRT theme identities",
       "readme": "projects/consilium/README.md",
-      "sourceFiles": 6,
-      "sourceBytes": 26200,
+      "sourceFiles": 10,
+      "sourceBytes": 44037,
       "effects": {
         "project": "Consilium",
-        "version": "update-action-orbit-1",
+        "version": "interaction-themes-2",
         "evidence": "service-free browser adaptation of the desktop interaction",
         "source_base": "reusable/",
         "effects": [
@@ -1058,6 +1058,19 @@
             "id": "keyboard-and-motion-policy",
             "source": "consilium-update-orbit.js",
             "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
+          },
+          {
+            "id": "netrunner-hud-language",
+            "source": "consilium-netrunner-theme.css",
+            "mechanism": "chamfered card geometry, corner reticles, micro-index tags, segmented telemetry, crisp status flashes and a stepped working pulse",
+            "pulse_duration_ms": 900,
+            "motion": "steps(4, end); disabled by prefers-reduced-motion"
+          },
+          {
+            "id": "retro84-crt-language",
+            "source": "consilium-retro84-theme.css",
+            "mechanism": "violet-to-magenta depth, cyan and pink neon rails, terminal cards, scanlines and a perspective outrun grid",
+            "motion": "static decorative layers; perspective is flattened by prefers-reduced-motion"
           }
         ],
         "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
@@ -1065,7 +1078,7 @@
       },
       "tokens": {
         "project": "Consilium",
-        "version": "update-action-orbit-1",
+        "version": "interaction-themes-2",
         "source": "service-free public adaptation",
         "themes": {
           "vision-glass": {
@@ -1080,15 +1093,34 @@
             "blur_px": 22
           },
           "netrunner": {
-            "background": "#02090b",
-            "panel": "rgba(2, 15, 18, 0.96)",
-            "border": "#07596b",
-            "text": "#d7fbff",
-            "muted": "#69a1a9",
-            "accent": "#00b3ff",
-            "warmAccent": "#f6c760",
+            "background": "#090b0e",
+            "panel": "#0e1418",
+            "border": "#294047",
+            "text": "#d5f7f2",
+            "muted": "#6f9098",
+            "accent": "#00f0ff",
+            "success": "#2eff7b",
+            "warning": "#ffb000",
+            "danger": "#ff2a6d",
             "radius_px": 0,
-            "blur_px": 18
+            "corner_cut_px": 10,
+            "segment_px": 10,
+            "segment_gap_px": 3
+          },
+          "retro84": {
+            "background": "#1a0b2e",
+            "backgroundEnd": "#3b0d54",
+            "panel": "rgba(42, 12, 69, 0.9)",
+            "border": "rgba(255, 42, 133, 0.58)",
+            "text": "#f8edff",
+            "muted": "#b9a5c9",
+            "accent": "#ff2a85",
+            "success": "#00f5d4",
+            "warning": "#ffd166",
+            "danger": "#ff4d6d",
+            "radius_px": 0,
+            "grid_x_px": 54,
+            "grid_y_px": 28
           }
         },
         "menu": {
@@ -1106,7 +1138,7 @@
           "column_enter_ms": 220,
           "hover_ms": 150,
           "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
-          "reduced_motion": "no transform, animation, or transition"
+          "reduced_motion": "no menu transforms or transitions; Netrunner pulse stops and the Retro84 perspective grid becomes static"
         }
       }
     }

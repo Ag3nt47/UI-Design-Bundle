@@ -1,8 +1,8 @@
-# Consilium update action orbit
+# Consilium interaction and theme package
 
-This package preserves the presentation layer of Consilium's expandable update control: a normal clickable update button with three hover/focus actions, followed by a lazy, multi-column project picker. Hovering or focusing a folder opens the next column; GitHub-backed project rows can be selected together.
+This package preserves two reusable parts of Consilium's interface: the expandable update control and three structural theme languages. The update control remains a normal clickable button with three hover/focus actions, followed by a lazy, multi-column project picker. The themes make GlassOS, Netrunner and Retro84 structurally distinct instead of merely swapping colors.
 
-Open [`reusable/index.html`](reusable/index.html) directly for the offline demonstration. The preview contains a fixed synthetic folder tree and status messages. It does not inspect a filesystem, contact GitHub, run an AI, install an update, or mutate a repository.
+Open [`reusable/index.html`](reusable/index.html) for the update-control demonstration. Open [`reusable/theme-identities.html`](reusable/theme-identities.html) for side-by-side Netrunner and Retro84 previews. Both are offline, use synthetic content, and do not inspect a filesystem, contact GitHub, run an AI, install an update, or mutate a repository.
 
 ## Reuse
 
@@ -19,6 +19,17 @@ Production integrations should:
 - retain ordinary permission, approval, worktree, and verification rules;
 - preserve keyboard access and the reduced-motion path.
 
+## Theme identities
+
+The theme preview uses four files:
+
+- `consilium-theme-stage.css` supplies neutral sample layout only;
+- `consilium-netrunner-theme.css` supplies chamfered HUD framing, micro-index tags, segmented telemetry, signal colors, scanlines and reduced-motion behavior;
+- `consilium-retro84-theme.css` supplies violet-magenta depth, neon cyan/pink frames, amber warning accents, terminal readouts and CRT grid treatment;
+- `theme-identities.html` is a passive side-by-side preview with no JavaScript.
+
+The app can reuse the Netrunner and Retro84 selectors without the preview stage by mapping the documented component classes to its own cards, telemetry tracks and composer. GlassOS is packaged separately in this project as the frosted spatial counterpart. None of the theme files imports a remote font or asset.
+
 ## Provenance and scope
 
-This is an original, service-free adaptation of the Consilium desktop interaction added in December 2026. Tokens and timings are recorded in `design-tokens.json` and `effects.json`. The package is MIT-licensed with the rest of this collection. No source application data, credentials, repository names, local paths, network calls, updater backend, or AI orchestration code is included.
+This is an original, service-free adaptation of Consilium desktop interactions added in December 2026. Tokens, timings and motion policies are recorded in `design-tokens.json` and `effects.json`. The package is MIT-licensed with the rest of this collection. No source application data, credentials, repository names, local paths, network calls, updater backend, or AI orchestration code is included.

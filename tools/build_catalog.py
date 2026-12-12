@@ -16,7 +16,7 @@ DESCRIPTIONS = {
     "optimus": "Cyber maintenance console · starfield · reverse close · ring and character loaders",
     "palamedes": "Math instrument · Cyber / Slate / CRT · power sequence · screen and orbit effects",
     "glass-tv": "GlassOS 0.1.78 · Under the Sea · TV themes · energy volume · Wi-Fi keyboard · Screen Share · loading icon · sliding notices · offline update fixtures",
-    "consilium": "Update action orbit · cascading project picker · single-focus and multi-select review · glass and Netrunner themes",
+    "consilium": "Update action orbit · cascading project picker · GlassOS, Netrunner HUD and Retro84 CRT theme identities",
 }
 
 def write_crlf(path, content):
