@@ -1,0 +1,119 @@
+/* Netrunner — tactical cyberdeck HUD. No remote fonts or assets. */
+[data-theme="netrunner"] {
+  --bg: #090b0e;
+  --panel: #0e1418;
+  --raised: #121b20;
+  --border: #294047;
+  --text: #d5f7f2;
+  --muted: #6f9098;
+  --accent: #00f0ff;
+  --success: #2eff7b;
+  --warning: #ffb000;
+  --danger: #ff2a6d;
+  font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
+  background-color: #090b0e;
+  background-image:
+    linear-gradient(30deg, rgba(0, 240, 255, .035) 12%, transparent 12.5%, transparent 87%, rgba(0, 240, 255, .035) 87.5%),
+    linear-gradient(150deg, rgba(46, 255, 123, .03) 12%, transparent 12.5%, transparent 87%, rgba(46, 255, 123, .03) 87.5%);
+  background-size: 48px 84px;
+}
+
+[data-theme="netrunner"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background: repeating-linear-gradient(to bottom, transparent 0 3px, rgba(0, 240, 255, .025) 3px 4px);
+}
+
+[data-theme="netrunner"] .sidebar {
+  background:
+    linear-gradient(90deg, transparent calc(100% - 1px), rgba(0, 240, 255, .32)),
+    repeating-linear-gradient(0deg, transparent 0 23px, rgba(86, 112, 120, .07) 23px 24px),
+    #0c1014;
+}
+
+[data-theme="netrunner"] :is(.brand, .topbar h2, .agent strong, .theme-kicker, .telemetry-head) {
+  font-family: "Avenir Next Condensed", "Arial Narrow", "Bahnschrift Condensed", ui-monospace, monospace;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+[data-theme="netrunner"] :is(.agent, .message, .telemetry, .command-box, .composer) {
+  --cut: 10px;
+  border-radius: 0;
+  background-color: rgba(12, 18, 22, .96);
+  background-image:
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--accent), var(--accent)),
+    linear-gradient(var(--success), var(--success)),
+    linear-gradient(var(--success), var(--success));
+  background-repeat: no-repeat;
+  background-position: left top, left top, right bottom, right bottom;
+  background-size: 13px 1px, 1px 13px, 13px 1px, 1px 13px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, var(--cut) 100%, 0 calc(100% - var(--cut)));
+}
+
+[data-theme="netrunner"] .agent::after,
+[data-theme="netrunner"] .message::after {
+  content: "[" attr(data-hud-node) "]";
+  position: absolute;
+  top: 3px;
+  right: 14px;
+  color: var(--accent);
+  font: 700 8px/1 ui-monospace, monospace;
+  letter-spacing: .12em;
+  opacity: .72;
+}
+
+[data-theme="netrunner"] .agent.working::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 10px;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--success);
+  border-radius: 50%;
+  animation: nr-ping 900ms steps(4, end) infinite;
+}
+
+[data-theme="netrunner"] .agent.working { padding-left: 23px; }
+[data-theme="netrunner"] .agent-state::after { content: " // 0xA1"; font: 700 8px ui-monospace, monospace; }
+[data-theme="netrunner"] .pending { border-color: var(--warning); }
+[data-theme="netrunner"] .pending .agent-state::after { content: " // ICE_CHK"; }
+
+[data-theme="netrunner"] .track {
+  border: 1px solid var(--border);
+  border-radius: 0;
+  background: #172126;
+}
+
+[data-theme="netrunner"] .fill {
+  background-color: var(--success);
+  background-image: repeating-linear-gradient(90deg, transparent 0 10px, #090b0e 10px 13px);
+  box-shadow: 0 0 8px var(--success);
+}
+
+[data-theme="netrunner"] :is(.pill, .send) {
+  border-radius: 0;
+  clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 7px 100%, 0 calc(100% - 7px));
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
+[data-theme="netrunner"] .command-box {
+  color: var(--success);
+  box-shadow: inset 3px 0 0 var(--success), 0 0 16px rgba(46, 255, 123, .08);
+}
+
+@keyframes nr-ping {
+  from { opacity: 1; transform: scale(.7); }
+  to { opacity: 0; transform: scale(2.3); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="netrunner"] .agent.working::before { animation: none; opacity: .72; }
+}
