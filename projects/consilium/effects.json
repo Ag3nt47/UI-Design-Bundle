@@ -1,6 +1,6 @@
 {
   "project": "Consilium",
-  "version": "interaction-themes-2",
+  "version": "interaction-themes-3",
   "evidence": "service-free browser adaptation of the desktop interaction",
   "source_base": "reusable/",
   "effects": [
@@ -44,6 +44,13 @@
       "source": "consilium-retro84-theme.css",
       "mechanism": "violet-to-magenta depth, cyan and pink neon rails, terminal cards, scanlines and a perspective outrun grid",
       "motion": "static decorative layers; perspective is flattened by prefers-reduced-motion"
+    },
+    {
+      "id": "theme-aware-release-build-badge",
+      "source": "consilium-release-build-badge.css",
+      "mechanism": "hammer-and-nail motion, step-progress meter, persistent failed state and compact accessible label with distinct GlassOS, Netrunner and Retro84 treatments",
+      "swing_duration_ms": 1100,
+      "motion": "disabled by prefers-reduced-motion or data-effects=off; slowed in eco mode"
     }
   ],
   "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
