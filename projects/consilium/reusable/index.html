@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-consilium-theme="glass">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Consilium update action orbit</title>
+<link rel="stylesheet" href="consilium-update-orbit.css">
+<main class="consilium-update-demo">
+  <section class="consilium-demo-copy">
+    <p class="consilium-eyebrow">Consilium · reusable interaction</p>
+    <h1>Project updates,<br><span>unfolded with intent.</span></h1>
+    <p>Hover or focus the update control. Its normal click still checks Consilium; the orbit exposes project-specific and whole-library review flows.</p>
+    <label>Theme
+      <select id="theme"><option value="glass">Vision glass</option><option value="netrunner">Netrunner</option></select>
+    </label>
+  </section>
+  <section class="consilium-demo-stage" aria-label="Update action demonstration">
+    <div class="consilium-demo-window">
+      <header><span>CONSILIUM</span><span>COUNCIL READY</span></header>
+      <div class="consilium-demo-space"><span>Shared project review</span><i></i><span>Review-first workflows</span></div>
+      <footer>
+        <span id="status" role="status">Hover the update control to begin.</span>
+        <div class="consilium-update-orbit" id="orbit">
+          <button class="consilium-update-primary" id="check" type="button" aria-haspopup="menu" aria-expanded="false">
+            <span class="consilium-update-mark" aria-hidden="true">⌁</span> Check for update
+          </button>
+          <div class="consilium-update-menu" role="menu" aria-label="Update options">
+            <button type="button" role="menuitem" data-action="projects" aria-haspopup="menu" aria-expanded="false">
+              <b>⌘</b><span><strong>Choose GitHub project</strong><small>Select one or several repositories</small></span><em>‹</em>
+            </button>
+            <button type="button" role="menuitem" data-action="consilium"><b>◆</b><span><strong>Request Consilium Update</strong><small>Build or stage the next app release</small></span></button>
+            <button type="button" role="menuitem" data-action="all"><b>✦</b><span><strong>Update All</strong><small>Review every GitHub project</small></span></button>
+          </div>
+          <div class="consilium-project-cascade" role="menu" aria-label="Choose GitHub projects">
+            <div class="consilium-project-columns" id="columns"></div>
+            <div class="consilium-project-footer"><span id="selection">Select GitHub repositories</span><button type="button" id="clear">Clear</button><button type="button" id="focus" disabled>Focus council</button></div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </section>
+</main>
+<script src="consilium-update-orbit.js"></script>
+</html>

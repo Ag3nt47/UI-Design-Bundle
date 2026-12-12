@@ -9,12 +9,14 @@ NAMES = {
     "optimus": "Optimus",
     "palamedes": "Palamedes",
     "glass-tv": "GlassOS",
+    "consilium": "Consilium",
 }
 DESCRIPTIONS = {
     "angerona": "Cyan security workbench · holographic orb · mask reveal · live telemetry art",
     "optimus": "Cyber maintenance console · starfield · reverse close · ring and character loaders",
     "palamedes": "Math instrument · Cyber / Slate / CRT · power sequence · screen and orbit effects",
     "glass-tv": "GlassOS 0.1.78 · Under the Sea · TV themes · energy volume · Wi-Fi keyboard · Screen Share · loading icon · sliding notices · offline update fixtures",
+    "consilium": "Update action orbit · cascading project picker · multi-select review · glass and Netrunner themes",
 }
 
 def write_crlf(path, content):
@@ -56,7 +58,7 @@ def main():
                                   "label": file.stem.replace("-", " "),
                                   "kind": "video" if file.suffix.lower() in {".mp4", ".webm"} else "image",
                                   "provenance": "New UI-only capture; see docs/VALIDATION.md"})
-    catalog = {"snapshotDate": "2026-12-01", "projects": projects, "media": media}
+    catalog = {"snapshotDate": "2026-12-12", "projects": projects, "media": media}
     write_crlf(ROOT / "catalog.json", json.dumps(catalog, indent=2) + "\n")
     template = (ROOT / "gallery/template.html").read_text(encoding="utf-8")
     encoded = json.dumps(catalog, ensure_ascii=False).replace("</", "<\\/")

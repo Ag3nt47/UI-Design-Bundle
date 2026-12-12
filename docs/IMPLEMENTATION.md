@@ -14,6 +14,7 @@
 | Palamedes instrument case and backlight | The `.instrument-shell`, `.instrument-top`, `.instrument-screen`, `.instrument-bottom` markup in `original/src/App.jsx` and matching original CSS rules. Keep `--backlight` and `--screen-brightness` as theme inputs. |
 | Palamedes skins and complete workspace | `original/src/styles.css`, the desired component and its imports. The original stylesheet has global rules; scope them before embedding into an established application. |
 | Glass TV themes and 10-foot focus model | `projects/glass-tv/reusable/`. Open `index.html` without a server, then copy the namespaced HTML/CSS/JS into a TV web application. The preview deliberately contains no webOS services, updater, device paths or streaming catalog. |
+| Consilium cascading update actions | `projects/consilium/reusable/`. Copy its three namespaced HTML/CSS/JS files, provide a bounded lazy folder source, and wire review-first callbacks. The preview uses a fixed synthetic tree and no services. |
 | An older Optimus visual treatment | Read the Optimus variants inventory and materialization instructions; compare content hashes before copying. |
 
 Paths above are relative to the repository, with `gui/` shorthand scoped to the relevant project's extracted `src` tree. Exact signatures and source references are in each project guide; source code is authoritative.
@@ -34,6 +35,8 @@ Angerona and Optimus use **PySide6 / Qt Widgets**: custom `paintEvent` art, Qt t
 Palamedes uses **React / CSS** in a browser or Electron renderer. Its reusable effect components need React and their CSS; the entire original renderer also needs the dependencies in its package lock. The boot strip is decorative timed progress. A real task's progress value should come from the task rather than from that timer.
 
 Glass TV uses **plain HTML / CSS / ES5-compatible JavaScript** for an older television browser. Its 1920×1080 design surface is scaled to the preview window, focus is explicit rather than pointer-dependent, and animations use opacity/transform/composited gradients. The reusable package substitutes CSS ambience for live video. A device integration should own media decoding, app launch, system settings and update services outside the theme layer. The 0.1.78 preview adds namespaced Wi-Fi and Screen Share sheets through `glass-tv-connectivity.js`, whose adapter returns only labeled synthetic state. Copy all twelve files from `reusable/` together. Password fields stay in memory and are cleared on submission, selection change, Back, hiding or closing; the preview adapter never records them.
+
+Consilium's update action package uses **plain HTML / CSS / JavaScript** and a fully namespaced DOM. The primary update control stays clickable while pointer hover or keyboard focus reveals the action orbit. Its project cascade should be backed by lazy, bounded directory reads; do not recursively enumerate an entire disk from the renderer. Keep bulk review separate from installation, merging, and publishing authority.
 
 The gallery includes browser studies of native reveals to make their timing easy to compare. Those studies are labeled adaptations. Use the Qt implementations to obtain actual native window behavior.
 

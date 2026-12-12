@@ -1,0 +1,46 @@
+{
+  "project": "Consilium",
+  "version": "update-action-orbit-1",
+  "source": "service-free public adaptation",
+  "themes": {
+    "vision-glass": {
+      "background": "#07111d",
+      "panel": "rgba(14, 25, 40, 0.92)",
+      "border": "#30445a",
+      "text": "#e8f1fb",
+      "muted": "#8fa3b8",
+      "accent": "#45b8ff",
+      "warmAccent": "#f6c760",
+      "radius_px": 16,
+      "blur_px": 22
+    },
+    "netrunner": {
+      "background": "#02090b",
+      "panel": "rgba(2, 15, 18, 0.96)",
+      "border": "#07596b",
+      "text": "#d7fbff",
+      "muted": "#69a1a9",
+      "accent": "#00b3ff",
+      "warmAccent": "#f6c760",
+      "radius_px": 0,
+      "blur_px": 18
+    }
+  },
+  "menu": {
+    "width_px": 310,
+    "padding_px": 7,
+    "action_min_height_px": 52,
+    "action_gap_px": 8,
+    "project_column_width_px": 226,
+    "maximum_browser_width_px": 920,
+    "close_delay_ms": 260
+  },
+  "motion": {
+    "menu_enter_ms": 280,
+    "cascade_enter_ms": 300,
+    "column_enter_ms": 220,
+    "hover_ms": 150,
+    "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "reduced_motion": "no transform, animation, or transition"
+  }
+}

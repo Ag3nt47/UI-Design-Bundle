@@ -1,5 +1,5 @@
 {
-  "snapshotDate": "2026-12-01",
+  "snapshotDate": "2026-12-12",
   "projects": [
     {
       "id": "angerona",
@@ -1024,6 +1024,91 @@
         "sourceVersion": "0.1.78"
       },
       "sourceVersion": "0.1.78"
+    },
+    {
+      "id": "consilium",
+      "name": "Consilium",
+      "description": "Update action orbit \u00b7 cascading project picker \u00b7 multi-select review \u00b7 glass and Netrunner themes",
+      "readme": "projects/consilium/README.md",
+      "sourceFiles": 6,
+      "sourceBytes": 20833,
+      "effects": {
+        "project": "Consilium",
+        "version": "update-action-orbit-1",
+        "evidence": "service-free browser adaptation of the desktop interaction",
+        "source_base": "reusable/",
+        "effects": [
+          {
+            "id": "update-action-orbit",
+            "source": "consilium-update-orbit.css",
+            "mechanism": "hover/focus lifts a three-action glass menu above the still-clickable primary button",
+            "duration_ms": 280,
+            "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+            "close_delay_ms": 260
+          },
+          {
+            "id": "project-cascade",
+            "source": "consilium-update-orbit.js",
+            "mechanism": "hover or focus expands one bounded folder level into an adjacent column; repository clicks toggle multi-selection",
+            "cascade_duration_ms": 300,
+            "column_duration_ms": 220,
+            "data": "fixed synthetic tree in the public preview"
+          },
+          {
+            "id": "keyboard-and-motion-policy",
+            "source": "consilium-update-orbit.js",
+            "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu; reduced motion removes transforms and animation"
+          }
+        ],
+        "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
+        "runtime_status": "Open reusable/index.html in a current browser; pointer, keyboard, multi-selection and reduced-motion paths are available."
+      },
+      "tokens": {
+        "project": "Consilium",
+        "version": "update-action-orbit-1",
+        "source": "service-free public adaptation",
+        "themes": {
+          "vision-glass": {
+            "background": "#07111d",
+            "panel": "rgba(14, 25, 40, 0.92)",
+            "border": "#30445a",
+            "text": "#e8f1fb",
+            "muted": "#8fa3b8",
+            "accent": "#45b8ff",
+            "warmAccent": "#f6c760",
+            "radius_px": 16,
+            "blur_px": 22
+          },
+          "netrunner": {
+            "background": "#02090b",
+            "panel": "rgba(2, 15, 18, 0.96)",
+            "border": "#07596b",
+            "text": "#d7fbff",
+            "muted": "#69a1a9",
+            "accent": "#00b3ff",
+            "warmAccent": "#f6c760",
+            "radius_px": 0,
+            "blur_px": 18
+          }
+        },
+        "menu": {
+          "width_px": 310,
+          "padding_px": 7,
+          "action_min_height_px": 52,
+          "action_gap_px": 8,
+          "project_column_width_px": 226,
+          "maximum_browser_width_px": 920,
+          "close_delay_ms": 260
+        },
+        "motion": {
+          "menu_enter_ms": 280,
+          "cascade_enter_ms": 300,
+          "column_enter_ms": 220,
+          "hover_ms": 150,
+          "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+          "reduced_motion": "no transform, animation, or transition"
+        }
+      }
     }
   ],
   "media": [
