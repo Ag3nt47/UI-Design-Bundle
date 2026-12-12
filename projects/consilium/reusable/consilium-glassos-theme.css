@@ -1,0 +1,151 @@
+/* GlassOS — translucent spatial panes, mirroring Consilium main @158ebbf. No remote fonts or assets. */
+[data-theme="glassos"] {
+  --bg: #08101a;
+  --panel: rgba(18, 28, 44, 0.58);
+  --raised: rgba(30, 44, 66, 0.62);
+  --border: rgba(255, 255, 255, 0.14);
+  --text: #eef4ff;
+  --muted: #94a3b8;
+  --accent: #7cc4ff;
+  --success: #6ee7b7;
+  --warning: #fcd34d;
+  --danger: #fb7185;
+  --mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  font-family: "SF Pro Text", Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  border-radius: 18px;
+  /* Synthetic wallpaper so the backdrop blur has something to frost. */
+  background:
+    radial-gradient(circle at 18% 12%, rgba(88, 151, 255, 0.38), transparent 32%),
+    radial-gradient(circle at 84% 82%, rgba(114, 72, 190, 0.32), transparent 38%),
+    radial-gradient(circle at 62% 30%, rgba(45, 212, 191, 0.16), transparent 26%),
+    #08101a;
+}
+
+[data-theme="glassos"] :is(.sidebar, .agent, .message, .telemetry, .command-box, .composer, .topbar) {
+  border: 1px solid var(--border);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.09), rgba(255, 255, 255, 0.015) 42%),
+    var(--panel);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.2),
+    inset 1px 0 0 rgba(255, 255, 255, 0.07),
+    0 16px 42px rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(24px) saturate(145%);
+  -webkit-backdrop-filter: blur(24px) saturate(145%);
+}
+
+[data-theme="glassos"] .sidebar {
+  margin: 10px 0 10px 10px;
+  border-radius: 18px;
+  background:
+    linear-gradient(110deg, rgba(255, 255, 255, 0.08), transparent 38%),
+    rgba(10, 17, 29, 0.68);
+}
+
+[data-theme="glassos"] .topbar {
+  padding: 7px 13px;
+  border-radius: 16px;
+}
+
+[data-theme="glassos"] :is(.agent, .message, .telemetry, .command-box) {
+  border-radius: 16px;
+}
+
+[data-theme="glassos"] .message {
+  padding: 13px 16px 15px;
+}
+
+[data-theme="glassos"] .message[data-hud-node="HUMAN"] {
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.025) 46%),
+    var(--raised);
+}
+
+[data-theme="glassos"] .agent {
+  padding: 10px 12px;
+  transition: transform 220ms cubic-bezier(0.2, 0.8, 0.2, 1), border-color 220ms ease, box-shadow 220ms ease;
+}
+
+[data-theme="glassos"] .agent:hover {
+  transform: translateY(-2px);
+  border-color: rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    0 22px 44px rgba(0, 0, 0, 0.34),
+    0 0 28px color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-theme="glassos"] :is(.brand small, .agent small, .message small, .theme-kicker) {
+  color: var(--muted);
+}
+
+/* Tabular monospace only for telemetry figures, timers and token counts. */
+[data-theme="glassos"] :is(.telemetry-head span:last-child, .message small, .agent-state) {
+  font-family: var(--mono);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-theme="glassos"] .telemetry-head {
+  font-family: inherit;
+  color: var(--muted);
+}
+
+[data-theme="glassos"] :is(.pill, .send) {
+  border-radius: 999px;
+}
+
+/* Liquid-glass sheen on active pills. */
+[data-theme="glassos"] :is(.pill, .send) {
+  border: 0;
+  color: #06121f;
+  background-image:
+    linear-gradient(112deg, transparent 12%, rgba(255, 255, 255, 0.24) 42%, transparent 68%),
+    linear-gradient(180deg, color-mix(in srgb, var(--accent) 86%, white), var(--accent));
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.38), 0 8px 24px color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+[data-theme="glassos"] .composer {
+  border-radius: 22px;
+  padding: 10px 10px 10px 18px;
+}
+
+[data-theme="glassos"] .command-box {
+  color: #c7f9e4;
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.06), transparent 42%),
+    rgba(6, 12, 22, 0.66);
+}
+
+/* Translucent progress with a soft glowing endpoint. */
+[data-theme="glassos"] .track {
+  overflow: visible;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.24);
+}
+
+[data-theme="glassos"] .fill {
+  position: relative;
+  border-radius: 999px;
+  color: var(--accent);
+  background: currentColor;
+  box-shadow: 0 0 10px currentColor, 0 0 20px color-mix(in srgb, currentColor 34%, transparent);
+}
+
+[data-theme="glassos"] .fill::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 9px currentColor;
+  transform: translate(45%, -50%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-theme="glassos"] .agent { transition: none; }
+  [data-theme="glassos"] .agent:hover { transform: none; }
+}

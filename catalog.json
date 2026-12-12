@@ -1030,8 +1030,8 @@
       "name": "Consilium",
       "description": "Update action orbit \u00b7 cascading project picker \u00b7 GlassOS, Netrunner HUD and Retro84 CRT theme identities",
       "readme": "projects/consilium/README.md",
-      "sourceFiles": 10,
-      "sourceBytes": 44037,
+      "sourceFiles": 11,
+      "sourceBytes": 51497,
       "effects": {
         "project": "Consilium",
         "version": "interaction-themes-2",
@@ -1058,6 +1058,13 @@
             "id": "keyboard-and-motion-policy",
             "source": "consilium-update-orbit.js",
             "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
+          },
+          {
+            "id": "glassos-spatial-language",
+            "source": "consilium-glassos-theme.css",
+            "mechanism": "frosted translucent panes with 24 px backdrop blur, specular top-left rim, pill controls with a liquid-glass sheen, tabular telemetry and glowing progress endpoints",
+            "hover_lift_px": 2,
+            "motion": "220 ms card elevation; disabled by prefers-reduced-motion"
           },
           {
             "id": "netrunner-hud-language",
@@ -1091,6 +1098,21 @@
             "warmAccent": "#f6c760",
             "radius_px": 16,
             "blur_px": 22
+          },
+          "glassos": {
+            "background": "#08101a",
+            "panel": "rgba(18, 28, 44, 0.58)",
+            "border": "rgba(255, 255, 255, 0.14)",
+            "text": "#eef4ff",
+            "muted": "#94a3b8",
+            "accent": "#7cc4ff",
+            "success": "#6ee7b7",
+            "warning": "#fcd34d",
+            "danger": "#fb7185",
+            "card_radius_px": 16,
+            "composer_radius_px": 22,
+            "pill_radius_px": 999,
+            "blur_px": 24
           },
           "netrunner": {
             "background": "#090b0e",

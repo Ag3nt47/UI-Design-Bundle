@@ -26,6 +26,13 @@
       "mechanism": "focus opens, Escape closes and returns focus, Arrow Up or Alt+Arrow Down enters the menu, and directional keys traverse the cascade; reduced motion removes transforms and animation"
     },
     {
+      "id": "glassos-spatial-language",
+      "source": "consilium-glassos-theme.css",
+      "mechanism": "frosted translucent panes with 24 px backdrop blur, specular top-left rim, pill controls with a liquid-glass sheen, tabular telemetry and glowing progress endpoints",
+      "hover_lift_px": 2,
+      "motion": "220 ms card elevation; disabled by prefers-reduced-motion"
+    },
+    {
       "id": "netrunner-hud-language",
       "source": "consilium-netrunner-theme.css",
       "mechanism": "chamfered card geometry, corner reticles, micro-index tags, segmented telemetry, crisp status flashes and a stepped working pulse",
