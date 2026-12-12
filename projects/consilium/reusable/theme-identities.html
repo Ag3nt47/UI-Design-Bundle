@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Consilium theme identities</title>
   <link rel="stylesheet" href="consilium-theme-stage.css">
+  <link rel="stylesheet" href="consilium-glassos-theme.css">
   <link rel="stylesheet" href="consilium-netrunner-theme.css">
   <link rel="stylesheet" href="consilium-retro84-theme.css">
 </head>
@@ -12,8 +13,30 @@
   <main class="theme-gallery">
     <p class="gallery-kicker">Consilium · reusable theme languages</p>
     <h1>Structure, not a palette swap.</h1>
-    <p class="gallery-intro">Two service-free, offline theme previews. Netrunner uses a compact tactical HUD language; Retro84 uses an outrun CRT language. The files contain presentation only—no scripts, network calls, local paths, or application authority.</p>
+    <p class="gallery-intro">Three service-free, offline theme previews. GlassOS uses frosted spatial panes over a wallpaper; Netrunner uses a compact tactical HUD language; Retro84 uses an outrun CRT language. The files contain presentation only—no scripts, network calls, local paths, or application authority.</p>
     <section class="theme-grid" aria-label="Theme previews">
+      <article class="theme-shell" data-theme="glassos">
+        <div class="theme-app">
+          <aside class="sidebar">
+            <p class="theme-kicker">GlassOS · spatial</p>
+            <div class="brand">Consilium<small>Council</small></div>
+            <div class="agent-list">
+              <div class="agent working" data-hud-node="GPT"><strong>ChatGPT</strong><small>Cloud · 95% left</small><span class="agent-state">Working…</span></div>
+              <div class="agent" data-hud-node="CLAUDE"><strong>Claude</strong><small>Cloud · 4 h 52 min</small><span class="agent-state">Ready</span></div>
+              <div class="agent pending" data-hud-node="GEMINI"><strong>Gemini</strong><small>Resets 21:52</small><span class="agent-state">Out of usage</span></div>
+            </div>
+          </aside>
+          <section class="workspace">
+            <header class="topbar"><div><p class="theme-kicker">v0.3.76</p><h2>Release review</h2></div><span class="pill">Auto-run</span></header>
+            <div class="message" data-hud-node="HUMAN"><small>Human · 13:47:22</small><p>Make the council feel like floating panes.</p></div>
+            <div class="message" data-hud-node="GPT"><small>ChatGPT · 12,480 tokens</small><p>Frosted surfaces, pill controls and glowing telemetry are in place.</p></div>
+            <div class="telemetry"><div class="telemetry-head"><span>PC PRESSURE</span><span>76%</span></div><div class="track"><div class="fill"></div></div></div>
+            <div class="command-box">$ npm test<br>422 passed · exit 0</div>
+            <div class="composer"><span>Message the council…</span><button class="send" type="button">Send</button></div>
+          </section>
+        </div>
+      </article>
+
       <article class="theme-shell" data-theme="netrunner">
         <div class="theme-app">
           <aside class="sidebar">

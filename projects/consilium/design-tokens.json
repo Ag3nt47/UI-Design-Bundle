@@ -14,6 +14,21 @@
       "radius_px": 16,
       "blur_px": 22
     },
+    "glassos": {
+      "background": "#08101a",
+      "panel": "rgba(18, 28, 44, 0.58)",
+      "border": "rgba(255, 255, 255, 0.14)",
+      "text": "#eef4ff",
+      "muted": "#94a3b8",
+      "accent": "#7cc4ff",
+      "success": "#6ee7b7",
+      "warning": "#fcd34d",
+      "danger": "#fb7185",
+      "card_radius_px": 16,
+      "composer_radius_px": 22,
+      "pill_radius_px": 999,
+      "blur_px": 24
+    },
     "netrunner": {
       "background": "#090b0e",
       "panel": "#0e1418",

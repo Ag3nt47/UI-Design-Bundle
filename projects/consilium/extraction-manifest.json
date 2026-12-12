@@ -9,22 +9,22 @@
     {
       "source": "source://consilium/interaction-themes/README.md",
       "bundleRelative": "README.md",
-      "sha256": "a9ea8aba1ae4b798b5867bc046ec5eef0f088fd9bbc63f7a04d40dcbd8d696a4",
-      "bytes": 3399,
+      "sha256": "02f6cb4edb744e9b1c9a8b915b18ace6eae99884ba9df5c5232387c721b510cf",
+      "bytes": 3609,
       "adaptation": true
     },
     {
       "source": "source://consilium/interaction-themes/design-tokens.json",
       "bundleRelative": "design-tokens.json",
-      "sha256": "07be84359ffa788d2aaa687128a78c6445512b7f91e5b42e56a71b19eb053465",
-      "bytes": 1694,
+      "sha256": "5e0f6ec25bfd16995d56c61f4f13376405bab5508f92c1429144d8b0e9482541",
+      "bytes": 2105,
       "adaptation": true
     },
     {
       "source": "source://consilium/interaction-themes/effects.json",
       "bundleRelative": "effects.json",
-      "sha256": "1a0e8a8e6d65cbffeed34950cc6f2f295756a648afc7e27bc54cfe01837a88a0",
-      "bytes": 2153,
+      "sha256": "2ee7c69aab68d435639759d87604d70658831e7190957d3d6a5464ecc5d68d30",
+      "bytes": 2542,
       "adaptation": true
     },
     {
@@ -51,8 +51,15 @@
     {
       "source": "source://consilium/interaction-themes/reusable/consilium-theme-stage.css",
       "bundleRelative": "reusable/consilium-theme-stage.css",
-      "sha256": "c1c000b32733b13e3b21b065c353674d465c70013872fd4c05a1150caaa11c38",
-      "bytes": 3793,
+      "sha256": "cf836293143e4ad8bc4dabed8c1c650540cf949d65265dbd24e558899fde5772",
+      "bytes": 3804,
+      "adaptation": true
+    },
+    {
+      "source": "source://consilium/interaction-themes/reusable/consilium-glassos-theme.css",
+      "bundleRelative": "reusable/consilium-glassos-theme.css",
+      "sha256": "cd7b6c7224d2f5c29ffd3a9aaf4cd1eefda20ba8e0d18762e39c9e6dcf18cf14",
+      "bytes": 4583,
       "adaptation": true
     },
     {
@@ -72,8 +79,8 @@
     {
       "source": "source://consilium/interaction-themes/reusable/theme-identities.html",
       "bundleRelative": "reusable/theme-identities.html",
-      "sha256": "8602c47123f661099c59ec4600a77ada97b189a6343bd3596d63ea576c704870",
-      "bytes": 4389,
+      "sha256": "149514be28a4122fa3da8284ff194f0e1c1396461d51eb924b41a3961b576adf",
+      "bytes": 6245,
       "adaptation": true
     }
   ]
