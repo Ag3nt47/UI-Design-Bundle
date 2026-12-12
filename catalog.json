@@ -1028,13 +1028,13 @@
     {
       "id": "consilium",
       "name": "Consilium",
-      "description": "Update action orbit \u00b7 cascading project picker \u00b7 GlassOS, Netrunner HUD and Retro84 CRT theme identities",
+      "description": "Update action orbit \u00b7 cascading project picker \u00b7 GlassOS, Netrunner HUD and Retro84 CRT identities \u00b7 theme-aware release-build badge",
       "readme": "projects/consilium/README.md",
-      "sourceFiles": 11,
-      "sourceBytes": 51497,
+      "sourceFiles": 12,
+      "sourceBytes": 67657,
       "effects": {
         "project": "Consilium",
-        "version": "interaction-themes-2",
+        "version": "interaction-themes-3",
         "evidence": "service-free browser adaptation of the desktop interaction",
         "source_base": "reusable/",
         "effects": [
@@ -1078,6 +1078,13 @@
             "source": "consilium-retro84-theme.css",
             "mechanism": "violet-to-magenta depth, cyan and pink neon rails, terminal cards, scanlines and a perspective outrun grid",
             "motion": "static decorative layers; perspective is flattened by prefers-reduced-motion"
+          },
+          {
+            "id": "theme-aware-release-build-badge",
+            "source": "consilium-release-build-badge.css",
+            "mechanism": "hammer-and-nail motion, step-progress meter, persistent failed state and compact accessible label with distinct GlassOS, Netrunner and Retro84 treatments",
+            "swing_duration_ms": 1100,
+            "motion": "disabled by prefers-reduced-motion or data-effects=off; slowed in eco mode"
           }
         ],
         "security_boundary": "presentation only; no filesystem, GitHub, updater, repository mutation, or AI authority",
@@ -1085,7 +1092,7 @@
       },
       "tokens": {
         "project": "Consilium",
-        "version": "interaction-themes-2",
+        "version": "interaction-themes-3",
         "source": "service-free public adaptation",
         "themes": {
           "vision-glass": {
@@ -1161,6 +1168,16 @@
           "hover_ms": 150,
           "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
           "reduced_motion": "no menu transforms or transitions; Netrunner pulse stops and the Retro84 perspective grid becomes static"
+        },
+        "releaseBuildBadge": {
+          "height_px": 24,
+          "glass_height_px": 26,
+          "compact_breakpoint_px": 780,
+          "meter_height_px": 2,
+          "swing_duration_ms": 1100,
+          "building": "#f59e0b",
+          "publishing": "#22c55e",
+          "failed": "#ef4444"
         }
       }
     }

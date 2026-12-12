@@ -2,29 +2,29 @@
   "project": "Consilium",
   "snapshotDate": "2026-12-12",
   "sourceRoot": "source://consilium/interaction-themes",
-  "version": "interaction-themes-2",
+  "version": "interaction-themes-3",
   "license": "MIT",
   "copyPolicy": "Service-free presentation adaptation only. Excludes filesystem access, GitHub calls, updater backend, repository mutation, AI orchestration, credentials, local paths and private project data.",
   "files": [
     {
       "source": "source://consilium/interaction-themes/README.md",
       "bundleRelative": "README.md",
-      "sha256": "02f6cb4edb744e9b1c9a8b915b18ace6eae99884ba9df5c5232387c721b510cf",
-      "bytes": 3609,
+      "sha256": "150322c5b3a838d5c67ea77baca63e5be90cc3b7528247587da2cd6cd8c52728",
+      "bytes": 4773,
       "adaptation": true
     },
     {
       "source": "source://consilium/interaction-themes/design-tokens.json",
       "bundleRelative": "design-tokens.json",
-      "sha256": "5e0f6ec25bfd16995d56c61f4f13376405bab5508f92c1429144d8b0e9482541",
-      "bytes": 2105,
+      "sha256": "320a474f2ea8c638f065b7349673a595a10759520928c6461d1d9c7f67cf745e",
+      "bytes": 2354,
       "adaptation": true
     },
     {
       "source": "source://consilium/interaction-themes/effects.json",
       "bundleRelative": "effects.json",
-      "sha256": "2ee7c69aab68d435639759d87604d70658831e7190957d3d6a5464ecc5d68d30",
-      "bytes": 2542,
+      "sha256": "09473c528bd189bf1bd52e8baae2699bef11542450567bba2292b2f5bae4ba04",
+      "bytes": 2957,
       "adaptation": true
     },
     {
@@ -51,8 +51,8 @@
     {
       "source": "source://consilium/interaction-themes/reusable/consilium-theme-stage.css",
       "bundleRelative": "reusable/consilium-theme-stage.css",
-      "sha256": "cf836293143e4ad8bc4dabed8c1c650540cf949d65265dbd24e558899fde5772",
-      "bytes": 3804,
+      "sha256": "a7666425c3916e3aa2347f1fa697272335d13cdec2f48dc9d886d744f640570d",
+      "bytes": 3949,
       "adaptation": true
     },
     {
@@ -77,10 +77,17 @@
       "adaptation": true
     },
     {
+      "source": "source://consilium/interaction-themes/reusable/consilium-release-build-badge.css",
+      "bundleRelative": "reusable/consilium-release-build-badge.css",
+      "sha256": "dc9fead41da8f57b5575c1d0d9d7a4782fc0955d2e7b2e0e18bc953bde516152",
+      "bytes": 11313,
+      "adaptation": true
+    },
+    {
       "source": "source://consilium/interaction-themes/reusable/theme-identities.html",
       "bundleRelative": "reusable/theme-identities.html",
-      "sha256": "149514be28a4122fa3da8284ff194f0e1c1396461d51eb924b41a3961b576adf",
-      "bytes": 6245,
+      "sha256": "9eda18f15a4c058db4baecd82c35414d500de7172864c3fe8dde870a8575d606",
+      "bytes": 9119,
       "adaptation": true
     }
   ]

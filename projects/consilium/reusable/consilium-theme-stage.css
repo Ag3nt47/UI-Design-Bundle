@@ -136,6 +136,13 @@ body {
 
 .topbar h2 { margin: 0; font-size: 18px; }
 
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
 .pill {
   padding: 6px 10px;
   border: 1px solid var(--accent);
@@ -209,4 +216,5 @@ body {
   .sidebar { border-right: 0; border-bottom: 1px solid var(--border); }
   .agent-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
   .agent { margin-top: 0; }
+  .topbar-actions .pill { display: none; }
 }

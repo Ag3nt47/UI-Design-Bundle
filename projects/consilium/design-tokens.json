@@ -1,6 +1,6 @@
 {
   "project": "Consilium",
-  "version": "interaction-themes-2",
+  "version": "interaction-themes-3",
   "source": "service-free public adaptation",
   "themes": {
     "vision-glass": {
@@ -76,5 +76,15 @@
     "hover_ms": 150,
     "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
     "reduced_motion": "no menu transforms or transitions; Netrunner pulse stops and the Retro84 perspective grid becomes static"
+  },
+  "releaseBuildBadge": {
+    "height_px": 24,
+    "glass_height_px": 26,
+    "compact_breakpoint_px": 780,
+    "meter_height_px": 2,
+    "swing_duration_ms": 1100,
+    "building": "#f59e0b",
+    "publishing": "#22c55e",
+    "failed": "#ef4444"
   }
 }
