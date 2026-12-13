@@ -101,6 +101,30 @@ Own the reveal coordinator and orb controller for the lifetime of the applicatio
 
 For a **web / Electron** project, port the design values and finite geometry to CSS/canvas: Qt QSS is not CSS, and Qt's `#AARRGGBB` colors use a different alpha order from CSS hex. Treat the recorded durations/easings and source paint formulas as the behavioral reference. No web rewrite in the bundle should be mistaken for an original Angerona implementation.
 
+### Hover glow and contextual descriptions
+
+[The reusable interaction module](reusable/theme_interaction.py) extends the
+Angerona Qt theme with an opt-in hover glow, tooltips for controls and item views,
+and themed menu and row hover states. It uses Qt’s tooltip behavior and escapes
+description text, including paths or labels taken from scan results.
+
+Place `theme_interaction.py` beside your Qt theme code, then add its stylesheet
+fragment to your existing theme. Give each control a description; use
+`tooltip_text` for list items, table cells or menu models.
+
+```python
+from theme_interaction import bind_hover, describe, interaction_qss, tooltip_text
+
+window.setStyleSheet(build_qss("cyber") + interaction_qss("#67dff4"))
+bind_hover(run_button, "Run the available scanners on this device.")
+describe(repository_field, "Enter an owner and repository name.")
+report_item.setToolTip(tooltip_text("Open this scanner’s report."))
+```
+
+The glow has no animation timer and is disabled when the control is hidden,
+disabled or no longer hovered. Controls with their own graphics effects retain
+those effects. The module’s [MIT license](reusable/LICENSE) is included.
+
 ## Coverage and provenance limits
 
 The extraction includes all primary GUI modules found at the source path, brand icons, selected public-demo media, security-flow diagrams, the three secondary source contexts above, and the complete small legacy GUI. It excludes runtime databases, host logs, alerts, credentials, environments, build output and backend engines. The public-demo screenshots cover selected application screens; they do not prove every window's current runtime behavior. Animation statements above come directly from the copied source. Current SHA-256 values verify bundle integrity; original fingerprints preserve provenance for files with privacy substitutions. These checks do not establish full application equivalence.

@@ -31,6 +31,12 @@ catalog = {
     "project": "Angerona", "source_version": "1.15.0",
     "motion_policy": {"source": "source/src/angerona/gui/header_controls.py", "line": 442, "symbol": "motion_allowed", "environment": "ANGERONA_REDUCE_MOTION", "config": "ui_motion_enabled", "os_preference": "Windows SPI_GETCLIENTAREAANIMATION"},
     "effects": [
+        {
+            "id": "interactive-hover", "label": "Control glow and contextual descriptions",
+            "source": "reusable/theme_interaction.py", "line": 45, "symbol": "bind_hover",
+            "provenance": "mini-scanner-theme-extension", "trigger": "pointer hover",
+            "implementation": "QGraphicsDropShadowEffect, native Qt tooltips and QSS hover styles",
+        },
         effect("window-open", "Live window reveal", "header_controls.py", 1015, "PanelRevealOverlay._start_target_reveal", duration_ms=360, easing="OutCubic", trigger="show content window", implementation="QPropertyAnimation and QWidget QRegion mask", preview="showcase.py: Open animated window"),
         effect("window-close", "Reverse content-window close", "header_controls.py", 1048, "PanelRevealOverlay._start_target_close", duration_formula="max(90, round(320 * current_progress))", easing="InCubic", trigger="close captured content window", preview="showcase.py: close the content window"),
         effect("orb-collapse", "Collapse outline to holographic orb", "holographic_orb.py", 133, "CollapseTrail", duration_ms=440, easing="InOutCubic", trigger="main close or minimize", completion_guard_grace_ms=750, preview="showcase.py: Collapse to holographic orb"),

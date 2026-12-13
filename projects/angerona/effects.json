@@ -11,6 +11,16 @@
   },
   "effects": [
     {
+      "id": "interactive-hover",
+      "label": "Control glow and contextual descriptions",
+      "source": "reusable/theme_interaction.py",
+      "line": 45,
+      "symbol": "bind_hover",
+      "provenance": "mini-scanner-theme-extension",
+      "trigger": "pointer hover",
+      "implementation": "QGraphicsDropShadowEffect, native Qt tooltips and QSS hover styles"
+    },
+    {
       "id": "window-open",
       "label": "Live window reveal",
       "source": "source/src/angerona/gui/header_controls.py",
