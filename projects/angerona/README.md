@@ -113,13 +113,17 @@ fragment to your existing theme. Give each control a description; use
 `tooltip_text` for list items, table cells or menu models.
 
 ```python
-from theme_interaction import bind_hover, describe, interaction_qss, tooltip_text
+from theme_interaction import bind_hover, describe, install_hover_descriptions, interaction_qss, tooltip_text
 
 window.setStyleSheet(build_qss("cyber") + interaction_qss("#67dff4"))
+install_hover_descriptions(window)
 bind_hover(run_button, "Run the available scanners on this device.")
 describe(repository_field, "Enter an owner and repository name.")
 report_item.setToolTip(tooltip_text("Open this scanner’s report."))
 ```
+
+The description controller shows popovers inside the application window,
+including on disabled controls, item views, and owned dialogs.
 
 The glow has no animation timer and is disabled when the control is hidden,
 disabled or no longer hovered. Controls with their own graphics effects retain
